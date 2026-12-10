@@ -1,3 +1,3 @@
-export * from "./TableRowHeader"
-export type * from "./TableRowHeaderProps"
-export type * from "./TableRowHeaderRef"
+export * from "./table-row-header"
+export type * from "./table-row-header-props"
+export type * from "./table-row-header-ref"

@@ -4,7 +4,7 @@ import {
 
 import type {
 	NotificationColor,
-} from "./NotificationColor"
+} from "./notification-color"
 
 export interface VariantContext {
 	color: NotificationColor,

@@ -1,3 +1,3 @@
-export * from "./Small"
-export * from "./SmallProps"
-export * from "./SmallRef"
+export * from "./small"
+export * from "./small-props"
+export * from "./small-ref"

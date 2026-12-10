@@ -1,3 +1,3 @@
-export * from "./TextAreaFluid"
-export type * from "./TextAreaFluidProps"
-export type * from "./TextAreaFluidRef"
+export * from "./text-area-fluid"
+export type * from "./text-area-fluid-props"
+export type * from "./text-area-fluid-ref"

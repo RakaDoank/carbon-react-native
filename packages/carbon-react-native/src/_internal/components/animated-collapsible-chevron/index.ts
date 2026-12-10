@@ -1,2 +1,2 @@
-export * from "./AnimatedCollapsibleChevron"
-export type * from "./AnimatedCollapsibleChevronProps"
+export * from "./animated-collapsible-chevron"
+export type * from "./animated-collapsible-chevron-props"

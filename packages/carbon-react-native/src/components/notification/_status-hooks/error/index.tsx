@@ -1,3 +1,3 @@
-export * from "./useError"
-export * from "./UseErrorData"
-export * from "./UseErrorProps"
+export * from "./use-error"
+export * from "./use-error-data"
+export * from "./use-error-props"

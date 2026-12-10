@@ -1,3 +1,3 @@
-export * from "./Box"
-export type * from "./BoxProps"
-export type * from "./BoxRef"
+export * from "./box"
+export type * from "./box-props"
+export type * from "./box-ref"

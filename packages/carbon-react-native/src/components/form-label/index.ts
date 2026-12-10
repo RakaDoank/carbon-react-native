@@ -1,3 +1,3 @@
-export * from "./FormLabel"
-export * from "./FormLabelProps"
-export * from "./FormLabelRef"
+export * from "./form-label"
+export * from "./form-label-props"
+export * from "./form-label-ref"

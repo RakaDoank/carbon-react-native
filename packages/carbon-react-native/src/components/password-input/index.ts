@@ -1,3 +1,3 @@
-export * from "./PasswordInput"
-export type * from "./PasswordInputProps"
-export type * from "./PasswordInputRef"
+export * from "./password-input"
+export type * from "./password-input-props"
+export type * from "./password-input-ref"

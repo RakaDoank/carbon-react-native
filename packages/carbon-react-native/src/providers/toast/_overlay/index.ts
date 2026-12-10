@@ -1,2 +1,2 @@
-export * from "./Overlay"
-export type * from "./OverlayRef"
+export * from "./overlay"
+export type * from "./overlay-ref"

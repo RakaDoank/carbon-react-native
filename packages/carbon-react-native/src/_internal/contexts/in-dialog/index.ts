@@ -1,1 +1,1 @@
-export * from "./InDialogContext"
+export * from "./in-dialog-context"

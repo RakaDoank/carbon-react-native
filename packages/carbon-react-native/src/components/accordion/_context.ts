@@ -8,7 +8,7 @@ import type {
 
 import type {
 	AccordionHeaderProps,
-} from "./AccordionHeaderProps"
+} from "./accordion-header-props"
 
 export interface Context {
 	size?: AccordionHeaderProps["size"],

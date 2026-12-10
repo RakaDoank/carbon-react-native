@@ -1,4 +1,4 @@
-export * from "./TextInput"
-export type * from "./TextInputProps"
-export type * from "./TextInputRef"
-export type * from "./TextInputSize"
+export * from "./text-input"
+export type * from "./text-input-props"
+export type * from "./text-input-ref"
+export type * from "./text-input-size"

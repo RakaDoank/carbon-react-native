@@ -1,4 +1,4 @@
-export * from "./Collapsible"
-export type * from "./CollapsibleProps"
-export type * from "./CollapsibleRef"
-export type * from "./CollapsibleRefBase"
+export * from "./collapsible"
+export type * from "./collapsible-props"
+export type * from "./collapsible-ref"
+export type * from "./collapsible-ref-base"

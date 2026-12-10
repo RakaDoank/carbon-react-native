@@ -1,2 +1,2 @@
-export * from "./ScrollView"
-export type * from "./ScrollViewProps"
+export * from "./scroll-view"
+export type * from "./scroll-view-props"

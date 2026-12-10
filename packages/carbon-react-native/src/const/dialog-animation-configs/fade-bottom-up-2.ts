@@ -10,7 +10,7 @@ import {
 
 import type {
 	DialogProviderAnimationConfig,
-} from "../../providers/dialog/DialogProviderAnimationConfig"
+} from "../../providers/dialog/dialog-provider-animation-config"
 
 export const FadeBottomUp2 = {
 	duration: Motion.Duration.moderate_02,

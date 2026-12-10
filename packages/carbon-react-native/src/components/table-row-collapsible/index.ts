@@ -1,3 +1,3 @@
-export * from "./TableRowCollapsible"
-export type * from "./TableRowCollapsibleProps"
-export type * from "./TableRowCollapsibleRef"
+export * from "./table-row-collapsible"
+export type * from "./table-row-collapsible-props"
+export type * from "./table-row-collapsible-ref"

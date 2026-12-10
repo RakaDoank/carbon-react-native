@@ -9,6 +9,6 @@ export {
 }
 
 export * from "./base"
-export * from "./NotificationColor"
+export * from "./notification-color"
 export * from "./subtitle"
 export * from "./subtitle-link"

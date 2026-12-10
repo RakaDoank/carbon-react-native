@@ -4,7 +4,7 @@ import type {
 
 import type {
 	ModalProps,
-} from "../../../components/modal/ModalProps"
+} from "../../../components/modal/modal-props"
 
 export function isApplyInsets({
 	applyInsets,

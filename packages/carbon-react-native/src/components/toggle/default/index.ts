@@ -1,3 +1,3 @@
-export * from "./Default"
-export * from "./DefaultProps"
-export * from "./DefaultRef"
+export * from "./default"
+export * from "./default-props"
+export * from "./default-ref"

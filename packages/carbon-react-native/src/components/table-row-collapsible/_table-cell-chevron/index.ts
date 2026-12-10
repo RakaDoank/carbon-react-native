@@ -1,2 +1,2 @@
-export * from "./TableCellChevron"
-export type * from "./TableCellChevronProps"
+export * from "./table-cell-chevron"
+export type * from "./table-cell-chevron-props"

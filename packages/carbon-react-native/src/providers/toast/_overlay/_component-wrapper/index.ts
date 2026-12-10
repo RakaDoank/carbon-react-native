@@ -1,3 +1,3 @@
-export * from "./ComponentWrapper"
-export type * from "./ComponentWrapperProps"
-export type * from "./ComponentWrapperRef"
+export * from "./component-wrapper"
+export type * from "./component-wrapper-props"
+export type * from "./component-wrapper-ref"

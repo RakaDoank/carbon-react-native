@@ -1,3 +1,3 @@
-export * from "./Subtitle"
-export * from "./SubtitleProps"
-export * from "./SubtitleRef"
+export * from "./subtitle"
+export * from "./subtitle-props"
+export * from "./subtitle-ref"

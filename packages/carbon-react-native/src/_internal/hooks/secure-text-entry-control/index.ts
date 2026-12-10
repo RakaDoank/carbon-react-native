@@ -1,2 +1,2 @@
-export type * from "./UseProps"
+export type * from "./use-props"
 export * from "./use"

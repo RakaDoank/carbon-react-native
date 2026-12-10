@@ -1,2 +1,2 @@
-export * from "./ToastContext"
-export * from "./ToastContextShowConfig"
+export * from "./toast-context"
+export * from "./toast-context-show-config"

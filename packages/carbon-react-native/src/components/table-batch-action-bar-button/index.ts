@@ -1,3 +1,3 @@
-export * from "./TableBatchActionBarButton"
-export type * from "./TableBatchActionBarButtonProps"
-export type * from "./TableBatchActionBarButtonRef"
+export * from "./table-batch-action-bar-button"
+export type * from "./table-batch-action-bar-button-props"
+export type * from "./table-batch-action-bar-button-ref"

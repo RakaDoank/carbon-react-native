@@ -8,7 +8,7 @@ import {
 
 import type {
 	CollapsibleProps,
-} from "../collapsible/CollapsibleProps"
+} from "../collapsible/collapsible-props"
 
 export const Motion =
 	{

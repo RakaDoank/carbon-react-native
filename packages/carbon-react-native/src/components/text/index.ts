@@ -1,3 +1,3 @@
-export * from "./Text"
-export * from "./TextProps"
-export * from "./TextRef"
+export * from "./text"
+export * from "./text-props"
+export * from "./text-ref"

@@ -1,1 +1,1 @@
-export * from "./ModalContext"
+export * from "./modal-context"

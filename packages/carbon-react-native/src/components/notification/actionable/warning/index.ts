@@ -1,3 +1,3 @@
-export * from "./Warning"
-export * from "./WarningProps"
-export * from "./WarningRef"
+export * from "./warning"
+export * from "./warning-props"
+export * from "./warning-ref"

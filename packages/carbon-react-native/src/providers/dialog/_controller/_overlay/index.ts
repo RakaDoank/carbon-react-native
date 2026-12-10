@@ -1,3 +1,3 @@
-export * from "./Overlay"
-export type * from "./OverlayProps"
-export type * from "./OverlayRef"
+export * from "./overlay"
+export type * from "./overlay-props"
+export type * from "./overlay-ref"

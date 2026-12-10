@@ -1,4 +1,4 @@
-export * from "./TableCellCheckbox"
-export type * from "./TableCellCheckboxInteractiveState"
-export type * from "./TableCellCheckboxProps"
-export type * from "./TableCellCheckboxRef"
+export * from "./table-cell-checkbox"
+export type * from "./table-cell-checkbox-interactive-state"
+export type * from "./table-cell-checkbox-props"
+export type * from "./table-cell-checkbox-ref"

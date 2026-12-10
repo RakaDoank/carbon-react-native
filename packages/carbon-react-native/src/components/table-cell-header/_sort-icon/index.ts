@@ -1,3 +1,3 @@
-export * from "./SortIcon"
-export type * from "./SortIconProps"
-export type * from "./SortIconRef"
+export * from "./sort-icon"
+export type * from "./sort-icon-props"
+export type * from "./sort-icon-ref"

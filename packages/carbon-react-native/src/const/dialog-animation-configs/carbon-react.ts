@@ -10,7 +10,7 @@ import {
 
 import type {
 	DialogProviderAnimationConfig,
-} from "../../providers/dialog/DialogProviderAnimationConfig"
+} from "../../providers/dialog/dialog-provider-animation-config"
 
 /**
  * Same animation style like `@carbon/react` library

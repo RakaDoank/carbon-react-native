@@ -5,7 +5,7 @@ import {
 
 import type {
 	TableRowSize,
-} from "./TableRowSize"
+} from "./table-row-size"
 
 /**
  * Shared style sheet for `TableRow` and `TableRowHeader`

@@ -4,7 +4,7 @@ import {
 
 import type {
 	RadioButtonGroupProps,
-} from "./RadioButtonGroupProps"
+} from "./radio-button-group-props"
 
 export interface ItemContext {
 	controlled?: boolean,

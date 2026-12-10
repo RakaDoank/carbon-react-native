@@ -1,3 +1,3 @@
-export * from "./ToastProvider"
-export * from "./ToastProviderProps"
-export * from "./ToastRef"
+export * from "./toast-provider"
+export * from "./toast-provider-props"
+export * from "./toast-provider-ref"

@@ -1,3 +1,3 @@
-export * from "./RNTextInput"
-export type * from "./RNTextInputProps"
-export type * from "./RNTextInputRef"
+export * from "./rn-text-input"
+export type * from "./rn-text-input-props"
+export type * from "./rn-text-input-ref"

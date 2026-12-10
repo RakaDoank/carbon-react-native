@@ -1,3 +1,3 @@
-export * from "./TextArea"
-export type * from "./TextAreaProps"
-export type * from "./TextAreaRef"
+export * from "./text-area"
+export type * from "./text-area-props"
+export type * from "./text-area-ref"

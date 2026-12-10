@@ -1,3 +1,3 @@
-export * from "./ModalContent"
-export type * from "./ModalContentProps"
-export type * from "./ModalContentRef"
+export * from "./modal-content"
+export type * from "./modal-content-props"
+export type * from "./modal-content-ref"

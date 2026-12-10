@@ -1,3 +1,3 @@
-export * from "./Ghost"
-export type * from "./GhostProps"
-export type * from "./GhostRef"
+export * from "./ghost"
+export type * from "./ghost-props"
+export type * from "./ghost-ref"

@@ -1,3 +1,3 @@
-export * from "./ButtonGroup"
-export type * from "./ButtonGroupProps"
-export type * from "./ButtonGroupRef"
+export * from "./button-group"
+export type * from "./button-group-props"
+export type * from "./button-group-ref"

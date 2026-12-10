@@ -1,4 +1,4 @@
-export * from "./Checkbox"
-export type * from "./CheckboxProps"
-export type * from "./CheckboxRef"
-export type * from "./CheckboxRefBase"
+export * from "./checkbox"
+export type * from "./checkbox-props"
+export type * from "./checkbox-ref"
+export type * from "./checkbox-ref-base"

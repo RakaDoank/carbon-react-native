@@ -1,3 +1,3 @@
-export * from "./TableCell"
-export type * from "./TableCellProps"
-export type * from "./TableCellRef"
+export * from "./table-cell"
+export type * from "./table-cell-props"
+export type * from "./table-cell-ref"

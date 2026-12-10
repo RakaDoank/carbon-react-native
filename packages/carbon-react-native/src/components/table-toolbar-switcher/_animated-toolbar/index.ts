@@ -1,3 +1,3 @@
-export * from "./AnimatedToolbar"
-export type * from "./AnimatedToolbarProps"
-export type * from "./AnimatedToolbarRef"
+export * from "./animated-toolbar"
+export type * from "./animated-toolbar-props"
+export type * from "./animated-toolbar-ref"
