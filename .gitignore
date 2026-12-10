@@ -52,4 +52,4 @@ expo-env.d.ts
 ## lib/builder-bob
 /builder-bob/bob.config.js
 
-tsconfig.tsbuildinfo
+*.tsbuildinfo
