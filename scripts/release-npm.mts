@@ -1,35 +1,67 @@
 #!/usr/bin/env bun
 
 import * as node_childProcess from "node:child_process"
+import * as node_fs from "node:fs"
 import * as node_path from "node:path"
 
 import SemverPrerelease from "semver/functions/prerelease.js"
 
 const
 	root =
-		node_path.join(import.meta.dirname, "..")
+		node_path.join(import.meta.dirname, ".."),
 
-publishPackage("carbon-react-native-elements")
-publishPackage("carbon-react-native")
+	/**
+	 * https://docs.github.com/en/actions/reference/workflows-and-actions/variables
+	 */
+	isCI =
+		process.env.CI === "true"
 
 function packPackage(
-	data: {
-		path: string,
-		name: string,
-		version: string,
+	{
+		packageJson,
+		packagePath,
+	}: {
+		packageJson: typeof import("../packages/carbon-react-native/package.json"),
+		packagePath: string,
 	},
 ): string {
+
+	const packageJsonPath = node_path.join(packagePath, "package.json")
+	let isPackageJsonModified = false
+
+	// apply the publishConfig in the package.json
+	// since this PNPM feature is not supported in Bun package manager
+	if(packageJson.publishConfig) {
+		isPackageJsonModified = true
+		const newPackageJson = { ...packageJson, ...packageJson.publishConfig }
+		// @ts-expect-error remove publishConfig property
+		delete newPackageJson.publishConfig
+		node_fs.writeFileSync(
+			packageJsonPath,
+			JSON.stringify(newPackageJson, null, "\t"),
+			"utf8",
+		)
+	}
 
 	node_childProcess.execSync(
 		"bun pm pack",
 		{
-			cwd: data.path,
+			cwd: packagePath,
 			stdio: "inherit",
 		},
 	)
 
-	return data.name.replace("@audira/", "audira-")
-		+ `-${data.version}`
+	// restore the original package.json in local environment
+	if(isPackageJsonModified && !isCI) {
+		node_fs.writeFileSync(
+			packageJsonPath,
+			JSON.stringify(packageJson, null, "\t"),
+			"utf8",
+		)
+	}
+
+	return packageJson.name.replace("@audira/", "audira-")
+		+ `-${packageJson.version}`
 		+ ".tgz"
 
 }
@@ -49,16 +81,18 @@ function publishPackage(
 
 		tarballFilename =
 			packPackage({
-				path: packagePath,
-				name: packageJson.name,
-				version: packageJson.version,
+				packageJson,
+				packagePath,
 			})
 
 	let publishCommand =
 		"npm publish"
 			+ ` ./${tarballFilename}`
 			+ " --access public"
-			+ " --dry-run"
+
+	if(!isCI) {
+		publishCommand += " --dry-run"
+	}
 
 	const prereleaseTag = SemverPrerelease(packageJson.version)
 	if(typeof prereleaseTag?.[0] == "string") {
@@ -74,3 +108,6 @@ function publishPackage(
 	)
 
 }
+
+publishPackage("carbon-react-native-elements")
+publishPackage("carbon-react-native")
