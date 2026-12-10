@@ -20,7 +20,7 @@ module.exports = {
 			"typescript",
 			{
 				project: `${targetPath}/tsconfig.json`,
-				tsc: "../../node_modules/typescript/bin/tsc",
+				tsc: "../../node_modules/typescript/bin/tsc6",
 			},
 		],
 	],
