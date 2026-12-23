@@ -4,7 +4,7 @@
 	"private": true,
 	"scripts": {
 		"code-check": "npm run type-check && npm run lint",
-		"lint": "eslint .",
+		"lint": "eslint",
 		"packages-builder:carbon-react-native": "bunx @packages-builder/carbon-react-native",
 		"packages-builder:carbon-react-native:generate-style-sheet": "bun ./packages-builder/carbon-react-native/scripts/generate-style-sheet.mts",
 		"packages-builder:carbon-react-native-elements": "bunx @packages-builder/carbon-react-native-elements",
@@ -48,32 +48,35 @@
 		"@react-native-community/cli": "20.2.0",
 		"@react-native-community/cli-link-assets": "20.2.0",
 		"@react-native/eslint-config": "0.86.0",
-		"@stylistic/eslint-plugin": "5.10.0",
+		"@stylistic/eslint-plugin": "6.1.0",
 		"@typescript/native": "npm:typescript@7.0.2",
-		"@types/bun": "1.4.4",
+		"@types/bun": "1.5.0",
 		"@types/node": "^24",
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"@types/react-native-web": "0.19.3",
 		"@types/semver": "7.8.0",
-		"eslint": "10.16.0",
+		"@types/yargs": "17.0.35",
+		"eslint": "10.17.0",
 		"eslint-import-resolver-typescript": "4.4.6",
-		"eslint-plugin-import-x": "4.19.0",
+		"eslint-plugin-import-x": "4.20.4",
 		"eslint-plugin-react": "7.37.5",
 		"eslint-plugin-react-hooks": "7.1.1",
 		"eslint-plugin-react-native": "5.0.0",
-		"globals": "17.15.0",
+		"globals": "17.15.1",
 		"husky": "9.1.7",
-		"lint-staged": "17.7.0",
+		"lint-staged": "17.7.1",
 		"semver": "7.8.5",
+		"simple-git": "4.3.0",
 		"ttf2woff": "3.0.0",
 		"typescript": "npm:@typescript/typescript6@^6.0.2",
-		"typescript-eslint": "8.75.0"
+		"typescript-eslint": "8.77.0",
+		"yargs": "18.2.1"
 	},
 	"trustedDependencies": [
 		"esbuild"
 	],
 	"engines": {
-		"bun": "1.4.4",
+		"bun": "^1.5.0",
 		"node": ">=24"
 	}
 }

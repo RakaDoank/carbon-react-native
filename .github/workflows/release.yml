@@ -1,17 +1,27 @@
 name: Release
 
 on:
-  push:
-    branches:
-      - release
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'Package to be release'
+        required: true
+        type: choice
+        options:
+          - 'carbon-react-native'
+          - 'carbon-react-native-elements'
+      semver:
+        description: 'Package semver with or without the leading v'
+        required: true
+        type: string
 
 jobs:
   release:
     name: Release Package
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     environment: release
     permissions:
-      contents: read
+      contents: write # For GitHub Release
       id-token: write
     steps:
       - uses: actions/checkout@v6
@@ -23,18 +33,17 @@ jobs:
         with:
           node-version: '24'
           cache: 'pnpm'
+
       - name: Install dependencies
         run: bun install --frozen-lockfile
+
       - name: Validate Color Token
         run: bun run validate-color-token
-      - name: Build carbon-react-native-elements
+
+      - name: Build ${{ inputs.package }}
         run: |
-          bun run packages-builder:carbon-react-native-elements
-      - name: Build carbon-react-native
+          bun run packages-builder:${{ inputs.package }}
+
+      - name: Release ${{ input.package }}
         run: |
-          bun run packages-builder:carbon-react-native
-      - name: Code check
-        run: bun run code-check
-      - name: Release to npm registry
-        run: |
-          bun ./scripts/release-npm.mts
+          bun ./scripts/release --package ${{ inputs.package }} --semver ${{ inputs.semver }}

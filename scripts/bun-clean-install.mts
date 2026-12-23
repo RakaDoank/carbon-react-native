@@ -9,14 +9,17 @@ const
 		node_path.join(import.meta.dirname, ".."),
 
 	/**
-	 * It should've read the pnpm-workspace.yaml
+	 * It should've read the package.json workspace
 	 */
 	workspacePackages =
 		[
-			"builder-bob",
+			"packages-builder/carbon-react-native",
+			"packages-builder/carbon-react-native-elements",
 			"packages/carbon-react-native",
 			"packages/carbon-react-native-elements",
-			"storybook",
+			"storybook/app",
+			"storybook/expo",
+			"storybook/macos",
 		],
 
 	/**
