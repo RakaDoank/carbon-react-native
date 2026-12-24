@@ -1,6 +1,15 @@
 {
 	"1_1_0": [
 		{
+			"hash": "db7102c6ef46dc070c99705db99cf76d83e4db43",
+			"date": "2026-12-25T01:21:37+07:00",
+			"message": "chore: update the name and remove the year in the copyright",
+			"refs": "HEAD -> main",
+			"body": "",
+			"author_name": "RakaDoank",
+			"author_email": "rakaaudira@gmail.com"
+		},
+		{
 			"hash": "1df771f41c5875f25d1645c6cf81bb85c3fb50a0",
 			"date": "2026-12-24T23:55:11+07:00",
 			"message": "feat: use ref as prop in React 19",
