@@ -6,6 +6,11 @@ import type {
 	TableCellHeaderSort,
 } from "../table-cell-header-sort"
 
-export interface SortIconProps extends Omit<TableCellIconProps, "Icon"> {
+import type {
+	SortIconRef,
+} from "./sort-icon-ref"
+
+export interface SortIconProps extends Omit<TableCellIconProps, "Icon" | "ref"> {
 	type: TableCellHeaderSort,
+	ref?: React.Ref<SortIconRef>,
 }

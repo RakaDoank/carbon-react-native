@@ -1,6 +1,6 @@
 import type {
-	ViewProps,
-} from "react-native"
+	BoxProps,
+} from "../box"
 
 import type {
 	TextProps,
@@ -10,7 +10,7 @@ import type {
 	InlineLoadingState,
 } from "./inline-loading-state"
 
-export interface InlineLoadingProps extends Omit<ViewProps, "children"> {
+export interface InlineLoadingProps extends Omit<BoxProps, "children"> {
 	/**
 	 * @default 'active'
 	 */
@@ -20,5 +20,5 @@ export interface InlineLoadingProps extends Omit<ViewProps, "children"> {
 		TextProps,
 		| "children"
 		| "type"
-	>
+	>,
 }

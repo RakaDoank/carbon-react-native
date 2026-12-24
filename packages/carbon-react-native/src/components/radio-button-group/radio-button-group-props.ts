@@ -1,6 +1,6 @@
 import type {
-	ViewProps,
-} from "react-native"
+	BoxProps,
+} from "../box"
 
 import type {
 	FormHelperTextProps,
@@ -14,7 +14,7 @@ import type {
 	RadioButtonGroupHelperTextMode,
 } from "./radio-button-group-helper-text-mode"
 
-export interface RadioButtonGroupProps extends ViewProps {
+export interface RadioButtonGroupProps extends BoxProps {
 	defaultSelectedValue?: RadioButtonProps["value"],
 	selectedValue?: RadioButtonProps["value"],
 	orientation?: "vertical" | "horizontal",

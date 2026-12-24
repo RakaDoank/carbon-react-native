@@ -1,10 +1,10 @@
 import type {
-	View,
-} from "react-native"
+	BoxRef,
+} from "../box"
 
 import type {
 	CheckboxRefBase,
 } from "./checkbox-ref-base"
 
-export interface CheckboxRef extends View, CheckboxRefBase {
+export interface CheckboxRef extends BoxRef, CheckboxRefBase {
 }

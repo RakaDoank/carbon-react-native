@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useContext,
 	useEffect,
@@ -15,6 +14,10 @@ import {
 import type {
 	ColorLayerLevel,
 } from "@audira/carbon-react-native-elements"
+
+import {
+	GlobalConfigContext,
+} from "../../_internal/contexts"
 
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
 
@@ -39,10 +42,6 @@ import type {
 	TableCellHeaderProps,
 } from "./table-cell-header-props"
 
-import type {
-	TableCellHeaderRef,
-} from "./table-cell-header-ref"
-
 /**
  * Similar as the `TableCell`. `TableCellHeader` is also a View to render
  * container with a correct horizontal padding, with additional
@@ -61,192 +60,196 @@ import type {
  * Without this, cells in the same column may render
  * with inconsistent widths across different rows.
  */
-export const TableCellHeader = forwardRef<TableCellHeaderRef, TableCellHeaderProps>(
-	function TableCellHeader(
-		{
-			defaultSort,
-			sort: sortProp,
-			width,
-			children,
-			text,
-			textProps,
-			accessibilityLabel,
-			onChangeSort,
-			disabled,
-			onHoverIn: onHoverInProp,
-			onHoverOut: onHoverOutProp,
-			onPress: onPressProp,
-			style,
-			...props
-		},
-		ref,
-	) {
+export function TableCellHeader({
+	defaultSort,
+	sort: sortProp,
+	width,
+	children,
+	text,
+	textProps,
+	accessibilityLabel,
+	onChangeSort,
+	disabled,
+	onHoverIn: onHoverInProp,
+	onHoverOut: onHoverOutProp,
+	onPress: onPressProp,
+	dir: dirProp,
+	style,
+	...props
+}: TableCellHeaderProps) {
 
-		const
-			layerContext =
-				useContext(LayerContext),
+	const
+		layerContext =
+			useContext(LayerContext),
 
-			tableRowHeaderContext =
-				useContext(TableRowHeaderContext),
+		tableRowHeaderContext =
+			useContext(TableRowHeaderContext),
 
-			sortIconRef =
-				useRef<SortIconRef>(null),
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-			allowOnChangeSortSelfEffect =
-				useRef(false),
+		dir =
+			dirProp ??
+			globalConfigContext.rtl ? "rtl" : "ltr",
 
-			[sortSelf, setSortSelf] =
-				useState(defaultSort),
+		sortIconRef =
+			useRef<SortIconRef>(null),
 
-			sort =
-				sortProp ?? sortSelf,
+		allowOnChangeSortSelfEffect =
+			useRef(false),
 
-			[hovered, setHovered] =
-				useState(false)
+		[sortSelf, setSortSelf] =
+			useState(defaultSort),
 
-		const
-			onHoverIn: NonNullable<typeof onHoverInProp> =
-				useCallback(event => {
-					if(sortIconRef.current) {
-						setHovered(true)
-					}
+		sort =
+			sortProp ?? sortSelf,
 
-					onHoverInProp?.(event)
-				}, [
-					onHoverInProp,
-				]),
+		[hovered, setHovered] =
+			useState(false)
 
-			onHoverOut: NonNullable<typeof onHoverOutProp> =
-				useCallback(event => {
-					if(sortIconRef.current) {
-						setHovered(false)
-					}
-
-					onHoverOutProp?.(event)
-				}, [
-					onHoverOutProp,
-				]),
-
-			onPress: NonNullable<typeof onPressProp> =
-				useCallback(event => {
-					onPressProp?.(event)
-
-					if(defaultSort) {
-						allowOnChangeSortSelfEffect.current = true
-						setSortSelf(s => {
-							if(s == "none") {
-								return "asc"
-							} else if(s == "asc") {
-								return "desc"
-							} else {
-								return "none"
-							}
-						})
-					} else if(sortProp && onChangeSort) {
-						// false positive bug
-						// eslint-disable-next-line no-useless-assignment
-						let nextSort: NonNullable<typeof sort> = "none"
-
-						if(sortProp == "none") {
-							nextSort = "asc"
-						} else if(sortProp == "asc") {
-							nextSort = "desc"
-						} else {
-							nextSort = "none"
-						}
-
-						onChangeSort(nextSort)
-					}
-				}, [
-					sortProp,
-					defaultSort,
-					onChangeSort,
-					onPressProp,
-				])
-
-		useEffect(() => {
-			if(sort) {
-				if(sort == "none") {
-					if(hovered) {
-						sortIconRef.current?.setOpacity(1)
-					} else {
-						sortIconRef.current?.setOpacity(0)
-					}
-				} else {
-					sortIconRef.current?.setOpacity(1)
+	const
+		onHoverIn: NonNullable<typeof onHoverInProp> =
+			useCallback(event => {
+				if(sortIconRef.current) {
+					setHovered(true)
 				}
+
+				onHoverInProp?.(event)
+			}, [
+				onHoverInProp,
+			]),
+
+		onHoverOut: NonNullable<typeof onHoverOutProp> =
+			useCallback(event => {
+				if(sortIconRef.current) {
+					setHovered(false)
+				}
+
+				onHoverOutProp?.(event)
+			}, [
+				onHoverOutProp,
+			]),
+
+		onPress: NonNullable<typeof onPressProp> =
+			useCallback(event => {
+				onPressProp?.(event)
+
+				if(defaultSort) {
+					allowOnChangeSortSelfEffect.current = true
+					setSortSelf(s => {
+						if(s == "none") {
+							return "asc"
+						} else if(s == "asc") {
+							return "desc"
+						} else {
+							return "none"
+						}
+					})
+				} else if(sortProp && onChangeSort) {
+					// false positive bug
+					// eslint-disable-next-line no-useless-assignment
+					let nextSort: NonNullable<typeof sort> = "none"
+
+					if(sortProp == "none") {
+						nextSort = "asc"
+					} else if(sortProp == "asc") {
+						nextSort = "desc"
+					} else {
+						nextSort = "none"
+					}
+
+					onChangeSort(nextSort)
+				}
+			}, [
+				sortProp,
+				defaultSort,
+				onChangeSort,
+				onPressProp,
+			])
+
+	useEffect(() => {
+		if(sort) {
+			if(sort == "none") {
+				if(hovered) {
+					sortIconRef.current?.setOpacity(1)
+				} else {
+					sortIconRef.current?.setOpacity(0)
+				}
+			} else {
+				sortIconRef.current?.setOpacity(1)
 			}
-		}, [
-			hovered,
-			sort,
-		])
+		}
+	}, [
+		hovered,
+		sort,
+	])
 
-		useEffect(() => {
-			if(allowOnChangeSortSelfEffect.current && sort) {
-				allowOnChangeSortSelfEffect.current = false
-				onChangeSort?.(sort)
-			}
-		}, [
-			sort,
-			onChangeSort,
-		])
+	useEffect(() => {
+		if(allowOnChangeSortSelfEffect.current && sort) {
+			allowOnChangeSortSelfEffect.current = false
+			onChangeSort?.(sort)
+		}
+	}, [
+		sort,
+		onChangeSort,
+	])
 
-		CarbonStyleSheet.use()
+	CarbonStyleSheet.use()
 
-		return (
-			<Pressable
-				ref={ ref }
-				{ ...props }
-				accessibilityLabel={ accessibilityLabel || text }
-				disabled={ disabled ?? !sort }
-				onHoverIn={ onHoverIn }
-				onHoverOut={ onHoverOut }
-				onPress={ onPress }
-				style={ [
-					CarbonStyleSheet.g.flex_auto,
-					CarbonStyleSheet.g.px_05,
+	return (
+		<Pressable
+			{ ...props }
+			// @ts-expect-error HTML
+			dir={ dir }
+			accessibilityLabel={ accessibilityLabel || text }
+			disabled={ disabled ?? !sort }
+			onHoverIn={ onHoverIn }
+			onHoverOut={ onHoverOut }
+			onPress={ onPress }
+			style={ [
+				CarbonStyleSheet.g.flex_auto,
+				CarbonStyleSheet.g.px_05,
 
-					typeof width === "number" ? {
-						width,
-					} : undefined,
+				typeof width === "number" ? {
+					width,
+				} : undefined,
 
-					hovered || sort === "asc" || sort === "desc"
-						? styleSheetBG[`hovered_${layerContext}`]
-						: styleSheetBG[`normal_${layerContext}`],
+				hovered || sort === "asc" || sort === "desc"
+					? styleSheetBG[`hovered_${layerContext}`]
+					: styleSheetBG[`normal_${layerContext}`],
 
-					tableRowHeaderContext.size == "extra_large"
-						? CarbonStyleSheet.g.pt_05
-						: sort
-							? CarbonStyleSheet.g.items_center
-							: CarbonStyleSheet.g.justify_center,
-					sort
-						? [
-							CarbonStyleSheet.g.flex_row,
-							CarbonStyleSheet.g.justify_between,
-						]
-						: undefined,
-					style,
-				] }
-			>
-				{ typeof children === "undefined" && !!text ? (
-					<TableCellText
-						{ ...textProps }
-					>
-						{ text }
-					</TableCellText>
-				) : children }
+				tableRowHeaderContext.size == "extra_large"
+					? CarbonStyleSheet.g.pt_05
+					: sort
+						? CarbonStyleSheet.g.items_center
+						: CarbonStyleSheet.g.justify_center,
+				sort
+					? [
+						CarbonStyleSheet.g.flex_row,
+						CarbonStyleSheet.g.justify_between,
+					]
+					: undefined,
+				style,
+			] }
+		>
+			{ typeof children === "undefined" && !!text ? (
+				<TableCellText
+					{ ...textProps }
+				>
+					{ text }
+				</TableCellText>
+			) : children }
 
-				{ !!sort && (
-					<SortIcon
-						type={ sort }
-						ref={ sortIconRef }
-					/>
-				) }
-			</Pressable>
-		)
+			{ !!sort && (
+				<SortIcon
+					type={ sort }
+					ref={ sortIconRef }
+				/>
+			) }
+		</Pressable>
+	)
 
-	},
-)
+}
 
 const
 	styleSheetBG =

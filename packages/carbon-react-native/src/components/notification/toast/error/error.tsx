@@ -1,8 +1,4 @@
 import {
-	forwardRef,
-} from "react"
-
-import {
 	useError,
 } from "../../_status-hooks"
 
@@ -14,65 +10,55 @@ import type {
 	ErrorProps,
 } from "./error-props"
 
-import type {
-	ErrorRef,
-} from "./error-ref"
+export function Error({
+	color,
+	iconProps,
+	iconCloseProps,
+	titleStyle: titleStyleProp,
+	leftBarStyle: leftBarStyleProp,
+	style: styleProp,
+	...props
+}: ErrorProps) {
 
-export const Error = forwardRef<ErrorRef, ErrorProps>(
-	function Error(
-		{
+	const {
+		Icon,
+		iconProps: iconPropsData,
+		iconCloseProps: iconClosePropsData,
+		titleStyle,
+		leftBarStyle,
+		style,
+	} =
+		useError({
 			color,
-			iconProps,
-			iconCloseProps,
-			titleStyle: titleStyleProp,
-			leftBarStyle: leftBarStyleProp,
-			style: styleProp,
-			...props
-		},
-		ref,
-	) {
+			transparentBorderColor: true,
+		})
 
-		const {
-			Icon,
-			iconProps: iconPropsData,
-			iconCloseProps: iconClosePropsData,
-			titleStyle,
-			leftBarStyle,
-			style,
-		} =
-			useError({
-				color,
-				transparentBorderColor: true,
-			})
+	return (
+		<ToastVariant
+			{ ...props }
+			color={ color }
+			Icon={ Icon }
+			iconProps={{
+				...iconProps,
+				...iconPropsData,
+			}}
+			iconCloseProps={{
+				...iconCloseProps,
+				...iconClosePropsData,
+			}}
+			titleStyle={ [
+				titleStyle,
+				titleStyleProp,
+			] }
+			leftBarStyle={ [
+				leftBarStyle,
+				leftBarStyleProp,
+			] }
+			style={ [
+				style,
+				styleProp,
+			] }
+		/>
+	)
 
-		return (
-			<ToastVariant
-				{ ...props }
-				color={ color }
-				Icon={ Icon }
-				iconProps={{
-					...iconProps,
-					...iconPropsData,
-				}}
-				iconCloseProps={{
-					...iconCloseProps,
-					...iconClosePropsData,
-				}}
-				titleStyle={ [
-					titleStyle,
-					titleStyleProp,
-				] }
-				leftBarStyle={ [
-					leftBarStyle,
-					leftBarStyleProp,
-				] }
-				style={ [
-					style,
-					styleProp,
-				] }
-				ref={ ref }
-			/>
-		)
-
-	},
-)
+}

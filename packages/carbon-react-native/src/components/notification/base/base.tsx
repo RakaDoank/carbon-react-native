@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -43,183 +42,172 @@ import type {
 	BaseProps,
 } from "./base-props"
 
-import type {
-	BaseRef,
-} from "./base-ref"
+export function Base({
+	title,
+	body,
+	inline,
 
+	Icon,
+	iconProps,
+	iconContainerStyle,
 
-export const Base = forwardRef<BaseRef, BaseProps>(
-	function Base(
-		{
-			title,
-			body,
-			inline,
+	iconClose,
+	onPressIconClose,
+	iconCloseProps,
+	iconCloseButtonProps,
 
-			Icon,
-			iconProps,
-			iconContainerStyle,
+	nodes,
 
-			iconClose,
-			onPressIconClose,
-			iconCloseProps,
-			iconCloseButtonProps,
+	titleStyle,
+	leftBarStyle,
+	leftContainerStyle,
+	contentContainerStyle,
 
-			nodes,
+	style,
+	...props
+}: BaseProps) {
 
-			titleStyle,
-			leftBarStyle,
-			leftContainerStyle,
-			contentContainerStyle,
+	const
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-			style,
-			...props
-		},
-		ref,
-	) {
+		themeContext =
+			useContext(ThemeContext)
 
-		const
-			globalConfigContext =
-				useContext(GlobalConfigContext),
-
-			themeContext =
-				useContext(ThemeContext)
-
-		return (
-			<Box
-				{ ...props }
+	return (
+		<Box
+			{ ...props }
+			style={ [
+				CarbonStyleSheet.g.flex_row,
+				style,
+			] }
+		>
+			<View
 				style={ [
-					CarbonStyleSheet.g.flex_row,
-					style,
+					baseStyle.leftBar,
+					leftBarStyle,
 				] }
-				ref={ ref }
+			/>
+
+			<View
+				style={ [
+					CarbonStyleSheet.g.flex_auto,
+					CarbonStyleSheet.g.flex_row,
+					!inline
+						? baseStyle.leftContainerNonInline
+						: CarbonStyleSheet.g.items_center,
+					leftContainerStyle,
+				] }
 			>
-				<View
-					style={ [
-						baseStyle.leftBar,
-						leftBarStyle,
-					] }
-				/>
+				{ !!Icon && (
+					<View
+						style={ [
+							baseStyle.iconContainer,
+							iconContainerStyle,
+						] }
+					>
+						<Icon
+							{ ...iconProps }
+							width={ 20 }
+							height={ 20 }
+						/>
+					</View>
+				) }
 
-				<View
-					style={ [
-						CarbonStyleSheet.g.flex_auto,
-						CarbonStyleSheet.g.flex_row,
-						!inline
-							? baseStyle.leftContainerNonInline
-							: CarbonStyleSheet.g.items_center,
-						leftContainerStyle,
-					] }
-				>
-					{ !!Icon && (
-						<View
-							style={ [
-								baseStyle.iconContainer,
-								iconContainerStyle,
-							] }
-						>
-							<Icon
-								{ ...iconProps }
-								width={ 20 }
-								height={ 20 }
-							/>
-						</View>
-					) }
+				{ nodes?.beforeContentContainer }
 
-					{ nodes?.beforeContentContainer }
+				{ (!!title || !!body) && (
+					<View
+						style={ [
+							CarbonStyleSheet.g.flex_auto,
+							contentContainerStyle,
+						] }
+					>
+						{ !inline ? (<>
 
-					{ (!!title || !!body) && (
-						<View
-							style={ [
-								CarbonStyleSheet.g.flex_auto,
-								contentContainerStyle,
-							] }
-						>
-							{ !inline ? (<>
-
-								{ !!title && (
-									<Text
-										type="heading_compact_01"
-										style={ titleStyle }
-									>
-										{ title }
-									</Text>
-								) }
-
-								{ body }
-
-							</>) : (
-
+							{ !!title && (
 								<Text
 									type="heading_compact_01"
-									style={ [baseStyle.inlineTextWrapper, titleStyle] }
+									style={ titleStyle }
 								>
-									{ !globalConfigContext.rtl
-										? (
-											<>{ title }{ title && body ? " " : "" }{ body }</>
-										)
-										: (
-											<>{ body }{ title && body ? " " : "" }{ title }</>
-										) }
+									{ title }
 								</Text>
-
 							) }
 
-							{ nodes?.beforeContentContainerEnd }
-						</View>
-					) }
+							{ body }
 
-					{ nodes?.afterContentContainer }
-				</View>
+						</>) : (
 
-				{ nodes?.beforeButtonClose }
+							<Text
+								type="heading_compact_01"
+								style={ [baseStyle.inlineTextWrapper, titleStyle] }
+							>
+								{ !globalConfigContext.rtl
+									? (
+										<>{ title }{ title && body ? " " : "" }{ body }</>
+									)
+									: (
+										<>{ body }{ title && body ? " " : "" }{ title }</>
+									) }
+							</Text>
 
-				{ !!iconClose && (
-					<ButtonBaseColor
-						{ ...iconCloseButtonProps }
-						text=""
-						android_rippleEffectColor={ mapAndroidRippleEffectColor[themeContext.colorScheme] }
-						size="large_expressive"
-						Icon={ IconClose }
-						iconProps={ iconCloseProps }
-						onPress={ onPressIconClose }
-						colorStateStyle={{
-							background: {
-								default: backgroundStyleSheet.default,
-								focused: backgroundStyleSheet.focused,
-								hovered: backgroundStyleSheet.hovered,
-								pressed: backgroundStyleSheet.pressed,
-								disabled: backgroundStyleSheet.disabled,
-							},
-							text: {
-								default: baseStyle.text,
-								focused: baseStyle.text,
-								hovered: baseStyle.text,
-								pressed: baseStyle.text,
-								disabled: baseStyle.text,
-							},
-							/**
-							 * Means nothing since we used `iconNode` prop
-							 */
-							icon: {
-								default: "transparent",
-								focused: "transparent",
-								hovered: "transparent",
-								pressed: "transparent",
-								disabled: "transparent",
-							},
-						}}
-						style={ [
-							CarbonStyleSheet.g.justify_center,
-							baseStyle.buttonIconClose,
-							iconCloseButtonProps?.style,
-						] }
-					/>
+						) }
+
+						{ nodes?.beforeContentContainerEnd }
+					</View>
 				) }
-			</Box>
-		)
 
-	},
-)
+				{ nodes?.afterContentContainer }
+			</View>
+
+			{ nodes?.beforeButtonClose }
+
+			{ !!iconClose && (
+				<ButtonBaseColor
+					{ ...iconCloseButtonProps }
+					text=""
+					android_rippleEffectColor={ mapAndroidRippleEffectColor[themeContext.colorScheme] }
+					size="large_expressive"
+					Icon={ IconClose }
+					iconProps={ iconCloseProps }
+					onPress={ onPressIconClose }
+					colorStateStyle={{
+						background: {
+							default: backgroundStyleSheet.default,
+							focused: backgroundStyleSheet.focused,
+							hovered: backgroundStyleSheet.hovered,
+							pressed: backgroundStyleSheet.pressed,
+							disabled: backgroundStyleSheet.disabled,
+						},
+						text: {
+							default: baseStyle.text,
+							focused: baseStyle.text,
+							hovered: baseStyle.text,
+							pressed: baseStyle.text,
+							disabled: baseStyle.text,
+						},
+						/**
+						 * Means nothing since we used `iconNode` prop
+						 */
+						icon: {
+							default: "transparent",
+							focused: "transparent",
+							hovered: "transparent",
+							pressed: "transparent",
+							disabled: "transparent",
+						},
+					}}
+					style={ [
+						CarbonStyleSheet.g.justify_center,
+						baseStyle.buttonIconClose,
+						iconCloseButtonProps?.style,
+					] }
+				/>
+			) }
+		</Box>
+	)
+
+}
 
 const
 	baseStyle =

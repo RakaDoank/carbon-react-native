@@ -1,6 +1,6 @@
 import type {
-	View,
+	ViewInstance,
 } from "react-native"
 
-export interface AccordionRef extends View {
+export interface AccordionRef extends ViewInstance {
 }

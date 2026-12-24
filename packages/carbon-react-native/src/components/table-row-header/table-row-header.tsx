@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 	useMemo,
 } from "react"
@@ -38,65 +37,55 @@ import type {
 	TableRowHeaderProps,
 } from "./table-row-header-props"
 
-import type {
-	TableRowHeaderRef,
-} from "./table-row-header-ref"
+export function TableRowHeader({
+	size: sizeProp,
+	role = "row",
+	style,
+	children,
+	...props
+}: TableRowHeaderProps) {
 
-export const TableRowHeader = forwardRef<TableRowHeaderRef, TableRowHeaderProps>(
-	function TableRowHeader(
-		{
-			size: sizeProp,
-			role = "row",
-			style,
-			children,
-			...props
-		},
-		ref,
-	) {
+	CarbonStyleSheet.use()
 
-		CarbonStyleSheet.use()
+	const
+		layerContext =
+			useContext(LayerContext),
 
-		const
-			layerContext =
-				useContext(LayerContext),
+		tableContext =
+			useContext(TableContext),
 
-			tableContext =
-				useContext(TableContext),
+		size =
+			useMemo(() => {
+				return sizeProp ?? tableContext.rowSize
+			}, [
+				sizeProp,
+				tableContext.rowSize,
+			])
 
-			size =
-				useMemo(() => {
-					return sizeProp ?? tableContext.rowSize
-				}, [
-					sizeProp,
-					tableContext.rowSize,
-				])
-
-		return (
-			<TableRowHeaderContext.Provider
-				value={{
-					inRowHeader: true,
-					size,
-				}}
+	return (
+		<TableRowHeaderContext.Provider
+			value={{
+				inRowHeader: true,
+				size,
+			}}
+		>
+			<Box
+				{ ...props }
+				role={ role }
+				style={ [
+					CarbonStyleSheet.g.flex_auto,
+					CarbonStyleSheet.g.flex_row,
+					StyleSheetHeight[size],
+					styleSheetBG[`normal_${layerContext}`],
+					style,
+				] }
 			>
-				<Box
-					ref={ ref }
-					{ ...props }
-					role={ role }
-					style={ [
-						CarbonStyleSheet.g.flex_auto,
-						CarbonStyleSheet.g.flex_row,
-						StyleSheetHeight[size],
-						styleSheetBG[`normal_${layerContext}`],
-						style,
-					] }
-				>
-					{ children }
-				</Box>
-			</TableRowHeaderContext.Provider>
-		)
+				{ children }
+			</Box>
+		</TableRowHeaderContext.Provider>
+	)
 
-	},
-)
+}
 
 const
 	styleSheetBG =

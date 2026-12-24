@@ -1,8 +1,4 @@
 import {
-	forwardRef,
-} from "react"
-
-import {
 	StyleSheet,
 } from "react-native"
 
@@ -20,37 +16,27 @@ import type {
 	GhostIconProps,
 } from "./ghost-icon-props"
 
-import type {
-	GhostIconRef,
-} from "./ghost-icon-ref"
+export function GhostIcon({
+	inputSize,
+	secureTextEntry,
+	style,
+	...props
+}: GhostIconProps) {
 
-export const GhostIcon = forwardRef<GhostIconRef, GhostIconProps>(
-	function GhostIcon(
-		{
-			inputSize,
-			secureTextEntry,
-			style,
-			...props
-		},
-		ref,
-	) {
+	return (
+		<ButtonGhostIcon
+			{ ...props }
+			size={ mapInputSizeToButtonSize[inputSize] }
+			Icon={ secureTextEntry ? IconView : IconViewOff }
+			style={ [
+				CarbonStyleSheet.g.absolute,
+				styleSheet.ghostIcon,
+				style,
+			] }
+		/>
+	)
 
-		return (
-			<ButtonGhostIcon
-				ref={ ref }
-				{ ...props }
-				size={ mapInputSizeToButtonSize[inputSize] }
-				Icon={ secureTextEntry ? IconView : IconViewOff }
-				style={ [
-					CarbonStyleSheet.g.absolute,
-					styleSheet.ghostIcon,
-					style,
-				] }
-			/>
-		)
-
-	},
-)
+}
 
 const
 	styleSheet =

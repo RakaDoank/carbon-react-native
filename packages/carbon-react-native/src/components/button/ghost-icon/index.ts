@@ -1,3 +1,3 @@
 export * from "./ghost-icon"
-export * from "./ghost-icon-props"
-export * from "./ghost-icon-ref"
+export type * from "./ghost-icon-props"
+export type * from "./ghost-icon-ref"

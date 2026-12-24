@@ -1,8 +1,4 @@
 import {
-	forwardRef,
-} from "react"
-
-import {
 	Animated,
 } from "react-native"
 
@@ -18,41 +14,31 @@ import type {
 	AnimatedToolbarProps,
 } from "./animated-toolbar-props"
 
-import type {
-	AnimatedToolbarRef,
-} from "./animated-toolbar-ref"
+export function AnimatedToolbar({
+	visible,
+	size,
+	style,
+	...props
+}: AnimatedToolbarProps) {
 
-export const AnimatedToolbar = forwardRef<AnimatedToolbarRef, AnimatedToolbarProps>(
-	function AnimatedToolbar(
-		{
-			visible,
-			size,
-			style,
-			...props
-		},
-		ref,
-	) {
+	const
+		animatedContent =
+			useAnimatedContent({
+				visible,
+				size,
+			})
 
-		const
-			animatedContent =
-				useAnimatedContent({
-					visible,
-					size,
-				})
+	return (
+		<AnimatedTableToolbar
+			{ ...props }
+			style={ [
+				animatedContent.style,
+				style,
+			] }
+		/>
+	)
 
-		return (
-			<AnimatedTableToolbar
-				ref={ ref }
-				{ ...props }
-				style={ [
-					animatedContent.style,
-					style,
-				] }
-			/>
-		)
-
-	},
-)
+}
 
 const
 	AnimatedTableToolbar =

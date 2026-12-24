@@ -1,3 +1,3 @@
 export * from "./secondary"
-export * from "./secondary-props"
-export * from "./secondary-ref"
+export type * from "./secondary-props"
+export type * from "./secondary-ref"

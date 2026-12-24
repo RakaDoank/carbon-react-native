@@ -1,8 +1,4 @@
 import {
-	forwardRef,
-} from "react"
-
-import {
 	Platform,
 	StyleSheet,
 } from "react-native"
@@ -20,40 +16,30 @@ import type {
 	TextAreaFieldProps,
 } from "./text-area-field-props"
 
-import type {
-	TextAreaFieldRef,
-} from "./text-area-field-ref"
+export function TextAreaField({
+	style,
+	textAlignVertical = "top",
+	textInputStyle,
+	...props
+}: TextAreaFieldProps) {
 
-export const TextAreaField = forwardRef<TextAreaFieldRef, TextAreaFieldProps>(
-	function(
-		{
-			style,
-			textAlignVertical = "top",
-			textInputStyle,
-			...props
-		},
-		ref,
-	) {
+	return (
+		<TextInputField
+			{ ...props }
+			multiline
+			textAlignVertical={ textAlignVertical }
+			style={ [
+				styleSheet.textAreaField,
+				style,
+			] }
+			textInputStyle={ [
+				styleSheet.rnTextInput,
+				textInputStyle,
+			] }
+		/>
+	)
 
-		return (
-			<TextInputField
-				ref={ ref }
-				{ ...props }
-				multiline
-				textAlignVertical={ textAlignVertical }
-				style={ [
-					styleSheet.textAreaField,
-					style,
-				] }
-				textInputStyle={ [
-					styleSheet.rnTextInput,
-					textInputStyle,
-				] }
-			/>
-		)
-
-	},
-)
+}
 
 const
 	styleSheet =

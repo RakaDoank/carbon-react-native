@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useContext,
 	useEffect,
@@ -15,6 +14,7 @@ import {
 	Pressable,
 	StyleSheet,
 	View,
+	type PressableInstance,
 	type PressableProps,
 } from "react-native"
 
@@ -40,10 +40,6 @@ import type {
 } from "./switch-props"
 
 import type {
-	SwitchRef,
-} from "./switch-ref"
-
-import type {
 	SwitchRefBase,
 } from "./switch-ref-base"
 
@@ -55,282 +51,280 @@ import type {
 	SwitchState,
 } from "./switch-state"
 
-export const Switch = forwardRef<SwitchRef, SwitchProps>(
-	function(
-		{
+export function Switch({
+	size = "default",
+	state = "normal",
+	defaultValue,
+	value: valueProp,
+	trackColor: trackColorProp,
+	thumbColor: thumbColorProp,
+	motion = {
+		false: motionDefault,
+		true: motionDefault,
+	},
+	style,
+	role = "switch",
+	"aria-checked": ariaChecked,
+	onChange,
+	onBlur,
+	onFocus,
+	onPress,
+	ref: forwardedRef,
+	...props
+}: SwitchProps) {
 
-			size = "default",
-			state = "normal",
-			defaultValue,
-			value: valueProp,
-			trackColor: trackColorProp,
-			thumbColor: thumbColorProp,
-			motion = {
-				false: motionDefault,
-				true: motionDefault,
-			},
-			style,
-			role = "switch",
-			"aria-checked": ariaChecked,
-			onChange,
-			onBlur,
-			onFocus,
-			onPress,
-			...props
-		},
-		forwardedRef,
-	) {
+	const
+		pressableRef =
+			useRef<PressableInstance>(null),
 
-		const
-			viewRef =
-				useRef<View>(null),
+		ref =
+			useRef({
+				onChangeEffect: false,
+				value: defaultValue ?? false,
+			}),
 
-			ref =
-				useRef({
-					onChangeEffect: false,
-					value: defaultValue ?? false,
-				}),
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-			globalConfigContext =
-				useContext(GlobalConfigContext),
+		themeContext =
+			useContext(ThemeContext),
 
-			themeContext =
-				useContext(ThemeContext),
+		[isFocused, setIsFocused] =
+			useState(false),
 
-			[isFocused, setIsFocused] =
-				useState(false),
+		[valueSelf, setValueSelf] =
+			useState(defaultValue ?? false),
 
-			[valueSelf, setValueSelf] =
-				useState(ref.current.value),
+		controlled =
+			typeof valueProp === "boolean",
 
-			controlled =
-				typeof valueProp === "boolean",
+		value =
+			controlled ? !!valueProp : valueSelf,
 
-			value =
-				controlled ? !!valueProp : valueSelf,
+		/**
+		 * 0 -> false/inactive
+		 * 1 -> true/active
+		 */
+		sharedValue =
+			useRef(new Animated.Value(value ? 1 : 0)),
 
-			/**
-			 * 0 -> false/inactive
-			 * 1 -> true/active
-			 */
-			sharedValue =
-				useRef(new Animated.Value(value ? 1 : 0)),
+		{ trackColor, thumbColor } =
+			useMemo<{
+				trackColor: NonNullable<SwitchProps["trackColor"]>,
+				thumbColor: NonNullable<SwitchProps["thumbColor"]>,
+			}>(() => {
+				const
+					trackColor_ =
+						mapSwitchTrackColorToken[state],
 
-			{ trackColor, thumbColor } =
-				useMemo<{
-					trackColor: NonNullable<SwitchProps["trackColor"]>,
-					thumbColor: NonNullable<SwitchProps["thumbColor"]>,
-				}>(() => {
-					const
-						trackColor_ =
-							mapSwitchTrackColorToken[state],
+					thumbColor_ =
+						mapSwitchThumbColorToken[state]
 
-						thumbColor_ =
-							mapSwitchThumbColorToken[state]
+				return {
+					trackColor: trackColorProp ?? {
+						false: trackColor_.false?.[themeContext.colorScheme] ?? "transparent",
+						true: trackColor_.true?.[themeContext.colorScheme] ?? "transparent",
+					},
+					thumbColor: thumbColorProp ?? {
+						false: thumbColor_[themeContext.colorScheme],
+						true: thumbColor_[themeContext.colorScheme],
+					},
+				}
+			}, [
+				state,
+				trackColorProp,
+				thumbColorProp,
+				themeContext.colorScheme,
+			])
 
-					return {
-						trackColor: trackColorProp ?? {
-							false: trackColor_.false?.[themeContext.colorScheme] ?? "transparent",
-							true: trackColor_.true?.[themeContext.colorScheme] ?? "transparent",
-						},
-						thumbColor: thumbColorProp ?? {
-							false: thumbColor_[themeContext.colorScheme],
-							true: thumbColor_[themeContext.colorScheme],
-						},
-					}
-				}, [
-					state,
-					trackColorProp,
-					thumbColorProp,
-					themeContext.colorScheme,
-				]),
+	const
+		blurHandler: NonNullable<PressableProps["onBlur"]> =
+			useCallback(event => {
+				onBlur?.(event)
+				setIsFocused(false)
+			}, [
+				onBlur,
+			]),
 
-			blurHandler: NonNullable<PressableProps["onBlur"]> =
-				useCallback(event => {
-					onBlur?.(event)
-					setIsFocused(false)
-				}, [
-					onBlur,
-				]),
+		focusHandler: NonNullable<PressableProps["onFocus"]> =
+			useCallback(event => {
+				onFocus?.(event)
+				setIsFocused(true)
+			}, [
+				onFocus,
+			]),
 
-			focusHandler: NonNullable<PressableProps["onFocus"]> =
-				useCallback(event => {
-					onFocus?.(event)
-					setIsFocused(true)
-				}, [
-					onFocus,
-				]),
+		pressHandler: NonNullable<PressableProps["onPress"]> =
+			useCallback(event => {
+				onPress?.(event)
+				if(!controlled) {
+					ref.current.onChangeEffect = true
+					setValueSelf(self => !self)
+				} else {
+					onChange?.(!ref.current.value)
+				}
+			}, [
+				controlled,
+				onPress,
+				onChange,
+			]),
 
-			pressHandler: NonNullable<PressableProps["onPress"]> =
-				useCallback(event => {
-					onPress?.(event)
+		transformInterpolationOutputRange =
+			useMemo(() => {
+				const ltr = [
+					/**
+					 * i can't find how IBM tell this gap between the container and the thumb/handle
+					 * i have to look at the Carbon React just to find this padding (they are using inset-inline-start there)
+					 */
+					3,
+					sizeStyle[size].width - thumbSizeStyle[size].width - 3,
+				]
+
+				if(globalConfigContext.rtl) {
+					return ltr.reverse()
+				}
+
+				return ltr
+			}, [
+				size,
+				globalConfigContext.rtl,
+			])
+
+	useEffect(() => {
+		if(value) {
+			Animated.timing(
+				sharedValue.current,
+				{
+					toValue: 1,
+					duration: motion.true.duration,
+					easing: motion.true.easing,
+					useNativeDriver: true,
+				},
+			).start()
+		} else {
+			Animated.timing(
+				sharedValue.current,
+				{
+					toValue: 0,
+					duration: motion.false.duration,
+					easing: motion.false.easing,
+					useNativeDriver: true,
+				},
+			).start()
+		}
+	}, [
+		motion,
+		sharedValue,
+		value,
+	])
+
+	useEffect(() => {
+		ref.current.value = value
+		if(ref.current.onChangeEffect) {
+			ref.current.onChangeEffect = false
+			onChange?.(value)
+		}
+	}, [
+		value,
+		onChange,
+	])
+
+	useImperativeHandle(forwardedRef, () => {
+		return Object.defineProperty(
+			pressableRef.current ?? {} as PressableInstance,
+			"value",
+			{
+				get value() {
+					return value
+				},
+				set value(value_) {
 					if(!controlled) {
 						ref.current.onChangeEffect = true
-						setValueSelf(self => !self)
-					} else {
-						onChange?.(!ref.current.value)
+						ref.current.value = value_
+						setValueSelf(value_)
 					}
-				}, [
-					controlled,
-					onPress,
-					onChange,
-				]),
-
-			transformInterpolationOutputRange =
-				useMemo(() => {
-					const ltr = [
-						/**
-						 * i can't find how IBM tell this gap between the container and the thumb/handle
-						 * i have to look at the Carbon React just to find this padding (they are using inset-inline-start there)
-						 */
-						3,
-						sizeStyle[size].width - thumbSizeStyle[size].width - 3,
-					]
-
-					if(globalConfigContext.rtl) {
-						return ltr.reverse()
-					}
-
-					return ltr
-				}, [
-					size,
-					globalConfigContext.rtl,
-				])
-
-		useEffect(() => {
-			if(value) {
-				Animated.timing(
-					sharedValue.current,
-					{
-						toValue: 1,
-						duration: motion.true.duration,
-						easing: motion.true.easing,
-						useNativeDriver: true,
-					},
-				).start()
-			} else {
-				Animated.timing(
-					sharedValue.current,
-					{
-						toValue: 0,
-						duration: motion.false.duration,
-						easing: motion.false.easing,
-						useNativeDriver: true,
-					},
-				).start()
-			}
-		}, [
-			motion,
-			sharedValue,
-			value,
-		])
-
-		useEffect(() => {
-			ref.current.value = value
-			if(ref.current.onChangeEffect) {
-				ref.current.onChangeEffect = false
-				onChange?.(value)
-			}
-		}, [
-			value,
-			onChange,
-		])
-
-		useImperativeHandle(forwardedRef, () => {
-			return Object.assign<View, SwitchRefBase>(
-				(viewRef.current ?? {
-				}) as View,
-				{
-					get value() {
-						return value
-					},
-					setValue(valueParam) {
-						if(!controlled) {
-							ref.current.onChangeEffect = true
-							if(typeof valueParam === "boolean") {
-								ref.current.value = valueParam
-							} else {
-								ref.current.value = valueParam(ref.current.value)
-							}
-							setValueSelf(ref.current.value)
-						}
-					},
 				},
-			)
-		}, [
-			controlled,
-			value,
-		])
+				configurable: true,
+				enumerable: true,
+			},
+		) as PressableInstance & SwitchRefBase
+	}, [
+		controlled,
+		value,
+	])
 
-		return (
-			<PressableAnimated
-				{ ...props }
-				role={ role }
-				aria-checked={ ariaChecked ?? value }
+	return (
+		<PressableAnimated
+			{ ...props }
+			role={ role }
+			aria-checked={ ariaChecked ?? value }
+			style={ [
+				CarbonStyleSheet.g.justify_center,
+				baseStyle.container,
+				sizeStyle[size],
+				{
+					// eslint-disable-next-line react-hooks/refs
+					backgroundColor: sharedValue.current.interpolate({
+						inputRange: interpolationRange,
+						outputRange: [trackColor.false, trackColor.true],
+					}),
+				},
+				state === "read_only" ? baseStyleCarbon.containerReadonly : null,
+				style,
+			] }
+			onBlur={ blurHandler }
+			onFocus={ focusHandler }
+			onPress={ pressHandler }
+			ref={ pressableRef }
+		>
+			<Animated.View
 				style={ [
+					CarbonStyleSheet.g.items_center,
 					CarbonStyleSheet.g.justify_center,
-					baseStyle.container,
-					sizeStyle[size],
+					baseStyle.thumb,
+					thumbSizeStyle[size],
+					// thumbAnimatedStyle,
 					{
+						transform: [{
+							// eslint-disable-next-line react-hooks/refs
+							translateX: sharedValue.current.interpolate({
+								inputRange: interpolationRange,
+								outputRange: transformInterpolationOutputRange,
+							}),
+						}],
+						// eslint-disable-next-line react-hooks/refs
 						backgroundColor: sharedValue.current.interpolate({
 							inputRange: interpolationRange,
-							outputRange: [trackColor.false, trackColor.true],
+							outputRange: [thumbColor.false, thumbColor.true],
 						}),
 					},
-					state === "read_only" ? baseStyleCarbon.containerReadonly : null,
-					style,
 				] }
-				onBlur={ blurHandler }
-				onFocus={ focusHandler }
-				onPress={ pressHandler }
-				ref={ viewRef }
 			>
-				<Animated.View
-					style={ [
-						CarbonStyleSheet.g.items_center,
-						CarbonStyleSheet.g.justify_center,
-						baseStyle.thumb,
-						thumbSizeStyle[size],
-						// thumbAnimatedStyle,
-						{
-							transform: [{
-								translateX: sharedValue.current.interpolate({
-									inputRange: interpolationRange,
-									outputRange: transformInterpolationOutputRange,
-								}),
-							}],
-							backgroundColor: sharedValue.current.interpolate({
-								inputRange: interpolationRange,
-								outputRange: [thumbColor.false, thumbColor.true],
-							}),
-						},
-					] }
-				>
-					{ size === "small" && (
-						<IconCheckmarkAnimated
-							fill={ mapIconAnimatedFillColor[themeContext.colorScheme] }
-							style={{
-								opacity: sharedValue.current,
-							}}
-						/>
-					) }
-				</Animated.View>
-
-				{ isFocused && (
-					<View
-						style={ [
-							CarbonStyleSheet.g.absolute,
-							focusBoxSizeStyle[size],
-							baseStyle.focusBox,
-							baseStyleCarbon.focusBoxBorderColor,
-						] }
+				{ size === "small" && (
+					<IconCheckmarkAnimated
+						fill={ mapIconAnimatedFillColor[themeContext.colorScheme] }
+						style={{
+							// eslint-disable-next-line react-hooks/refs
+							opacity: sharedValue.current,
+						}}
 					/>
 				) }
-			</PressableAnimated>
-		)
+			</Animated.View>
 
-	},
-)
+			{ isFocused && (
+				<View
+					style={ [
+						CarbonStyleSheet.g.absolute,
+						focusBoxSizeStyle[size],
+						baseStyle.focusBox,
+						baseStyleCarbon.focusBoxBorderColor,
+					] }
+				/>
+			) }
+		</PressableAnimated>
+	)
+
+}
 
 const
 	baseStyle =

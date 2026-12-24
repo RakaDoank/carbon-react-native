@@ -1,8 +1,4 @@
 import {
-	forwardRef,
-} from "react"
-
-import {
 	StyleSheet,
 } from "react-native"
 
@@ -27,54 +23,43 @@ import type {
 	ToastVariantProps,
 } from "./toast-variant-props"
 
-import type {
-	ToastVariantRef,
-} from "./toast-variant-ref"
+export function ToastVariant({
+	color,
+	Icon,
+	timestamp,
+	subtitle,
+	subtitleStyle,
+	...props
+}: ToastVariantProps) {
 
-export const ToastVariant = forwardRef<ToastVariantRef, ToastVariantProps>(
-	function ToastVariant(
-		{
-			color,
-			Icon,
-			timestamp,
-			subtitle,
-			subtitleStyle,
-			...props
-		},
-		ref,
-	) {
+	return (
+		<VariantContextProvider color={ color }>
+			<Base
+				{ ...props }
+				inline={ false }
+				Icon={ Icon }
+				iconClose
+				body={
+					subtitle && (typeof subtitle === "string" || typeof subtitle === "number") ? (
+						<Subtitle style={ subtitleStyle }>
+							{ subtitle }
+						</Subtitle>
+					) : subtitle
+				}
+				nodes={{
+					beforeContentContainerEnd: timestamp ? (
+						<Subtitle style={ baseStyle.timestamp }>
+							{ timestamp }
+						</Subtitle>
+					) : (
+						<Timestamp/>
+					),
+				}}
+			/>
+		</VariantContextProvider>
+	)
 
-		return (
-			<VariantContextProvider color={ color }>
-				<Base
-					{ ...props }
-					inline={ false }
-					Icon={ Icon }
-					iconClose
-					body={
-						subtitle && (typeof subtitle === "string" || typeof subtitle === "number") ? (
-							<Subtitle style={ subtitleStyle }>
-								{ subtitle }
-							</Subtitle>
-						) : subtitle
-					}
-					nodes={{
-						beforeContentContainerEnd: timestamp ? (
-							<Subtitle style={ baseStyle.timestamp }>
-								{ timestamp }
-							</Subtitle>
-						) : (
-							<Timestamp/>
-						),
-					}}
-					ref={ ref }
-				/>
-			</VariantContextProvider>
-		)
-
-	},
-
-)
+}
 
 const
 	baseStyle =

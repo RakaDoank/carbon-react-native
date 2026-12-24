@@ -1,6 +1,6 @@
 import type {
-	TextInput,
+	TextInputInstance,
 } from "react-native"
 
-export interface RNTextInputRef extends TextInput {
+export interface RNTextInputRef extends TextInputInstance {
 }

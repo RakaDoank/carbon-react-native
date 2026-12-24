@@ -1,10 +1,10 @@
 import type {
-	View,
+	ViewInstance,
 } from "react-native"
 
 import type {
 	OverlayRefBase,
 } from "./_overlay-ref-base"
 
-export interface OverlayRef extends View, OverlayRefBase {
+export interface OverlayRef extends ViewInstance, OverlayRefBase {
 }

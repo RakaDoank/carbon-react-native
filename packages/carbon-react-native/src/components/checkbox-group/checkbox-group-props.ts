@@ -1,6 +1,6 @@
 import type {
-	ViewProps,
-} from "react-native"
+	BoxProps,
+} from "../box"
 
 import type {
 	FormHelperTextProps,
@@ -10,7 +10,7 @@ import type {
 	CheckboxGroupHelperTextMode,
 } from "./checkbox-group-helper-text-mode"
 
-export interface CheckboxGroupProps extends ViewProps {
+export interface CheckboxGroupProps extends BoxProps {
 	orientation?: "vertical" | "horizontal",
 	legend: string,
 	helperText?: string,

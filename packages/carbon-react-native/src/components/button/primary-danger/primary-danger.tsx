@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -28,47 +27,39 @@ import type {
 	PrimaryDangerProps,
 } from "./primary-danger-props"
 
-import type {
-	PrimaryDangerRef,
-} from "./primary-danger-ref"
+export function PrimaryDanger(
+	props: PrimaryDangerProps,
+) {
 
-export const PrimaryDanger = forwardRef<PrimaryDangerRef, PrimaryDangerProps>(
-	function PrimaryDanger(
-		props,
-		ref,
-	) {
+	const
+		themeContext =
+			useContext(ThemeContext)
 
-		const
-			themeContext =
-				useContext(ThemeContext)
+	return (
+		<BaseColor
+			{ ...props }
+			android_rippleEffectColor={ mapAndroidRippleEffectColor[themeContext.colorScheme] }
+			colorStateStyle={{
+				background: {
+					default: backgroundStyleSheet.default,
+					focused: backgroundStyleSheet.focused,
+					hovered: backgroundStyleSheet.hovered,
+					pressed: backgroundStyleSheet.pressed,
+					disabled: backgroundStyleSheet.disabled,
+				},
+				text: {
+					default: textStyleSheet.default,
+					focused: textStyleSheet.focused,
+					hovered: textStyleSheet.hovered,
+					pressed: textStyleSheet.pressed,
+					disabled: textStyleSheet.disabled,
+				},
+				icon: mapIconColor[themeContext.colorScheme],
+			}}
+		/>
+	)
 
-		return (
-			<BaseColor
-				{ ...props }
-				ref={ ref }
-				android_rippleEffectColor={ mapAndroidRippleEffectColor[themeContext.colorScheme] }
-				colorStateStyle={{
-					background: {
-						default: backgroundStyleSheet.default,
-						focused: backgroundStyleSheet.focused,
-						hovered: backgroundStyleSheet.hovered,
-						pressed: backgroundStyleSheet.pressed,
-						disabled: backgroundStyleSheet.disabled,
-					},
-					text: {
-						default: textStyleSheet.default,
-						focused: textStyleSheet.focused,
-						hovered: textStyleSheet.hovered,
-						pressed: textStyleSheet.pressed,
-						disabled: textStyleSheet.disabled,
-					},
-					icon: mapIconColor[themeContext.colorScheme],
-				}}
-			/>
-		)
-
-	},
-)
+}
 
 const
 	backgroundStyleSheet =

@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -30,56 +29,46 @@ import type {
 	GhostDangerProps,
 } from "./ghost-danger-props"
 
-import type {
-	GhostDangerRef,
-} from "./ghost-danger-ref"
+export function GhostDanger({
+	text,
+	iconProps,
+	...props
+}: GhostDangerProps) {
 
-export const GhostDanger = forwardRef<GhostDangerRef, GhostDangerProps>(
-	function GhostDanger(
-		{
-			text,
-			iconProps,
-			...props
-		},
-		ref,
-	) {
+	const
+		themeContext =
+			useContext(ThemeContext)
 
-		const
-			themeContext =
-				useContext(ThemeContext)
+	return (
+		<BaseColor
+			{ ...props }
+			text={ text }
+			android_rippleEffectColor={ mapAndroidRippleEffectColor[themeContext.colorScheme] }
+			colorStateStyle={{
+				background: {
+					default: backgroundStyleSheet.default,
+					focused: backgroundStyleSheet.focused,
+					hovered: backgroundStyleSheet.hovered,
+					pressed: backgroundStyleSheet.pressed,
+					disabled: backgroundStyleSheet.disabled,
+				},
+				text: {
+					default: textStyleSheet.default,
+					focused: textStyleSheet.focused,
+					hovered: textStyleSheet.hovered,
+					pressed: textStyleSheet.pressed,
+					disabled: textStyleSheet.disabled,
+				},
+				icon: mapIconColor[themeContext.colorScheme],
+			}}
+			iconProps={{
+				...iconProps,
+				style: [mapIconPLByText[`${!!text}`], iconProps?.style],
+			}}
+		/>
+	)
 
-		return (
-			<BaseColor
-				{ ...props }
-				ref={ ref }
-				text={ text }
-				android_rippleEffectColor={ mapAndroidRippleEffectColor[themeContext.colorScheme] }
-				colorStateStyle={{
-					background: {
-						default: backgroundStyleSheet.default,
-						focused: backgroundStyleSheet.focused,
-						hovered: backgroundStyleSheet.hovered,
-						pressed: backgroundStyleSheet.pressed,
-						disabled: backgroundStyleSheet.disabled,
-					},
-					text: {
-						default: textStyleSheet.default,
-						focused: textStyleSheet.focused,
-						hovered: textStyleSheet.hovered,
-						pressed: textStyleSheet.pressed,
-						disabled: textStyleSheet.disabled,
-					},
-					icon: mapIconColor[themeContext.colorScheme],
-				}}
-				iconProps={{
-					...iconProps,
-					style: [mapIconPLByText[`${!!text}`], iconProps?.style],
-				}}
-			/>
-		)
-
-	},
-)
+}
 
 const
 	backgroundStyleSheet =

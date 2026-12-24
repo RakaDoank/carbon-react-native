@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useContext,
 	useImperativeHandle,
@@ -9,7 +8,6 @@ import {
 import {
 	Pressable,
 	StyleSheet,
-	View,
 	type PressableProps,
 	type TextStyle,
 } from "react-native"
@@ -31,6 +29,7 @@ import {
 
 import {
 	Box,
+	type BoxRef,
 } from "../../box"
 
 import {
@@ -52,153 +51,152 @@ import type {
 } from "./base-props"
 
 import type {
-	BaseRef,
-} from "./base-ref"
-
-import type {
 	BaseRefBase,
 } from "./base-ref-base"
 
-export const Base = forwardRef<BaseRef, BaseProps>(
-	function Base(
-		{
-			state = "normal",
-			defaultValue,
-			value,
-			label,
-			actionText,
-			onChange,
-			formLabelProps,
-			actionTextProps,
-			pressableProps,
-			switchProps,
-			style,
-			dir,
-			...viewProps
-		},
-		forwardedRef,
-	) {
+export function Base({
+	state = "normal",
+	defaultValue,
+	value,
+	label,
+	actionText,
+	onChange,
+	formLabelProps,
+	actionTextProps,
+	pressableProps,
+	switchProps,
+	style,
+	dir,
+	ref: forwardedRef,
+	...viewProps
+}: BaseProps) {
 
-		const
-			viewRef =
-				useRef<View>(null),
+	const
+		boxRef =
+			useRef<BoxRef>(null),
 
-			switchRef =
-				useRef<SwitchRef>(null),
+		switchRef =
+			useRef<SwitchRef>(null),
 
-			themeContext =
-				useContext(ThemeContext),
+		themeContext =
+			useContext(ThemeContext),
 
-			globalConfigContext =
-				useContext(GlobalConfigContext),
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-			pressHandler: NonNullable<PressableProps["onPress"]> =
-				useCallback(event => {
-					pressableProps?.onPress?.(event)
-					switchRef.current?.setValue(currentValue => !currentValue)
-				}, [
-					pressableProps,
-				])
+		pressHandler: NonNullable<PressableProps["onPress"]> =
+			useCallback(event => {
+				pressableProps?.onPress?.(event)
+				if(switchRef.current) {
+					const nextValue = !switchRef.current.value
+					switchRef.current.value = nextValue
+				}
+			}, [
+				pressableProps,
+			])
 
-		useImperativeHandle(forwardedRef, () => {
-			return Object.assign<View, BaseRefBase>(
-				(viewRef.current ?? {
-				}) as View,
-				{
-					get value() {
-						return !!switchRef.current?.value
-					},
-					setValue(val) {
-						switchRef.current?.setValue(val)
-					},
+	useImperativeHandle(forwardedRef, () => {
+		return Object.defineProperty(
+			boxRef.current ?? {} as BoxRef,
+			"value",
+			{
+				get() {
+					return !!switchRef.current?.value
 				},
-			)
-		}, [])
+				set(value: BaseRefBase["value"]) {
+					if(switchRef.current) {
+						switchRef.current.value = value
+					}
+				},
+				configurable: true,
+				enumerable: true,
+			},
+		) as BoxRef & BaseRefBase
+	}, [])
 
-		return (
-			<Box
-				{ ...viewProps }
-				dir={ dir ?? globalConfigContext.rtl ? "rtl" : undefined }
+	return (
+		<Box
+			{ ...viewProps }
+			dir={ dir ?? globalConfigContext.rtl ? "rtl" : undefined }
+			style={ [
+				CarbonStyleSheet.g.flex_row,
+				CarbonStyleSheet.g.flex_wrap,
+				CarbonStyleSheet.g.items_center,
+				style,
+			] }
+			ref={ boxRef }
+		>
+			<Pressable
+				{ ...pressableProps }
+				role="switch"
+				disabled={ state !== "normal" }
+				aria-checked={ value }
+				aria-label={ pressableProps?.["aria-label"] || label }
+				onPress={ pressHandler }
 				style={ [
-					CarbonStyleSheet.g.flex_row,
-					CarbonStyleSheet.g.flex_wrap,
-					CarbonStyleSheet.g.items_center,
-					style,
+					CarbonStyleSheet.g.absolute,
+					CarbonStyleSheet.g.w_full,
+					CarbonStyleSheet.g.h_full,
+					baseStyle.pressable,
+					pressableProps?.style,
 				] }
-				ref={ viewRef }
-			>
-				<Pressable
-					{ ...pressableProps }
-					role="switch"
-					disabled={ state !== "normal" }
-					aria-checked={ value }
-					aria-label={ pressableProps?.["aria-label"] || label }
-					onPress={ pressHandler }
+			/>
+
+			{ !!label && (
+				<FormLabel
+					{ ...formLabelProps }
+					label={ label }
+					textProps={{
+						...formLabelProps?.textProps,
+						style: [
+							mapFormLabelTextStyle[themeContext.colorScheme][state],
+							formLabelProps?.textProps?.style,
+						],
+					}}
 					style={ [
-						CarbonStyleSheet.g.absolute,
 						CarbonStyleSheet.g.w_full,
-						CarbonStyleSheet.g.h_full,
-						baseStyle.pressable,
-						pressableProps?.style,
+						baseStyle.label,
+						formLabelProps?.style,
 					] }
 				/>
+			) }
 
-				{ !!label && (
-					<FormLabel
-						{ ...formLabelProps }
-						label={ label }
-						textProps={{
-							...formLabelProps?.textProps,
-							style: [
-								mapFormLabelTextStyle[themeContext.colorScheme][state],
-								formLabelProps?.textProps?.style,
-							],
-						}}
-						style={ [
-							CarbonStyleSheet.g.w_full,
-							baseStyle.label,
-							formLabelProps?.style,
-						] }
-					/>
-				) }
+			<Switch
+				{ ...switchProps }
+				aria-label={ switchProps?.["aria-label"] || label }
+				state={ state }
+				disabled={ state !== "normal" }
+				role="none"
+				defaultValue={ defaultValue }
+				value={ value }
+				onChange={ onChange }
+				onPress={ switchProps?.onPress ?? pressableProps?.onPress }
+				dir={ switchProps?.dir ?? globalConfigContext.rtl ? "ltr" : undefined } // Fix
+				style={ [
+					baseStyle.switch,
+					globalConfigContext.rtl ? CarbonStyleSheet.g.ltr : undefined, // Fix
+					switchProps?.style,
+				] }
+				ref={ switchRef }
+			/>
 
-				<Switch
-					{ ...switchProps }
-					aria-label={ switchProps?.["aria-label"] || label }
-					state={ state }
-					disabled={ state !== "normal" }
-					role="none"
-					defaultValue={ defaultValue }
-					value={ value }
-					onChange={ onChange }
-					onPress={ switchProps?.onPress ?? pressableProps?.onPress }
-					dir={ switchProps?.dir ?? globalConfigContext.rtl ? "ltr" : undefined } // Fix
+			{ !!actionText && (
+				<Text
+					{ ...actionTextProps }
+					type={ actionTextProps?.type || "body_compact_01" }
 					style={ [
-						baseStyle.switch,
-						globalConfigContext.rtl ? baseStyle.ltr : undefined, // Fix
-						switchProps?.style,
+						baseStyle.actionText,
+						mapActionTextStyle[themeContext.colorScheme][state],
+						actionTextProps?.style,
 					] }
-					ref={ switchRef }
-				/>
+				>
+					{ actionText }
+				</Text>
+			) }
+		</Box>
+	)
 
-				{ !!actionText && (
-					<Text
-						{ ...actionTextProps }
-						type={ actionTextProps?.type || "body_compact_01" }
-						style={ [
-							baseStyle.actionText,
-							mapActionTextStyle[themeContext.colorScheme][state],
-							actionTextProps?.style,
-						] }
-					>
-						{ actionText }
-					</Text>
-				) }
-			</Box>
-		)
-
-	},
-)
+}
 
 const
 	baseStyle =
@@ -214,12 +212,6 @@ const
 			},
 			actionText: {
 				marginStart: Spacing.spacing_03, // same for both size
-			},
-			/**
-			 * Fix
-			 */
-			ltr: {
-				direction: "ltr",
 			},
 		}),
 

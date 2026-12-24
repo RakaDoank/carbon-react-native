@@ -1,3 +1,3 @@
 export * from "./informational"
-export * from "./informational-props"
-export * from "./informational-ref"
+export type * from "./informational-props"
+export type * from "./informational-ref"

@@ -1,7 +1,7 @@
 import type {
 	Animated,
 	EasingFunction,
-	ViewStyle,
+	ViewProps,
 } from "react-native"
 
 export interface DialogProviderAnimationConfig {
@@ -32,7 +32,7 @@ export interface DialogProviderAnimationConfig {
 		 * @example [0, 1, 2]
 		 */
 		interpolationInputRange: number[],
-	) => ViewStyle,
+	) => Animated.AnimatedProps<ViewProps>["style"],
 
 	/**
 	 * You can pass a single easing or consists of three easings of array

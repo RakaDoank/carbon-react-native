@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useRef,
 	useState,
@@ -32,78 +31,69 @@ import type {
 	AccordionProps,
 } from "./accordion-props"
 
-import type {
-	AccordionRef,
-} from "./accordion-ref"
+function Accordion_({
+	size = "medium",
+	flushAlignment,
+	children,
+	style,
+	onLayout,
+	...props
+}: AccordionProps) {
 
-const Accordion_ = forwardRef<AccordionRef, AccordionProps>(
-	function Accordion(
-		{
-			size = "medium",
-			flushAlignment,
-			children,
-			style,
-			onLayout,
-			...props
-		},
-		forwardedRef,
-	) {
+	const
+		ref =
+			useRef<{
+				marginRightStyleKey: keyof typeof MarginRightStyle,
+			}>({
+				marginRightStyleKey: getMarginRightStyleKey(windowWidth),
+			})
 
-		const
-			ref =
-				useRef<{
-					marginRightStyleKey: keyof typeof MarginRightStyle,
-				}>({
-					marginRightStyleKey: getMarginRightStyleKey(windowWidth),
-				})
+	const
+		[marginRightStyleKey, setMarginRightStyleKey] =
+			// eslint-disable-next-line react-hooks/refs
+			useState(ref.current.marginRightStyleKey)
 
-		const
-			[marginRightStyleKey, setMarginRightStyleKey] =
-				useState(ref.current.marginRightStyleKey)
+	const
+		handlerLayout: NonNullable<ViewProps["onLayout"]> =
+			useCallback(event => {
+				onLayout?.(event)
+				/**
+				 * https://carbondesignsystem.com/components/accordion/style/#margin-right
+				 */
+				const key = getMarginRightStyleKey(windowWidth)
 
-		const
-			handlerLayout: NonNullable<ViewProps["onLayout"]> =
-				useCallback(event => {
-					onLayout?.(event)
-					/**
-					 * https://carbondesignsystem.com/components/accordion/style/#margin-right
-					 */
-					const key = getMarginRightStyleKey(windowWidth)
+				if(ref.current.marginRightStyleKey !== key) {
+					ref.current.marginRightStyleKey = key
+					setMarginRightStyleKey(key)
+				}
+			}, [
+				onLayout,
+			])
 
-					if(ref.current.marginRightStyleKey !== key) {
-						ref.current.marginRightStyleKey = key
-						setMarginRightStyleKey(key)
-					}
-				}, [
-					onLayout,
-				])
-
-		return (
-			<View
-				{ ...props }
-				style={ style }
-				onLayout={ handlerLayout }
-				ref={ forwardedRef }
+	return (
+		<View
+			{ ...props }
+			style={ style }
+			onLayout={ handlerLayout }
+		>
+			<Context.Provider
+				value={{
+					size,
+					flushAlignment,
+					collapsibleContentContainerStyle: MarginRightStyle[marginRightStyleKey],
+				}}
 			>
-				<Context.Provider
-					value={{
-						size,
-						flushAlignment,
-						collapsibleContentContainerStyle: MarginRightStyle[marginRightStyleKey],
-					}}
-				>
-					{ children }
+				{ children }
 
-					<HeaderBorder
-						flushAlignment={ flushAlignment }
-						style={ baseStyle.lastAccordionHeaderBorder }
-					/>
-				</Context.Provider>
-			</View>
-		)
+				<HeaderBorder
+					flushAlignment={ flushAlignment }
+					style={ baseStyle.lastAccordionHeaderBorder }
+				/>
+			</Context.Provider>
+		</View>
+	)
 
-	},
-)
+}
 
 export const Accordion = Object.assign(Accordion_, {
 	Item: Item,

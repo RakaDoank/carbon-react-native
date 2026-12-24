@@ -1,6 +1,6 @@
 import type {
-	TableCellRef,
-} from "../table-cell/table-cell-ref"
+	PressableInstance,
+} from "react-native"
 
-export interface TableCellHeaderRef extends TableCellRef {
+export interface TableCellHeaderRef extends PressableInstance {
 }

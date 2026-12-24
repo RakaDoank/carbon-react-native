@@ -1,11 +1,14 @@
 import type {
 	PressableProps,
-	ViewProps,
 } from "react-native"
 
 import type {
 	ViewProps as RNWViewProps,
 } from "react-native-web"
+
+import type {
+	BoxProps,
+} from "../box"
 
 import type {
 	FormLabelProps,
@@ -19,7 +22,7 @@ import type {
 	RadioButtonInputProps,
 } from "../radio-button-input/radio-button-input-props"
 
-export interface RadioButtonProps extends Omit<ViewProps, "children"> {
+export interface RadioButtonProps extends Omit<BoxProps, "children"> {
 	defaultChecked?: boolean,
 	checked?: boolean,
 	value?: RadioButtonInputProps["value"],
@@ -43,7 +46,7 @@ export interface RadioButtonProps extends Omit<ViewProps, "children"> {
 		| "style"
 		| "onPress"
 	> & {
-		style?: ViewProps["style"],
+		style?: BoxProps["style"],
 	},
 	dir?: RNWViewProps["dir"],
 }

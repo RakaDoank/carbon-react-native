@@ -1,8 +1,4 @@
 import {
-	forwardRef,
-} from "react"
-
-import {
 	Primary as Button,
 } from "../../button/primary/primary"
 
@@ -14,30 +10,20 @@ import type {
 	PrimaryProps,
 } from "./primary-props"
 
-import type {
-	PrimaryRef,
-} from "./primary-ref"
+export function Primary({
+	size: sizeProp,
+	...props
+}: PrimaryProps) {
 
-export const Primary = forwardRef<PrimaryRef, PrimaryProps>(
-	function Primary(
-		{
-			size: sizeProp,
-			...props
-		},
-		ref,
-	) {
+	const
+		size =
+			useSize()
 
-		const
-			size =
-				useSize()
+	return (
+		<Button
+			{ ...props }
+			size={ sizeProp ?? size }
+		/>
+	)
 
-		return (
-			<Button
-				ref={ ref }
-				{ ...props }
-				size={ sizeProp ?? size }
-			/>
-		)
-
-	},
-)
+}

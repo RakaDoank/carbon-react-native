@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useContext,
 	useEffect,
@@ -12,6 +11,7 @@ import {
 	Pressable,
 	StyleSheet,
 	View,
+	type PressableInstance,
 	type PressableProps,
 	type ViewStyle,
 } from "react-native"
@@ -31,168 +31,159 @@ import type {
 } from "./radio-button-input-props"
 
 import type {
-	RadioButtonInputRef,
-} from "./radio-button-input-ref"
-
-import type {
 	RadioButtonInputRefBase,
 } from "./radio-button-input-ref-base"
 
-export const RadioButtonInput = forwardRef<RadioButtonInputRef, RadioButtonInputProps>(
-	function RadioButtonInput(
-		{
-			defaultChecked,
-			checked: checkedProp,
-			value,
-			interactiveState = "normal",
-			role = "radio",
-			onChange,
-			onBlur,
-			onFocus,
-			onPress,
-			style,
-			...props
-		},
-		forwardedRef,
-	) {
+export function RadioButtonInput({
+	defaultChecked,
+	checked: checkedProp,
+	value,
+	interactiveState = "normal",
+	role = "radio",
+	onChange,
+	onBlur,
+	onFocus,
+	onPress,
+	style,
+	ref: forwardedRef,
+	...props
+}: RadioButtonInputProps) {
 
-		useContext(ThemeContext)
+	useContext(ThemeContext)
 
-		const
-			viewRef =
-				useRef<View>(null),
+	const
+		pressableRef =
+			useRef<PressableInstance>(null),
 
-			ref =
-				useRef({
-					onChangeEffect: false,
-					checked: defaultChecked ?? false,
-				}),
+		ref =
+			useRef({
+				onChangeEffect: false,
+				checked: defaultChecked ?? false,
+			}),
 
-			[isFocused, setIsFocused] =
-				useState(false),
+		[isFocused, setIsFocused] =
+			useState(false),
 
-			[checkedSelf, setCheckedSelf] =
-				useState(ref.current.checked),
+		[checkedSelf, setCheckedSelf] =
+			useState(defaultChecked ?? false),
 
-			controlled =
-				typeof checkedProp === "boolean",
+		controlled =
+			typeof checkedProp === "boolean",
 
-			checked =
-				controlled ? !!checkedProp : checkedSelf,
+		checked =
+			controlled ? !!checkedProp : checkedSelf
 
-			blurHandler: NonNullable<PressableProps["onBlur"]> =
-				useCallback(event => {
-					onBlur?.(event)
-					setIsFocused(false)
-				}, [
-					onBlur,
-				]),
+	const
+		blurHandler: NonNullable<PressableProps["onBlur"]> =
+			useCallback(event => {
+				onBlur?.(event)
+				setIsFocused(false)
+			}, [
+				onBlur,
+			]),
 
-			focusHandler: NonNullable<PressableProps["onFocus"]> =
-				useCallback(event => {
-					onFocus?.(event)
-					setIsFocused(true)
-				}, [
-					onFocus,
-				]),
+		focusHandler: NonNullable<PressableProps["onFocus"]> =
+			useCallback(event => {
+				onFocus?.(event)
+				setIsFocused(true)
+			}, [
+				onFocus,
+			]),
 
-			pressHandler: NonNullable<PressableProps["onPress"]> =
-				useCallback(event => {
-					onPress?.(event)
+		pressHandler: NonNullable<PressableProps["onPress"]> =
+			useCallback(event => {
+				onPress?.(event)
+				if(!controlled) {
+					ref.current.onChangeEffect = true
+					setCheckedSelf(true)
+				} else {
+					onChange?.(!ref.current.checked, value)
+				}
+			}, [
+				controlled,
+				onPress,
+				onChange,
+				value,
+			])
+
+	useEffect(() => {
+		ref.current.checked = checked
+		if(ref.current.onChangeEffect) {
+			ref.current.onChangeEffect = false
+			onChange?.(ref.current.checked, value)
+		}
+	}, [
+		checked,
+		value,
+		onChange,
+	])
+
+	useImperativeHandle(forwardedRef, () => {
+		return Object.defineProperty(
+			pressableRef.current ?? {} as PressableInstance,
+			"checked",
+			{
+				get() {
+					return checked
+				},
+				set(value: typeof ref["current"]["checked"]) {
 					if(!controlled) {
 						ref.current.onChangeEffect = true
-						setCheckedSelf(true)
-					} else {
-						onChange?.(!ref.current.checked, value)
+						ref.current.checked = value
+						setCheckedSelf(value)
 					}
-				}, [
-					controlled,
-					onPress,
-					onChange,
-					value,
-				])
-
-		useEffect(() => {
-			ref.current.checked = checked
-			if(ref.current.onChangeEffect) {
-				ref.current.onChangeEffect = false
-				onChange?.(ref.current.checked, value)
-			}
-		}, [
-			checked,
-			value,
-			onChange,
-		])
-
-		useImperativeHandle(forwardedRef, () => {
-			return Object.assign<View, RadioButtonInputRefBase>(
-				(viewRef.current ?? {
-				}) as View,
-				{
-					get checked() {
-						return checked
-					},
-					setChecked(checked_) {
-						if(!controlled) {
-							ref.current.onChangeEffect = true
-							if(typeof checked_ === "boolean") {
-								ref.current.checked = checked_
-							} else {
-								ref.current.checked = checked_(ref.current.checked)
-							}
-							setCheckedSelf(ref.current.checked)
-						}
-					},
 				},
-			)
-		}, [
-			controlled,
-			checked,
-		])
+				configurable: true,
+				enumerable: true,
+			},
+		) as PressableInstance & RadioButtonInputRefBase
+	}, [
+		controlled,
+		checked,
+	])
 
-		return (
-			<Pressable
-				{ ...props }
-				role={ role }
-				disabled={ interactiveState === "disabled" }
-				onBlur={ blurHandler }
-				onFocus={ focusHandler }
-				onPress={ pressHandler }
+	return (
+		<Pressable
+			{ ...props }
+			role={ role }
+			disabled={ interactiveState === "disabled" }
+			onBlur={ blurHandler }
+			onFocus={ focusHandler }
+			onPress={ pressHandler }
+			style={ [
+				CarbonStyleSheet.g.items_center,
+				CarbonStyleSheet.g.justify_center,
+				CarbonStyleSheet.g.relative,
+				baseStyle.radioButton,
+				mapInteractiveStateStyle_[`${interactiveState}_${checked}_container`],
+				style,
+			] }
+			ref={ pressableRef }
+		>
+			<View
 				style={ [
-					CarbonStyleSheet.g.items_center,
-					CarbonStyleSheet.g.justify_center,
-					CarbonStyleSheet.g.relative,
-					baseStyle.radioButton,
-					mapInteractiveStateStyle_[`${interactiveState}_${checked}_container`],
-					style,
+					CarbonStyleSheet.g.absolute,
+					CarbonStyleSheet.g.overflow_hidden,
+					baseStyle.focusBox,
+					isFocused
+						? carbonStyle.focusBox
+						: null,
 				] }
-				ref={ viewRef }
-			>
-				<View
-					style={ [
-						CarbonStyleSheet.g.absolute,
-						CarbonStyleSheet.g.overflow_hidden,
-						baseStyle.focusBox,
-						isFocused
-							? carbonStyle.focusBox
-							: null,
-					] }
-				/>
+			/>
 
-				<View
-					style={ [
-						CarbonStyleSheet.g.flex_initial,
-						baseStyle.marker,
-						checked
-							? mapInteractiveStateStyle_[`${interactiveState}_true_marker`]
-							: null,
-					] }
-				/>
-			</Pressable>
-		)
+			<View
+				style={ [
+					CarbonStyleSheet.g.flex_initial,
+					baseStyle.marker,
+					checked
+						? mapInteractiveStateStyle_[`${interactiveState}_true_marker`]
+						: null,
+				] }
+			/>
+		</Pressable>
+	)
 
-	},
-)
+}
 
 const
 	size =

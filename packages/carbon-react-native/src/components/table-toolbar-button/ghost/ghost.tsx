@@ -1,8 +1,4 @@
 import {
-	forwardRef,
-} from "react"
-
-import {
 	Ghost as Button,
 } from "../../button/ghost/ghost"
 
@@ -14,30 +10,20 @@ import type {
 	GhostProps,
 } from "./ghost-props"
 
-import type {
-	GhostRef,
-} from "./ghost-ref"
+export function Ghost({
+	size: sizeProp,
+	...props
+}: GhostProps) {
 
-export const Ghost = forwardRef<GhostRef, GhostProps>(
-	function Ghost(
-		{
-			size: sizeProp,
-			...props
-		},
-		ref,
-	) {
+	const
+		size =
+			useSize()
 
-		const
-			size =
-				useSize()
+	return (
+		<Button
+			{ ...props }
+			size={ sizeProp ?? size }
+		/>
+	)
 
-		return (
-			<Button
-				ref={ ref }
-				{ ...props }
-				size={ sizeProp ?? size }
-			/>
-		)
-
-	},
-)
+}

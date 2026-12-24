@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -23,41 +22,35 @@ import type {
  * 
  * You may use this if your app provides custom localization options.
  */
-export const ScrollView = forwardRef<ReactNativeScrollView, ScrollViewProps>(
-	function ScrollView(
-		{
-			dir: dirProp,
-			style,
-			contentContainerStyle,
-			...props
-		},
-		ref,
-	) {
+export function ScrollView({
+	dir: dirProp,
+	style,
+	contentContainerStyle,
+	...props
+}: ScrollViewProps) {
 
-		const
-			globalConfigContext =
-				useContext(GlobalConfigContext),
+	const
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-			dir =
-				dirProp ??
-				globalConfigContext.rtl ? "rtl" : "ltr"
+		dir =
+			dirProp ??
+			globalConfigContext.rtl ? "rtl" : "ltr"
 
-		return (
-			<ReactNativeScrollView
-				ref={ ref }
-				{ ...props }
-				// @ts-expect-error HTML
-				dir={ dir }
-				style={ [
-					dir == "rtl" ? CarbonStyleSheet.g.rtl : undefined,
-					style,
-				] }
-				contentContainerStyle={ [
-					dir == "rtl" ? CarbonStyleSheet.g.rtl : undefined,
-					contentContainerStyle,
-				] }
-			/>
-		)
+	return (
+		<ReactNativeScrollView
+			{ ...props }
+			// @ts-expect-error HTML
+			dir={ dir }
+			style={ [
+				dir == "rtl" ? CarbonStyleSheet.g.rtl : undefined,
+				style,
+			] }
+			contentContainerStyle={ [
+				dir == "rtl" ? CarbonStyleSheet.g.rtl : undefined,
+				contentContainerStyle,
+			] }
+		/>
+	)
 
-	},
-) as unknown as typeof ReactNativeScrollView & ReactNativeScrollView
+}

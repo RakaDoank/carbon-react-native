@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useEffect,
 	useImperativeHandle,
 	useRef,
@@ -7,7 +6,7 @@ import {
 
 import {
 	Animated,
-	type View,
+	type ViewInstance,
 } from "react-native"
 
 import * as CarbonStyleSheet from "../../../../carbon-style-sheet"
@@ -20,100 +19,93 @@ import type {
 	OverlayProps,
 } from "./overlay-props"
 
-import type {
-	OverlayRef,
-} from "./overlay-ref"
+export function Overlay({
+	// type,
+	animationConfig,
+	style,
+	ref,
+	...props
+}: OverlayProps) {
 
-export const Overlay = forwardRef<OverlayRef, OverlayProps>(
-	function(
-		{
-			// type,
-			animationConfig,
-			style,
-			...props
-		},
-		ref,
-	) {
+	const
+		viewRef =
+			useRef<ViewInstance>(null),
 
-		const
-			viewRef =
-				useRef<View>(null),
+		opacityRef =
+			useRef(0),
 
-			opacityRef =
-				useRef(0),
+		/**
+		 * 0 = unmounted
+		 * 1 = mounted
+		 */
+		opacity =
+			useRef(new Animated.Value(0))
 
-			/**
-			 * 0 = unmounted
-			 * 1 = mounted
-			 */
-			opacity =
-				useRef(new Animated.Value(0))
-
-		useEffect(() => {
-			if(opacityRef.current == 0) {
-				opacityRef.current = 1
-				Animated
-					.timing(
-						opacity.current,
-						{
-							toValue: 1,
-							duration: animationConfig.duration,
-							useNativeDriver: animationConfig.useNativeDriver,
-						},
-					)
-					.start()
-			}
-		}, [
-			animationConfig,
-			opacity,
-		])
-
-		useImperativeHandle(ref, () => {
-			return Object.assign<View, OverlayRefBase>(
-				viewRef.current ?? {} as View,
-				{
-					animateUnmount() {
-						return new Promise(resolve => {
-							opacityRef.current = 0
-							Animated
-								.timing(
-									opacity.current,
-									{
-										toValue: 0,
-										duration: animationConfig.duration,
-										useNativeDriver: animationConfig.useNativeDriver,
-									},
-								)
-								.start(({ finished }) => {
-									if(finished) {
-										resolve()
-									}
-								})
-						})
-					},
-				},
-			)
-		}, [
-			animationConfig,
-			opacity,
-		])
-
-		return (
-			<Animated.View
-				ref={ viewRef }
-				{ ...props }
-				style={ [
-					styleSheet.overlay,
+	useEffect(() => {
+		if(opacityRef.current == 0) {
+			opacityRef.current = 1
+			Animated
+				.timing(
+					opacity.current,
 					{
-						opacity: opacity.current,
+						toValue: 1,
+						duration: animationConfig.duration,
+						useNativeDriver: animationConfig.useNativeDriver,
 					},
-					style,
-				] }
-			/>
-		)
+				)
+				.start()
+		}
+	}, [
+		animationConfig,
+		opacity,
+	])
 
-	},
-)
+	useImperativeHandle(ref, () => {
+		return Object.assign<ViewInstance, OverlayRefBase>(
+			viewRef.current ?? {} as ViewInstance,
+			{
+				animateUnmount() {
+					return new Promise(resolve => {
+						opacityRef.current = 0
+						Animated
+							.timing(
+								opacity.current,
+								{
+									toValue: 0,
+									duration: animationConfig.duration,
+									useNativeDriver: animationConfig.useNativeDriver,
+								},
+							)
+							.start(({ finished }) => {
+								if(finished) {
+									resolve()
+								}
+							})
+					})
+				},
+			},
+		)
+	}, [
+		animationConfig,
+		opacity,
+	])
+
+	return (
+		<Animated.View
+			ref={ viewRef }
+			{ ...props }
+			style={ [
+				styleSheet.overlay,
+				{
+					// eslint-disable-next-line react-hooks/refs
+					opacity: opacity.current,
+				},
+				style,
+			] }
+		/>
+	)
+
+}
 
 const
 	styleSheet =

@@ -1,6 +1,6 @@
 import type {
 	ScrollViewProps,
-} from "react-native"
+} from "../scroll-view"
 
 import type {
 	TableToolbarSize,

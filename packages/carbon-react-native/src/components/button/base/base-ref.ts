@@ -1,6 +1,6 @@
 import type {
-	View,
+	PressableInstance,
 } from "react-native"
 
-export interface BaseRef extends View {
+export interface BaseRef extends PressableInstance {
 }

@@ -1,6 +1,6 @@
 import type {
-	PrimaryRef as Ref,
-} from "../../button/primary/primary-ref"
+	GhostRef as Ref,
+} from "../../button/ghost/ghost-ref"
 
 export interface GhostRef extends Ref {
 }

@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useEffect,
 	useImperativeHandle,
 	useRef,
@@ -16,126 +15,119 @@ import type {
 	ModalProps,
 } from "./modal-props"
 
-import type {
-	ModalRef,
-} from "./modal-ref"
+export function Modal({
+	animationConfig,
+	style,
+	ref,
+	...props
+}: ModalProps) {
 
-export const Modal = forwardRef<ModalRef, ModalProps>(
-	function(
-		{
-			animationConfig,
-			style,
-			...props
-		},
-		ref,
-	) {
+	const
+		initialAnimation =
+			useRef(false),
 
-		const
-			initialAnimation =
-				useRef(false),
+		/**
+		 * - 0 = unmounted
+		 * - 1 = mounted
+		 * - 2 = hidden behind of next dialog
+		 */
+		interpolation =
+			useRef(new Animated.Value(0))
 
-			/**
-			 * - 0 = unmounted
-			 * - 1 = mounted
-			 * - 2 = hidden behind of next dialog
-			 */
-			interpolation =
-				useRef(new Animated.Value(0))
+	useEffect(() => {
+		if(!initialAnimation.current) {
+			initialAnimation.current = true
+			Animated.timing(
+				interpolation.current,
+				{
+					toValue: 1,
+					duration: Array.isArray(animationConfig.duration)
+						? animationConfig.duration[1]
+						: animationConfig.duration,
+					easing: Array.isArray(animationConfig.modalEasing)
+						? animationConfig.modalEasing[1]
+						: animationConfig.modalEasing,
+					useNativeDriver: animationConfig.useNativeDriver,
+				},
+			).start()
+		}
+	}, [
+		animationConfig,
+		interpolation,
+	])
 
-		useEffect(() => {
-			if(!initialAnimation.current) {
-				initialAnimation.current = true
-				Animated.timing(
-					interpolation.current,
-					{
-						toValue: 1,
-						duration: Array.isArray(animationConfig.duration)
-							? animationConfig.duration[1]
-							: animationConfig.duration,
-						easing: Array.isArray(animationConfig.modalEasing)
-							? animationConfig.modalEasing[1]
-							: animationConfig.modalEasing,
-						useNativeDriver: animationConfig.useNativeDriver,
-					},
-				).start()
-			}
-		}, [
-			animationConfig,
-			interpolation,
-		])
-
-		useImperativeHandle(ref, () => {
-			return {
-				toState(value) {
-					return new Promise(resolve => {
-						Animated
-							.timing(
+	useImperativeHandle(ref, () => {
+		return {
+			toState(value) {
+				return new Promise(resolve => {
+					Animated
+						.timing(
+							interpolation.current,
+							{
+								toValue: value,
+								duration: Array.isArray(animationConfig.duration)
+									? animationConfig.duration[value]
+									: animationConfig.duration,
+								easing: Array.isArray(animationConfig.modalEasing)
+									? animationConfig.modalEasing[value]
+									: animationConfig.modalEasing,
+								useNativeDriver: animationConfig.useNativeDriver,
+							},
+						)
+						.start(({ finished }) => {
+							if(finished) {
+								resolve()
+							}
+						})
+				})
+			},
+			fromToState(from, to) {
+				return new Promise(resolve => {
+					Animated
+						.sequence([
+							Animated.timing(interpolation.current, { toValue: from, duration: 0, useNativeDriver: true }),
+							Animated.timing(
 								interpolation.current,
 								{
-									toValue: value,
+									toValue: to,
 									duration: Array.isArray(animationConfig.duration)
-										? animationConfig.duration[value]
+										? animationConfig.duration[to]
 										: animationConfig.duration,
 									easing: Array.isArray(animationConfig.modalEasing)
-										? animationConfig.modalEasing[value]
+										? animationConfig.modalEasing[to]
 										: animationConfig.modalEasing,
 									useNativeDriver: animationConfig.useNativeDriver,
 								},
-							)
-							.start(({ finished }) => {
-								if(finished) {
-									resolve()
-								}
-							})
-					})
-				},
-				fromToState(from, to) {
-					return new Promise(resolve => {
-						Animated
-							.sequence([
-								Animated.timing(interpolation.current, { toValue: from, duration: 0, useNativeDriver: true }),
-								Animated.timing(
-									interpolation.current,
-									{
-										toValue: to,
-										duration: Array.isArray(animationConfig.duration)
-											? animationConfig.duration[to]
-											: animationConfig.duration,
-										easing: Array.isArray(animationConfig.modalEasing)
-											? animationConfig.modalEasing[to]
-											: animationConfig.modalEasing,
-										useNativeDriver: animationConfig.useNativeDriver,
-									},
-								),
-							])
-							.start(({ finished }) => {
-								if(finished) {
-									resolve()
-								}
-							})
-					})
-				},
-			}
-		}, [
-			animationConfig,
-			interpolation,
-		])
+							),
+						])
+						.start(({ finished }) => {
+							if(finished) {
+								resolve()
+							}
+						})
+				})
+			},
+		}
+	}, [
+		animationConfig,
+		interpolation,
+	])
 
-		return (
-			<Animated.View
-				{ ...props }
-				style={ [
-					StyleSheet.absoluteFill,
-					CarbonStyleSheet.g.items_center,
-					CarbonStyleSheet.g.justify_center,
-					animationConfig.modalStyleFactory(interpolation.current, interpolationInputRange),
-					style,
-				] }
-			/>
-		)
+	return (
+		<Animated.View
+			{ ...props }
+			style={ [
+				StyleSheet.absoluteFill,
+				CarbonStyleSheet.g.items_center,
+				CarbonStyleSheet.g.justify_center,
+				// eslint-disable-next-line react-hooks/refs
+				animationConfig.modalStyleFactory(interpolation.current, interpolationInputRange),
+				style,
+			] }
+		/>
+	)
 
-	},
-)
+}
 
 const
 	interpolationInputRange =

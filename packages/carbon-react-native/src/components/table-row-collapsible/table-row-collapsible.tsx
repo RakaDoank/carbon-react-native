@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useContext,
 	useImperativeHandle,
@@ -66,208 +65,203 @@ import type {
 } from "./table-row-collapsible-props"
 
 import type {
-	TableRowCollapsibleRef,
-} from "./table-row-collapsible-ref"
-
-import type {
 	TableRowCollapsibleRefBase,
 } from "./table-row-collapsible-ref-base"
 
-export const TableRowCollapsible = forwardRef<TableRowCollapsibleRef, TableRowCollapsibleProps>(
-	function TableRowCollapsible(
-		{
-			// +++ Picked CollapsibleProps +++
-			defaultOpen,
-			open: openProp,
-			motion,
-			onToggle,
-			onOpened,
-			onClosed,
-			// --- Picked CollapsibleProps ---
-			size: sizeProp,
-			content,
-			contentContainerProps,
-			collapsibleProps,
-			tableCellChevronProps,
-			onPressChevron,
-			children,
-			style,
-			...props
-		},
-		ref,
-	) {
+export function TableRowCollapsible({
+	// +++ Picked CollapsibleProps +++
+	defaultOpen,
+	open: openProp,
+	motion,
+	onToggle,
+	onOpened,
+	onClosed,
+	// --- Picked CollapsibleProps ---
+	size: sizeProp,
+	content,
+	contentContainerProps,
+	collapsibleProps,
+	tableCellChevronProps,
+	onPressChevron,
+	children,
+	style,
+	ref,
+	...props
+}: TableRowCollapsibleProps) {
 
-		const
-			tableContext =
-				useContext(TableContext),
+	const
+		tableContext =
+			useContext(TableContext),
 
-			tableRowRef =
-				useRef<TableRowRef>(null),
+		tableRowRef =
+			useRef<TableRowRef>(null),
 
-			size =
-				useMemo(() => {
-					return sizeProp ?? tableContext.rowSize
-				}, [
-					sizeProp,
-					tableContext.rowSize,
-				]),
+		size =
+			useMemo(() => {
+				return sizeProp ?? tableContext.rowSize
+			}, [
+				sizeProp,
+				tableContext.rowSize,
+			]),
 
-			[openSelf, setOpenSelf] =
-				useState(!!defaultOpen),
+		[openSelf, setOpenSelf] =
+			useState(!!defaultOpen),
 
-			controlled =
-				typeof openProp !== "undefined",
+		controlled =
+			typeof openProp !== "undefined",
 
-			open =
-				controlled ? !!openProp : openSelf
+		open =
+			controlled ? !!openProp : openSelf
 
-		const
-			onPress: PressableProps["onPress"] =
-				useCallback(event => {
-					if(tableCellChevronProps?.pressableProps?.onPress) {
-						tableCellChevronProps.pressableProps.onPress(event)
-					} else if(onPressChevron) {
-						onPressChevron(event)
-					}
+	const
+		onPress: PressableProps["onPress"] =
+			useCallback(event => {
+				if(tableCellChevronProps?.pressableProps?.onPress) {
+					tableCellChevronProps.pressableProps.onPress(event)
+				} else if(onPressChevron) {
+					onPressChevron(event)
+				}
 
-					if(!controlled) {
-						setOpenSelf(s => !s)
-					}
-				}, [
-					tableCellChevronProps,
-					onPressChevron,
-					controlled,
-				]),
+				if(!controlled) {
+					setOpenSelf(s => !s)
+				}
+			}, [
+				tableCellChevronProps,
+				onPressChevron,
+				controlled,
+			]),
 
-			onClosedHandler: NonNullable<CollapsibleProps["onClosed"]> =
-				useCallback(() => {
-					onClosed?.()
-				}, [
-					onClosed,
-				])
+		onClosedHandler: NonNullable<CollapsibleProps["onClosed"]> =
+			useCallback(() => {
+				onClosed?.()
+			}, [
+				onClosed,
+			])
 
-		useImperativeHandle(ref, () => {
-			return Object.assign<TableRowRef, TableRowCollapsibleRefBase>(
-				tableRowRef.current ?? {} as TableRowRef,
-				{
-					get open() {
-						return open
-					},
-					setOpen(value) {
-						if(!controlled) {
-							setOpenSelf(value)
-						}
-					},
+	useImperativeHandle(ref, () => {
+		return Object.defineProperty(
+			tableRowRef.current ?? {} as TableRowRef,
+			"open",
+			{
+				get() {
+					return open
 				},
-			)
-		}, [
-			open,
-			controlled,
-		])
+				set(value: TableRowCollapsibleRefBase["open"]) {
+					if(!controlled) {
+						setOpenSelf(value)
+					}
+				},
+				configurable: true,
+				enumerable: true,
+			},
+		) as TableRowRef & TableRowCollapsibleRefBase
+	}, [
+		open,
+		controlled,
+	])
 
-		return (
-			<TableRow
-				ref={ tableRowRef }
-				{ ...props }
+	return (
+		<TableRow
+			ref={ tableRowRef }
+			{ ...props }
+			style={ [
+				CarbonStyleSheet.g.flex_col, // override the row flex direction since TableRow is not directly the parent of children
+				CarbonStyleSheet.g.items_stretch,
+				// expanded
+				// 	? CarbonStyleSheet.g.h_auto
+				// 	: undefined,
+				CarbonStyleSheet.g.h_auto,
+				styleSheet.tableRowCollapsible,
+				style,
+			] }
+		>
+			<Box
 				style={ [
-					CarbonStyleSheet.g.flex_col, // override the row flex direction since TableRow is not directly the parent of children
-					CarbonStyleSheet.g.items_stretch,
-					// expanded
-					// 	? CarbonStyleSheet.g.h_auto
-					// 	: undefined,
-					CarbonStyleSheet.g.h_auto,
-					styleSheet.tableRowCollapsible,
-					style,
+					CarbonStyleSheet.g.flex_auto,
+					CarbonStyleSheet.g.flex_row,
+					size === "extra_large"
+						? CarbonStyleSheet.g.pt_05
+						: CarbonStyleSheet.g.items_center,
+					// expanded ? TableRowStyleSheetHeight[size] : undefined,
+					TableRowStyleSheetHeight[size],
 				] }
 			>
-				<Box
-					style={ [
-						CarbonStyleSheet.g.flex_auto,
-						CarbonStyleSheet.g.flex_row,
-						size === "extra_large"
-							? CarbonStyleSheet.g.pt_05
-							: CarbonStyleSheet.g.items_center,
-						// expanded ? TableRowStyleSheetHeight[size] : undefined,
-						TableRowStyleSheetHeight[size],
-					] }
+				<TableCellChevron
+					{ ...tableCellChevronProps }
+					open={ open }
+					invisible={ !content }
+					pressableProps={{
+						...tableCellChevronProps?.pressableProps,
+						onPress,
+					}}
+				/>
+
+				{ children }
+			</Box>
+
+			{ !!content && (
+				<Collapsible
+					{ ...collapsibleProps }
+					role={ collapsibleProps?.role ?? "table" }
+					open={ open }
+					motion={ motion }
+					onToggle={ onToggle }
+					onOpened={ onOpened }
+					onClosed={ onClosedHandler }
+					contentContainerProps={{
+						...contentContainerProps,
+						role: contentContainerProps?.role ?? "row",
+						style: [
+							CarbonStyleSheet.g.flex_auto,
+							CarbonStyleSheet.g.flex_row,
+							CarbonStyleSheet.g.items_stretch,
+							TableRowStyleSheetHeight[size],
+							size === "extra_large"
+								? CarbonStyleSheet.g.pt_05
+								: CarbonStyleSheet.g.items_center,
+							collapsibleProps?.contentContainerProps?.style,
+						],
+					}}
 				>
-					<TableCellChevron
-						{ ...tableCellChevronProps }
-						open={ open }
-						invisible={ !content }
-						pressableProps={{
-							...tableCellChevronProps?.pressableProps,
-							onPress,
-						}}
+					<ContentContainerBorder
+						style={ [
+							CarbonStyleSheet.g.absolute,
+							styleSheet.contentContainerBorder,
+							{
+								left: tableCellChevronProps?.width ?? (36 + 16),
+							},
+						] }
 					/>
 
-					{ children }
-				</Box>
+					{ /* empty cell */ }
+					<TableCell
+						width={ tableCellChevronProps?.width ?? 36 }
+						style={ [
+							CarbonStyleSheet.g.flex_initial,
+						] }
+					/>
 
-				{ !!content && (
-					<Collapsible
-						{ ...collapsibleProps }
-						role={ collapsibleProps?.role ?? "table" }
-						open={ open }
-						motion={ motion }
-						onToggle={ onToggle }
-						onOpened={ onOpened }
-						onClosed={ onClosedHandler }
-						contentContainerProps={{
-							...contentContainerProps,
-							role: contentContainerProps?.role ?? "row",
-							style: [
-								CarbonStyleSheet.g.flex_auto,
-								CarbonStyleSheet.g.flex_row,
-								CarbonStyleSheet.g.items_stretch,
-								TableRowStyleSheetHeight[size],
-								size === "extra_large"
-									? CarbonStyleSheet.g.pt_05
-									: CarbonStyleSheet.g.items_center,
-								collapsibleProps?.contentContainerProps?.style,
-							],
-						}}
-					>
-						<ContentContainerBorder
-							style={ [
-								CarbonStyleSheet.g.absolute,
-								styleSheet.contentContainerBorder,
-								{
-									left: tableCellChevronProps?.width ?? (36 + 16),
-								},
-							] }
-						/>
+					{/* <Box
+						{ ...contentContainerProps }
+						style={ [
+							CarbonStyleSheet.g.pe_05,
+							CarbonStyleSheet.g.flex_auto,
+							size === "extra_large"
+								? CarbonStyleSheet.g.pt_05
+								: CarbonStyleSheet.g.justify_center,
+							styleSheet.contentContainer,
+							contentContainerBorderStyleSheet[layerContext][interactiveState],
+							contentContainerProps?.style,
+						] }
+					> */}
+					{ content }
+					{/* </Box> */}
+				</Collapsible>
+			) }
+		</TableRow>
+	)
 
-						{ /* empty cell */ }
-						<TableCell
-							width={ tableCellChevronProps?.width ?? 36 }
-							style={ [
-								CarbonStyleSheet.g.flex_initial,
-							] }
-						/>
-
-						{/* <Box
-							{ ...contentContainerProps }
-							style={ [
-								CarbonStyleSheet.g.pe_05,
-								CarbonStyleSheet.g.flex_auto,
-								size === "extra_large"
-									? CarbonStyleSheet.g.pt_05
-									: CarbonStyleSheet.g.justify_center,
-								styleSheet.contentContainer,
-								contentContainerBorderStyleSheet[layerContext][interactiveState],
-								contentContainerProps?.style,
-							] }
-						> */}
-						{ content }
-						{/* </Box> */}
-					</Collapsible>
-				) }
-			</TableRow>
-		)
-
-	},
-)
+}
 
 interface ContentContainerBorderProps extends Omit<ViewProps, "children"> {
 }

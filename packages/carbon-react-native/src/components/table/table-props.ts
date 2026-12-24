@@ -1,10 +1,10 @@
 import type {
-	ScrollViewProps,
-} from "react-native"
-
-import type {
 	BoxProps,
 } from "../box/box-props"
+
+import type {
+	ScrollViewProps,
+} from "../scroll-view/scroll-view-props"
 
 import type {
 	TableRowSize,

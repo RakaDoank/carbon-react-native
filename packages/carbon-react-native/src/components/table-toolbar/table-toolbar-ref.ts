@@ -1,6 +1,6 @@
 import type {
-	ScrollView,
-} from "react-native"
+	ScrollViewRef,
+} from "../scroll-view"
 
-export interface TableToolbarRef extends ScrollView {
+export interface TableToolbarRef extends ScrollViewRef {
 }

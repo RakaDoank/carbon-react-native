@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -36,71 +35,61 @@ import type {
 	InlineLoadingProps,
 } from "./inline-loading-props"
 
-import type {
-	InlineLoadingRef,
-} from "./inline-loading-ref"
+export function InlineLoading({
+	state = "active",
+	text,
+	style,
+	"aria-label": ariaLabel,
+	textProps,
+	...props
+}: InlineLoadingProps) {
 
-export const InlineLoading = forwardRef<InlineLoadingRef, InlineLoadingProps>(
-	function InlineLoading(
-		{
-			state = "active",
-			text,
-			style,
-			"aria-label": ariaLabel,
-			textProps,
-			...props
-		},
-		ref,
-	) {
+	const
+		themeContext =
+			useContext(ThemeContext)
 
-		const
-			themeContext =
-				useContext(ThemeContext)
+	return (
+		<Box
+			{ ...props }
+			aria-label={ ariaLabel ?? text }
+			style={ [
+				CarbonStyleSheet.g.flex_row,
+				CarbonStyleSheet.g.items_center,
+				styleSheet.inlineLoading,
+				style,
+			] }
+		>
+			{ state == "active" ? (
+				<Loading
+					type="small"
+				/>
+			) : state == "error" ? (
+				<IconErrorFilled
+					width={ 16 }
+					height={ 16 }
+					fill={ mapIconErrorColor[themeContext.colorScheme] }
+				/>
+			) : state == "finished" ? (
+				<IconCheckmarkFilled
+					width={ 16 }
+					height={ 16 }
+					fill={ mapIconCheckmarkColor[themeContext.colorScheme] }
+				/>
+			) : null }
 
-		return (
-			<Box
-				ref={ ref }
-				{ ...props }
-				aria-label={ ariaLabel ?? text }
-				style={ [
-					CarbonStyleSheet.g.flex_row,
-					CarbonStyleSheet.g.items_center,
-					styleSheet.inlineLoading,
-					style,
-				] }
-			>
-				{ state == "active" ? (
-					<Loading
-						type="small"
-					/>
-				) : state == "error" ? (
-					<IconErrorFilled
-						width={ 16 }
-						height={ 16 }
-						fill={ mapIconErrorColor[themeContext.colorScheme] }
-					/>
-				) : state == "finished" ? (
-					<IconCheckmarkFilled
-						width={ 16 }
-						height={ 16 }
-						fill={ mapIconCheckmarkColor[themeContext.colorScheme] }
-					/>
-				) : null }
+			{ !!text && (
+				<Text
+					{ ...textProps }
+					type="body_compact_01"
+					style={ [carbonStyleSheet.text, textProps?.style] }
+				>
+					{ text }
+				</Text>
+			) }
+		</Box>
+	)
 
-				{ !!text && (
-					<Text
-						{ ...textProps }
-						type="body_compact_01"
-						style={ [carbonStyleSheet.text, textProps?.style] }
-					>
-						{ text }
-					</Text>
-				) }
-			</Box>
-		)
-
-	},
-)
+}
 
 const
 	styleSheet =

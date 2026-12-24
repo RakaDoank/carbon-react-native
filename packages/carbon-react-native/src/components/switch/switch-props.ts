@@ -10,6 +10,10 @@ import type {
 } from "react-native-web"
 
 import type {
+	SwitchRef,
+} from "./switch-ref"
+
+import type {
 	SwitchSize,
 } from "./switch-size"
 
@@ -40,4 +44,5 @@ export interface SwitchProps extends Omit<PressableProps, "children"> {
 	onChange?: (value: boolean) => void,
 	style?: StyleProp<ViewStyle>,
 	dir?: RNWViewProps["dir"],
+	ref?: React.Ref<SwitchRef>,
 }

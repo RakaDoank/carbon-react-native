@@ -1,3 +1,3 @@
 export * from "./error"
-export * from "./error-props"
-export * from "./error-ref"
+export type * from "./error-props"
+export type * from "./error-ref"

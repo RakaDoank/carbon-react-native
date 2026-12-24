@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -25,38 +24,28 @@ import type {
 	SubtitleLinkProps,
 } from "./subtitle-link-props"
 
-import type {
-	SubtitleLinkRef,
-} from "./subtitle-link-ref"
+export function SubtitleLink({
+	style,
+	...props
+}: SubtitleLinkProps) {
 
-export const SubtitleLink = forwardRef<SubtitleLinkRef, SubtitleLinkProps>(
-	function SubtitleLink(
-		{
-			style,
-			...props
-		},
-		ref,
-	) {
+	useContext(ThemeContext)
 
-		useContext(ThemeContext)
+	const
+		variantContext =
+			useContext(VariantContext)
 
-		const
-			variantContext =
-				useContext(VariantContext)
+	return (
+		<Subtitle
+			{ ...props }
+			style={ [
+				mapTextColorStyle[variantContext.color],
+				style,
+			] }
+		/>
+	)
 
-		return (
-			<Subtitle
-				{ ...props }
-				ref={ ref }
-				style={ [
-					mapTextColorStyle[variantContext.color],
-					style,
-				] }
-			/>
-		)
-
-	},
-)
+}
 
 const
 	mapTextColorStyle =

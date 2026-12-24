@@ -1,6 +1,6 @@
 import type {
-	View,
-} from "react-native"
+	BoxRef,
+} from "../box"
 
-export interface CheckboxGroupRef extends View {
+export interface CheckboxGroupRef extends BoxRef {
 }

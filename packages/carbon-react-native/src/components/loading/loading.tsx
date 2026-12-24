@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 	useEffect,
 	useRef,
@@ -38,78 +37,71 @@ import type {
 	LoadingProps,
 } from "./loading-props"
 
-import type {
-	LoadingRef,
-} from "./loading-ref"
+export function Loading({
+	type = "large",
+	style,
+	ref,
+	...props
+}: LoadingProps) {
 
-export const Loading = forwardRef<LoadingRef, LoadingProps>(
-	function(
-		{
-			type = "large",
-			style,
-			...props
-		},
-		ref,
-	) {
+	const
+		layerContext =
+			useContext(LayerContext),
 
-		const
-			layerContext =
-				useContext(LayerContext),
+		themeContext =
+			useContext(ThemeContext),
 
-			themeContext =
-				useContext(ThemeContext),
+		/**
+		 * To animate degree unit, we have to animate it through interpolation
+		 * 
+		 * - 0 = 0deg
+		 * - 1 = 360deg
+		 */
+		rotationValue =
+			useRef(new Animated.Value(0))
 
-			/**
-			 * To animate degree unit, we have to animate it through interpolation
-			 * 
-			 * - 0 = 0deg
-			 * - 1 = 360deg
-			 */
-			rotationValue =
-				useRef(new Animated.Value(0))
-
-		useEffect(() => {
-			const loop = Animated.loop(
-				Animated.timing(
-					rotationValue.current,
-					{
-						toValue: 1,
-						duration: Motion.Duration.slow_02,
-						easing: Easing.linear,
-						useNativeDriver: false,
-					},
-				),
+	useEffect(() => {
+		const loop = Animated.loop(
+			Animated.timing(
+				rotationValue.current,
 				{
-					iterations: -1,
+					toValue: 1,
+					duration: Motion.Duration.slow_02,
+					easing: value => Easing.linear(value),
+					useNativeDriver: false,
 				},
-			)
-			loop.start()
-			return loop.stop
-		}, [])
-
-		return (
-			<AnimatedCircularProgress
-				forwardedRef={ ref }
-				{ ...props }
-				type={ type }
-				circleStrokeColor={ MapCircleStrokeColor[themeContext.colorScheme] }
-				circleBackgroundColor={ MapCircleBackgroundColor[layerContext][themeContext.colorScheme] }
-				style={ [
-					{
-						transform: [{
-							rotateZ: rotationValue.current.interpolate({
-								inputRange: [0, 1],
-								outputRange: ["0deg", "360deg"],
-							}),
-						}],
-					},
-					style,
-				] }
-			/>
+			),
+			{
+				iterations: -1,
+			},
 		)
+		loop.start()
+		return loop.stop
+	}, [])
 
-	},
-)
+	return (
+		<AnimatedCircularProgress
+			forwardedRef={ ref }
+			{ ...props }
+			type={ type }
+			circleStrokeColor={ MapCircleStrokeColor[themeContext.colorScheme] }
+			circleBackgroundColor={ MapCircleBackgroundColor[layerContext][themeContext.colorScheme] }
+			style={ [
+				{
+					transform: [{
+						// eslint-disable-next-line react-hooks/refs
+						rotateZ: rotationValue.current.interpolate({
+							inputRange: [0, 1],
+							outputRange: ["0deg", "360deg"],
+						}),
+					}],
+				},
+				style,
+			] }
+		/>
+	)
+
+}
 
 const
 	AnimatedCircularProgress =

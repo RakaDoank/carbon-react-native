@@ -1,12 +1,12 @@
 import type {
-	ViewProps,
-} from "react-native"
+	BoxProps,
+} from "../box/box-props"
 
 import type {
 	TableCellTextProps,
 } from "../table-cell-text/table-cell-text-props"
 
-export interface TableCellProps extends ViewProps {
+export interface TableCellProps extends BoxProps {
 	/**
 	 * Fixed width of the cell used to ensure consistent column alignment across rows.
 	 * 

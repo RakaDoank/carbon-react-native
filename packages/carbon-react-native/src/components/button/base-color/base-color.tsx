@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useContext,
 	useState,
@@ -40,186 +39,176 @@ import type {
 } from "./base-color-props"
 
 import type {
-	BaseColorRef,
-} from "./base-color-ref"
-
-import type {
 	BaseColorState,
 } from "./base-color-state"
 
-export const BaseColor = forwardRef<BaseColorRef, BaseColorProps>(
-	function BaseColor(
-		{
-			disabled,
-			style,
-			textProps,
-			android_rippleEffectColor,
-			colorStateStyle,
-			Icon,
-			iconProps,
-			iconNode,
-			InlineLoading,
-			inlineLoadingProps,
-			onBlur,
-			onFocus,
-			onHoverIn,
-			onHoverOut,
-			onPressIn,
-			onPressOut,
-			android_ripple,
-			...props
-		},
-		ref,
-	) {
+export function BaseColor({
+	disabled,
+	style,
+	textProps,
+	android_rippleEffectColor,
+	colorStateStyle,
+	Icon,
+	iconProps,
+	iconNode,
+	InlineLoading,
+	inlineLoadingProps,
+	onBlur,
+	onFocus,
+	onHoverIn,
+	onHoverOut,
+	onPressIn,
+	onPressOut,
+	android_ripple,
+	...props
+}: BaseColorProps) {
 
-		const
-			globalConfigContext =
-				useContext(GlobalConfigContext),
+	const
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-			themeContext =
-				useContext(ThemeContext)
+		themeContext =
+			useContext(ThemeContext)
 
-		const
-			[state, setState] =
-				useState({
+	const
+		[state, setState] =
+			useState({
+				focused: false,
+				hovered: false,
+				pressed: false,
+			})
+	// Can't continue from this var.
+	// eslint-plugin-react-hooks will complains
+
+	const
+		blurHandler: NonNullable<BaseProps["onBlur"]> =
+			useCallback(event => {
+				onBlur?.(event)
+				setState(state_ => ({
+					...state_,
 					focused: false,
+				}))
+			}, [
+				onBlur,
+			]),
+
+		focusHandler: NonNullable<BaseProps["onFocus"]> =
+			useCallback(event => {
+				onFocus?.(event)
+				setState(state_ => ({
+					...state_,
+					focused: true,
+				}))
+			}, [
+				onFocus,
+			]),
+
+		hoverInHandler: NonNullable<BaseProps["onHoverIn"]> =
+			useCallback(event => {
+				onHoverIn?.(event)
+				setState(state_ => ({
+					...state_,
+					hovered: true,
+				}))
+			}, [
+				onHoverIn,
+			]),
+
+		hoverOutHandler: NonNullable<BaseProps["onHoverIn"]> =
+			useCallback(event => {
+				onHoverOut?.(event)
+				setState(state_ => ({
+					...state_,
 					hovered: false,
+				}))
+			}, [
+				onHoverOut,
+			]),
+
+		pressInHandler: NonNullable<BaseProps["onPressIn"]> =
+			useCallback(event => {
+				onPressIn?.(event)
+				setState(state_ => ({
+					...state_,
+					pressed: true,
+				}))
+			}, [
+				onPressIn,
+			]),
+
+		pressOutHandler: NonNullable<BaseProps["onPressOut"]> =
+			useCallback(event => {
+				onPressOut?.(event)
+				setState(state_ => ({
+					...state_,
 					pressed: false,
-				})
-		// Can't continue from this var.
-		// eslint-plugin-react-hooks will complains
+				}))
+			}, [
+				onPressOut,
+			]),
 
-		const
-			blurHandler: NonNullable<BaseProps["onBlur"]> =
-				useCallback(event => {
-					onBlur?.(event)
-					setState(state_ => ({
-						...state_,
-						focused: false,
-					}))
-				}, [
-					onBlur,
-				]),
+		stateStyle =
+			getStateStyle(
+				colorStateStyle,
+				{
+					...state,
+					disabled: !!disabled,
+				},
+				android_ripple
+					? true
+					: android_ripple === null ? false : globalConfigContext.android_buttonRippleEffect,
+			)
 
-			focusHandler: NonNullable<BaseProps["onFocus"]> =
-				useCallback(event => {
-					onFocus?.(event)
-					setState(state_ => ({
-						...state_,
-						focused: true,
-					}))
-				}, [
-					onFocus,
-				]),
+	return (
+		<Base
+			{ ...props }
+			android_ripple={ android_ripple ?? globalConfigContext.android_buttonRippleEffect ? {
+				// color: colorStateStyle.background.pressed.backgroundColor,
+				color: android_rippleEffectColor,
+			} : undefined }
+			backgroundNode={
+				<View
+					style={ [
+						styleSheet.innerFocusBox,
+						state.focused
+							? mapInnerFocusBoxActiveStyle[themeContext.colorScheme]
+							: null,
+					] }
+				/>
+			}
+			disabled={ disabled }
+			onBlur={ blurHandler }
+			onFocus={ focusHandler }
+			onHoverIn={ hoverInHandler }
+			onHoverOut={ hoverOutHandler }
+			onPressIn={ pressInHandler }
+			onPressOut={ pressOutHandler }
+			textProps={{
+				...textProps,
+				style: [stateStyle.text, textProps?.style],
+			}}
+			Icon={ !iconNode ? Icon : undefined }
+			iconProps={{
+				...iconProps,
+				fill: iconProps?.fill ?? stateStyle.icon,
+			}}
+			iconNode={
+				iconNode
+					? (...params) => iconNode(stateStyle.icon, ...params)
+					: undefined
+			}
+			InlineLoading={ InlineLoading }
+			inlineLoadingProps={ inlineLoadingProps }
+			style={ [
+				!InlineLoading || inlineLoadingProps?.state === "inactive"
+					? stateStyle.background
+					: styleSheet.withInlineLoading,
+				style,
+			] }
+		/>
+	)
 
-			hoverInHandler: NonNullable<BaseProps["onHoverIn"]> =
-				useCallback(event => {
-					onHoverIn?.(event)
-					setState(state_ => ({
-						...state_,
-						hovered: true,
-					}))
-				}, [
-					onHoverIn,
-				]),
-
-			hoverOutHandler: NonNullable<BaseProps["onHoverIn"]> =
-				useCallback(event => {
-					onHoverOut?.(event)
-					setState(state_ => ({
-						...state_,
-						hovered: false,
-					}))
-				}, [
-					onHoverOut,
-				]),
-
-			pressInHandler: NonNullable<BaseProps["onPressIn"]> =
-				useCallback(event => {
-					onPressIn?.(event)
-					setState(state_ => ({
-						...state_,
-						pressed: true,
-					}))
-				}, [
-					onPressIn,
-				]),
-
-			pressOutHandler: NonNullable<BaseProps["onPressOut"]> =
-				useCallback(event => {
-					onPressOut?.(event)
-					setState(state_ => ({
-						...state_,
-						pressed: false,
-					}))
-				}, [
-					onPressOut,
-				]),
-
-			stateStyle =
-				getStateStyle(
-					colorStateStyle,
-					{
-						...state,
-						disabled: !!disabled,
-					},
-					android_ripple
-						? true
-						: android_ripple === null ? false : globalConfigContext.android_buttonRippleEffect,
-				)
-
-		return (
-			<Base
-				{ ...props }
-				ref={ ref }
-				android_ripple={ android_ripple ?? globalConfigContext.android_buttonRippleEffect ? {
-					// color: colorStateStyle.background.pressed.backgroundColor,
-					color: android_rippleEffectColor,
-				} : undefined }
-				backgroundNode={
-					<View
-						style={ [
-							styleSheet.innerFocusBox,
-							state.focused
-								? mapInnerFocusBoxActiveStyle[themeContext.colorScheme]
-								: null,
-						] }
-					/>
-				}
-				disabled={ disabled }
-				onBlur={ blurHandler }
-				onFocus={ focusHandler }
-				onHoverIn={ hoverInHandler }
-				onHoverOut={ hoverOutHandler }
-				onPressIn={ pressInHandler }
-				onPressOut={ pressOutHandler }
-				textProps={{
-					...textProps,
-					style: [stateStyle.text, textProps?.style],
-				}}
-				Icon={ !iconNode ? Icon : undefined }
-				iconProps={{
-					...iconProps,
-					fill: iconProps?.fill ?? stateStyle.icon,
-				}}
-				iconNode={
-					iconNode
-						? (...params) => iconNode(stateStyle.icon, ...params)
-						: undefined
-				}
-				InlineLoading={ InlineLoading }
-				inlineLoadingProps={ inlineLoadingProps }
-				style={ [
-					!InlineLoading || inlineLoadingProps?.state === "inactive"
-						? stateStyle.background
-						: styleSheet.withInlineLoading,
-					style,
-				] }
-			/>
-		)
-
-	},
-)
+}
 
 const
 	styleSheet =

@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useImperativeHandle,
 	useRef,
@@ -18,56 +17,48 @@ import type {
 	ToastProviderProps,
 } from "./toast-provider-props"
 
-import type {
-	ToastRef,
-} from "./toast-provider-ref"
+export function ToastProvider({
+	children,
+	ref,
+}: ToastProviderProps) {
 
-export const ToastProvider = forwardRef<ToastRef, ToastProviderProps>(
-	function ToastProvider(
-		{
-			children,
-		},
-		ref,
-	) {
+	const
+		overlayRef =
+			useRef<OverlayRef>(null),
 
-		const
-			overlayRef =
-				useRef<OverlayRef>(null),
+		show: ToastContext["show"] =
+			useCallback((...args) => {
+				overlayRef.current?.show(...args)
+			}, []),
 
-			show: ToastContext["show"] =
-				useCallback((...args) => {
-					overlayRef.current?.show(...args)
-				}, []),
+		dismiss: ToastContext["dismiss"] =
+			useCallback((...args) => {
+				overlayRef.current?.dismiss(...args)
+			}, [])
 
-			dismiss: ToastContext["dismiss"] =
-				useCallback((...args) => {
-					overlayRef.current?.dismiss(...args)
-				}, [])
-
-		useImperativeHandle(ref, () => {
-			return {
-				show,
-				dismiss,
-			}
-		}, [
+	useImperativeHandle(ref, () => {
+		return {
 			show,
 			dismiss,
-		])
+		}
+	}, [
+		show,
+		dismiss,
+	])
 
-		return (
-			<ToastContext.Provider
-				value={{
-					show,
-					dismiss,
-				}}
-			>
-				{ children }
+	return (
+		<ToastContext.Provider
+			value={{
+				show,
+				dismiss,
+			}}
+		>
+			{ children }
 
-				<Overlay
-					ref={ overlayRef }
-				/>
-			</ToastContext.Provider>
-		)
+			<Overlay
+				ref={ overlayRef }
+			/>
+		</ToastContext.Provider>
+	)
 
-	},
-)
+}

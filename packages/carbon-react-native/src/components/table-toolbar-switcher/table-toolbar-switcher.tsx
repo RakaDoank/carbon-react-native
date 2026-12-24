@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useImperativeHandle,
 	useRef,
 	useState,
@@ -25,10 +24,6 @@ import type {
 } from "./table-toolbar-switcher-props"
 
 import type {
-	TableToolbarSwitcherRef,
-} from "./table-toolbar-switcher-ref"
-
-import type {
 	TableToolbarSwitcherRefBase,
 } from "./table-toolbar-switcher-ref-base"
 
@@ -38,73 +33,68 @@ import type {
  * This is useful if you want to use both `TableToolbar` and `TableBatchActionBar`,
  * but only show `TableBatchActionBar` and hide `TableToolbar` if some events occured, e.g. a row has been selected.
  */
-export const TableToolbarSwitcher = forwardRef<TableToolbarSwitcherRef, TableToolbarSwitcherProps>(
-	function TableToolbarSwitcher(
-		{
-			defaultNext,
-			next: nextProp,
-			nextContent,
-			...props
-		},
-		ref,
-	) {
+export function TableToolbarSwitcher({
+	defaultNext,
+	next: nextProp,
+	nextContent,
+	ref,
+	...props
+}: TableToolbarSwitcherProps) {
 
 
-		const
-			animatedToolbarRef =
-				useRef<AnimatedToolbarRef>(null),
+	const
+		animatedToolbarRef =
+			useRef<AnimatedToolbarRef>(null),
 
-			[nextSelf, setNextSelf] =
-				useState(!!defaultNext),
+		[nextSelf, setNextSelf] =
+			useState(!!defaultNext),
 
-			next =
-				nextProp ?? nextSelf
+		next =
+			nextProp ?? nextSelf
 
-		useImperativeHandle(ref, () => {
-			return Object.assign<AnimatedToolbarRef, TableToolbarSwitcherRefBase>(
-				animatedToolbarRef.current ?? {} as AnimatedToolbarRef,
-				{
-					next() {
-						if(typeof nextProp === "undefined") {
-							setNextSelf(true)
-						}
-					},
-					prev() {
-						if(typeof nextProp === "undefined") {
-							setNextSelf(false)
-						}
-					},
-					switch() {
-						if(typeof nextProp === "undefined") {
-							setNextSelf(s => !s)
-						}
-					},
+	useImperativeHandle(ref, () => {
+		return Object.assign<AnimatedToolbarRef, TableToolbarSwitcherRefBase>(
+			animatedToolbarRef.current ?? {} as AnimatedToolbarRef,
+			{
+				next() {
+					if(typeof nextProp === "undefined") {
+						setNextSelf(true)
+					}
 				},
-			)
-		}, [
-			nextProp,
-		])
-
-		return (
-			<View
-				style={ [
-					CarbonStyleSheet.g.flex_auto,
-				] }
-			>
-				<AnimatedToolbar
-					ref={ animatedToolbarRef }
-					{ ...props }
-					visible={ !next }
-				/>
-
-				<AnimatedNextContent
-					visible={ next }
-				>
-					{ nextContent }
-				</AnimatedNextContent>
-			</View>
+				prev() {
+					if(typeof nextProp === "undefined") {
+						setNextSelf(false)
+					}
+				},
+				switch() {
+					if(typeof nextProp === "undefined") {
+						setNextSelf(s => !s)
+					}
+				},
+			},
 		)
+	}, [
+		nextProp,
+	])
 
-	},
-)
+	return (
+		<View
+			style={ [
+				CarbonStyleSheet.g.flex_auto,
+			] }
+		>
+			<AnimatedToolbar
+				ref={ animatedToolbarRef }
+				{ ...props }
+				visible={ !next }
+			/>
 
+			<AnimatedNextContent
+				visible={ next }
+			>
+				{ nextContent }
+			</AnimatedNextContent>
+		</View>
+	)
+
+}

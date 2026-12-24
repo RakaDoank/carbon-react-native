@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -38,49 +37,39 @@ import type {
 	RNTextInputProps,
 } from "./rn-text-input-props"
 
-import type {
-	RNTextInputRef,
-} from "./rn-text-input-ref"
+export function RNTextInput({
+	interactiveState,
+	editable,
+	style,
+	placeholderTextColor,
+	dir,
+	...props
+}: RNTextInputProps) {
 
-export const RNTextInput = forwardRef<RNTextInputRef, RNTextInputProps>(
-	function RNTextInput(
-		{
-			interactiveState,
-			editable,
-			style,
-			placeholderTextColor,
-			dir,
-			...props
-		},
-		ref,
-	) {
+	const
+		themeContext =
+			useContext(ThemeContext),
 
-		const
-			themeContext =
-				useContext(ThemeContext),
+		globalConfigContext =
+			useContext(GlobalConfigContext)
 
-			globalConfigContext =
-				useContext(GlobalConfigContext)
+	return (
+		<TextInput
+			{ ...props }
+			editable={ interactiveState === "disabled" || interactiveState === "read_only" ? false : editable }
+			placeholderTextColor={ placeholderTextColor ?? mapPlaceholderTextColor[themeContext.colorScheme] }
+			// @ts-expect-error native HTML
+			dir={ dir ?? globalConfigContext.rtl ? "rtl" : undefined }
+			style={ [
+				styleSheet.rnTextInput,
+				mapStateStyleSheet[themeContext.colorScheme][interactiveState],
+				globalConfigContext.rtl ? CarbonStyleSheet.g.rtl : undefined,
+				style,
+			] }
+		/>
+	)
 
-		return (
-			<TextInput
-				ref={ ref }
-				{ ...props }
-				editable={ interactiveState === "disabled" || interactiveState === "read_only" ? false : editable }
-				placeholderTextColor={ placeholderTextColor ?? mapPlaceholderTextColor[themeContext.colorScheme] }
-				// @ts-expect-error native HTML
-				dir={ dir ?? globalConfigContext.rtl ? "rtl" : undefined }
-				style={ [
-					styleSheet.rnTextInput as unknown as never, // FIXME: i don't know the correct type
-					mapStateStyleSheet[themeContext.colorScheme][interactiveState],
-					globalConfigContext.rtl ? CarbonStyleSheet.g.rtl : undefined,
-					style,
-				] }
-			/>
-		)
-
-	},
-)
+}
 
 const
 	styleSheet =
@@ -97,7 +86,7 @@ const
 				lineHeight: Typography.TypeSets.body_compact_01.lineHeight,
 				...Platform.select({
 					web: {
-						outlineStyle: "none",
+						outlineStyle: "none" as never,
 					},
 				}),
 			},

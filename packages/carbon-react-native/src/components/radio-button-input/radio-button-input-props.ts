@@ -7,6 +7,10 @@ import type {
 	RadioButtonInputInteractiveState,
 } from "./radio-button-input-interactive-state"
 
+import type {
+	RadioButtonInputRef,
+} from "./radio-button-input-ref"
+
 export interface RadioButtonInputProps extends Omit<
 	PressableProps,
 	| "children"
@@ -22,4 +26,5 @@ export interface RadioButtonInputProps extends Omit<
 		value: RadioButtonInputProps["value"],
 	) => void,
 	style?: ViewProps["style"],
+	ref?: React.Ref<RadioButtonInputRef>,
 }

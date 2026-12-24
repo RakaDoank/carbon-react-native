@@ -10,6 +10,10 @@ import type {
 	DialogProviderAnimationConfig,
 } from "./dialog-provider-animation-config"
 
+import type {
+	DialogProviderRef,
+} from "./dialog-provider-ref"
+
 export interface DialogProviderProps {
 	overlayProps?: Omit<OverlayProps, "animationConfig">,
 	/**
@@ -25,4 +29,5 @@ export interface DialogProviderProps {
 	 * @default 'false'
 	 */
 	overlayTouchDismiss?: boolean,
+	ref?: React.Ref<DialogProviderRef>,
 }

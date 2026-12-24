@@ -1,3 +1,3 @@
 export * from "./callout-variant"
-export * from "./callout-variant-props"
-export * from "./callout-variant-ref"
+export type * from "./callout-variant-props"
+export type * from "./callout-variant-ref"

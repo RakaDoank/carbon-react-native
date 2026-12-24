@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -39,87 +38,77 @@ import type {
 	TextInputFluidProps,
 } from "./text-input-fluid-props"
 
-import type {
-	TextInputFluidRef,
-} from "./text-input-fluid-ref"
+export function TextInputFluid({
+	label,
+	helperText,
+	interactiveState,
+	style,
+	textInputStyle,
+	blockStartNode,
+	blockEndNode,
+	...textInputFieldProps
+}: TextInputFluidProps) {
 
-export const TextInputFluid = forwardRef<TextInputFluidRef, TextInputFluidProps>(
-	function TextInputFluid(
-		{
-			label,
-			helperText,
-			interactiveState,
-			style,
-			textInputStyle,
-			blockStartNode,
-			blockEndNode,
-			...textInputFieldProps
-		},
-		ref,
-	) {
+	const
+		themeContext =
+			useContext(ThemeContext)
 
-		const
-			themeContext =
-				useContext(ThemeContext)
-
-		return (
-			<TextInputField
-				ref={ ref }
-				{ ...textInputFieldProps }
-				size="medium"
-				interactiveState={ interactiveState }
-				hideInteractiveStateIcon
-				blockStartNode={ (<>
-					<FormLabel
-						label={ label }
-						style={ styleSheet.label }
+	return (
+		<TextInputField
+			{ ...textInputFieldProps }
+			size="medium"
+			interactiveState={ interactiveState }
+			hideInteractiveStateIcon
+			blockStartNode={ (<>
+				<FormLabel
+					label={ label }
+					style={ styleSheet.label }
+				/>
+				{ blockStartNode }
+			</>) }
+			blockEndNode={ (<>
+				{ !!helperText && (
+					<FormHelperText
+						text={ helperText }
+						style={ [
+							styleSheet.helperText,
+						] }
+						textTrailing={
+							interactiveState === "invalid" ? (
+								<IconWarningFilled
+									width={ 16 }
+									height={ 16 }
+									fill={ mapIconInvalidColor[themeContext.colorScheme] }
+								/>
+							) : interactiveState === "warning" ? (
+								<IconWarningAltFilled
+									width={ 16 }
+									height={ 16 }
+									fill={ mapIconWarningColor[themeContext.colorScheme] }
+								/>
+							) : undefined
+						}
 					/>
-					{ blockStartNode }
-				</>) }
-				blockEndNode={ (<>
-					{ !!helperText && (
-						<FormHelperText
-							text={ helperText }
-							style={ [
-								styleSheet.helperText,
-							] }
-							textTrailing={
-								interactiveState === "invalid" ? (
-									<IconWarningFilled
-										width={ 16 }
-										height={ 16 }
-										fill={ mapIconInvalidColor[themeContext.colorScheme] }
-									/>
-								) : interactiveState === "warning" ? (
-									<IconWarningAltFilled
-										width={ 16 }
-										height={ 16 }
-										fill={ mapIconWarningColor[themeContext.colorScheme] }
-									/>
-								) : undefined
-							}
-						/>
-					) }
-					{ blockEndNode }
-				</>) }
-				style={ [
-					styleSheet.textInputFluid,
-					helperText?.length
-						? styleSheet.textInputFieldMinHeight96
-						: styleSheet.textInputFieldMinHeight64,
-					style,
-				] }
-				textInputStyle={ [
-					helperText?.length
-						? styleSheet.rnTextInputNoBorderBottom
-						: undefined,
-					textInputStyle,
-				] }
-			/>
-		)
+				) }
+				{ blockEndNode }
+			</>) }
+			style={ [
+				styleSheet.textInputFluid,
+				helperText?.length
+					? styleSheet.textInputFieldMinHeight96
+					: styleSheet.textInputFieldMinHeight64,
+				style,
+			] }
+			textInputStyle={ [
+				helperText?.length
+					? styleSheet.rnTextInputNoBorderBottom
+					: undefined,
+				textInputStyle,
+			] }
+		/>
+	)
 
-	},
-)
+}
 
 const
 	styleSheet =

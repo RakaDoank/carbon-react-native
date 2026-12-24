@@ -1,3 +1,3 @@
 export * from "./base"
-export * from "./base-props"
-export * from "./base-ref"
+export type * from "./base-props"
+export type * from "./base-ref"

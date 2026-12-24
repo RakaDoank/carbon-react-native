@@ -2,5 +2,5 @@ import type {
 	ToastContext,
 } from "../../contexts/toast"
 
-export interface ToastRef extends ToastContext {
+export interface ToastProviderRef extends ToastContext {
 }

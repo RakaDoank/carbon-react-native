@@ -1,10 +1,6 @@
-import type {
-	CollapsibleRefBase,
-} from "../collapsible/collapsible-ref-base"
-
-export interface TableRowCollapsibleRefBase extends CollapsibleRefBase {
+export interface TableRowCollapsibleRefBase {
 	/**
-	 * This method does nothing if `open` component prop is defined
+	 * The current and setter open value. The setter does nothing if `open` component prop is defined.
 	 */
-	setOpen: (value: boolean | ((value: boolean) => boolean)) => void,
+	open: boolean,
 }

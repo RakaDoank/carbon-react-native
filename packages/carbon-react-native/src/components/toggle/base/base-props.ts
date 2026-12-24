@@ -1,11 +1,14 @@
 import type {
 	PressableProps,
-	ViewProps,
 } from "react-native"
 
 import type {
 	ViewProps as RNWViewProps,
 } from "react-native-web"
+
+import type {
+	BoxProps,
+} from "../../box/box-props"
 
 import type {
 	FormLabelProps,
@@ -23,7 +26,7 @@ import type {
 	State,
 } from "../state"
 
-export interface BaseProps extends Omit<ViewProps, "children"> {
+export interface BaseProps extends Omit<BoxProps, "children"> {
 	/**
 	 * @default 'normal'
 	 */
@@ -44,7 +47,7 @@ export interface BaseProps extends Omit<ViewProps, "children"> {
 		| "role"
 		| "style"
 	> & {
-		style?: ViewProps["style"],
+		style?: BoxProps["style"],
 	},
 	switchProps?: Omit<
 		SwitchProps,

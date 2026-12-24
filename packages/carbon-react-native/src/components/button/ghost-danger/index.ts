@@ -1,3 +1,3 @@
 export * from "./ghost-danger"
-export * from "./ghost-danger-props"
-export * from "./ghost-danger-ref"
+export type * from "./ghost-danger-props"
+export type * from "./ghost-danger-ref"

@@ -1,3 +1,3 @@
 export * from "./text"
-export * from "./text-props"
-export * from "./text-ref"
+export type * from "./text-props"
+export type * from "./text-ref"

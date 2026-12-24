@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -25,55 +24,45 @@ import type {
 	FormHelperTextProps,
 } from "./form-helper-text-props"
 
-import type {
-	FormHelperTextRef,
-} from "./form-helper-text-ref"
+export function FormHelperText({
+	error,
+	text,
+	textLeading,
+	textTrailing,
+	textProps,
+	style,
+	...props
+}: FormHelperTextProps) {
 
-export const FormHelperText = forwardRef<FormHelperTextRef, FormHelperTextProps>(
-	function FormHelperText(
-		{
-			error,
-			text,
-			textLeading,
-			textTrailing,
-			textProps,
-			style,
-			...props
-		},
-		ref,
-	) {
+	useContext(ThemeContext)
 
-		useContext(ThemeContext)
+	return (
+		<Box
+			{ ...props }
+			style={ [
+				CarbonStyleSheet.g.flex_row,
+				baseStyle.container,
+				style,
+			] }
+		>
+			{ textLeading }
 
-		return (
-			<Box
-				{ ...props }
-				ref={ ref }
+			<Text
+				{ ...textProps }
+				type={ textProps?.type || "helper_text_01" }
 				style={ [
-					CarbonStyleSheet.g.flex_row,
-					baseStyle.container,
-					style,
+					error ? carbonStyle.textError : carbonStyle.text,
+					textProps?.style,
 				] }
 			>
-				{ textLeading }
+				{ text }
+			</Text>
 
-				<Text
-					{ ...textProps }
-					type={ textProps?.type || "helper_text_01" }
-					style={ [
-						error ? carbonStyle.textError : carbonStyle.text,
-						textProps?.style,
-					] }
-				>
-					{ text }
-				</Text>
+			{ textTrailing }
+		</Box>
+	)
 
-				{ textTrailing }
-			</Box>
-		)
-
-	},
-)
+}
 
 const
 	baseStyle =

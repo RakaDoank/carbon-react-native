@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -35,94 +34,84 @@ import type {
 } from "./table-batch-action-bar-props"
 
 import type {
-	TableBatchActionBarRef,
-} from "./table-batch-action-bar-ref"
-
-import type {
 	TableBatchActionBarSize,
 } from "./table-batch-action-bar-size"
 
-export const TableBatchActionBar = forwardRef<TableBatchActionBarRef, TableBatchActionBarProps>(
-	function TableBatchActionBar(
-		{
-			size: sizeProp,
-			horizontal = true,
-			text,
-			textProps,
-			buttons,
-			style,
-			contentContainerStyle,
-			...props
-		},
-		ref,
-	) {
+export function TableBatchActionBar({
+	size: sizeProp,
+	horizontal = true,
+	text,
+	textProps,
+	buttons,
+	style,
+	contentContainerStyle,
+	...props
+}: TableBatchActionBarProps) {
 
-		const
-			tableContext =
-				useContext(TableContext),
+	const
+		tableContext =
+			useContext(TableContext),
 
-			size =
-				sizeProp ?? tableContext.rowSize,
+		size =
+			sizeProp ?? tableContext.rowSize,
 
-			batchActionBarSize =
-				mapRowSizeToBatchActionBarSize[size]
+		batchActionBarSize =
+			mapRowSizeToBatchActionBarSize[size]
 
-		return (
-			<TableBatchActionBarContext.Provider
-				value={{
-					size: batchActionBarSize,
-				}}
+	return (
+		<TableBatchActionBarContext.Provider
+			value={{
+				size: batchActionBarSize,
+			}}
+		>
+			<ScrollView
+				{ ...props }
+				horizontal={ horizontal }
+				style={ [
+					carbonStyleSheet.tableBatchActionBar,
+					// if users provide size prop manually
+					// they will still get the correct size style
+					// the `large` and `small` from `TableBatchActionBarSize`
+					// are also used by `TableRowSize`
+					styleSheetSize[batchActionBarSize],
+					style,
+				] }
+				contentContainerStyle={ [
+					CarbonStyleSheet.g.flex_auto,
+					CarbonStyleSheet.g.flex_row,
+					CarbonStyleSheet.g.justify_between,
+					contentContainerStyle,
+				] }
 			>
-				<ScrollView
-					ref={ ref }
-					{ ...props }
-					horizontal={ horizontal }
+				<Text
+					{ ...textProps }
+					type="body_compact_01"
 					style={ [
-						carbonStyleSheet.tableBatchActionBar,
-						// if users provide size prop manually
-						// they will still get the correct size style
-						// the `large` and `small` from `TableBatchActionBarSize`
-						// are also used by `TableRowSize`
-						styleSheetSize[batchActionBarSize],
-						style,
-					] }
-					contentContainerStyle={ [
 						CarbonStyleSheet.g.flex_auto,
-						CarbonStyleSheet.g.flex_row,
-						CarbonStyleSheet.g.justify_between,
-						contentContainerStyle,
+						CarbonStyleSheet.g.self_center,
+						CarbonStyleSheet.g.px_05,
+						carbonStyleSheet.text,
+						textProps?.style,
 					] }
 				>
-					<Text
-						{ ...textProps }
-						type="body_compact_01"
+					{ text }
+				</Text>
+
+				{ !!buttons && (
+					<Box
 						style={ [
-							CarbonStyleSheet.g.flex_auto,
-							CarbonStyleSheet.g.self_center,
-							CarbonStyleSheet.g.px_05,
-							carbonStyleSheet.text,
-							textProps?.style,
+							CarbonStyleSheet.g.flex_row,
+							CarbonStyleSheet.g.self_stretch,
 						] }
 					>
-						{ text }
-					</Text>
+						{ buttons }
+					</Box>
+				) }
+			</ScrollView>
+		</TableBatchActionBarContext.Provider>
+	)
 
-					{ !!buttons && (
-						<Box
-							style={ [
-								CarbonStyleSheet.g.flex_row,
-								CarbonStyleSheet.g.self_stretch,
-							] }
-						>
-							{ buttons }
-						</Box>
-					) }
-				</ScrollView>
-			</TableBatchActionBarContext.Provider>
-		)
-
-	},
-)
+}
 
 const
 	styleSheetSize =

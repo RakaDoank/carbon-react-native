@@ -7,6 +7,10 @@ import type {
 	ViewProps as RNWViewProps,
 } from "react-native-web"
 
+import type {
+	CollapsibleRef,
+} from "./collapsible-ref"
+
 export interface CollapsibleProps extends ViewProps {
 	open?: boolean,
 	motion?: Record<"toOpen" | "toClose", {
@@ -18,4 +22,5 @@ export interface CollapsibleProps extends ViewProps {
 	onToggle?: (value: boolean) => void,
 	onOpened?: () => void,
 	onClosed?: () => void,
+	ref?: React.Ref<CollapsibleRef>,
 }

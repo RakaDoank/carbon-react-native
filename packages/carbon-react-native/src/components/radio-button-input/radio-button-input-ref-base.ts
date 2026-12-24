@@ -1,10 +1,6 @@
-export  interface RadioButtonInputRefBase {
+export interface RadioButtonInputRefBase {
 	/**
-	 * The current checked value.
+	 * The current and setter checked value. The setter does nothing if `checked` component prop is defined.
 	 */
-	readonly checked: boolean,
-	/**
-	 * This method does nothing if `checked` component prop is defined
-	 */
-	setChecked: (checked: boolean | ((checked: boolean) => boolean)) => void,
+	checked: boolean,
 }

@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -25,53 +24,43 @@ import type {
 	TableCellTextProps,
 } from "./table-cell-text-props"
 
-import type {
-	TableCellTextRef,
-} from "./table-cell-text-ref"
-
 /**
  * `TableCellText` is a `Text` component as wrapper to get correct text color style based by row's interactive state, including hovering the row
  */
-export const TableCellText = forwardRef<TableCellTextRef, TableCellTextProps>(
-	function TableCellText(
-		{
-			children,
-			style,
-			...props
-		},
-		ref,
-	) {
+export function TableCellText({
+	children,
+	style,
+	...props
+}: TableCellTextProps) {
 
-		CarbonStyleSheet.use()
+	CarbonStyleSheet.use()
 
-		const
-			tableRowContext =
-				useContext(TableRowContext),
+	const
+		tableRowContext =
+			useContext(TableRowContext),
 
-			tableRowHeaderContext =
-				useContext(TableRowHeaderContext)
+		tableRowHeaderContext =
+			useContext(TableRowHeaderContext)
 
-		return (
-			<Text
-				ref={ ref }
-				{ ...props }
-				type={ tableRowHeaderContext.inRowHeader ? "heading_compact_01" : "body_compact_01" }
-				style={ [
-					getStyleSheetInteractiveState({
-						rowInteractiveState: tableRowContext.interactiveState,
-						rowHovered: tableRowContext.hovered,
-						rowSelected: tableRowContext.selected,
-						inRowHeader: tableRowHeaderContext.inRowHeader,
-					}),
-					style,
-				] }
-			>
-				{ children }
-			</Text>
-		)
+	return (
+		<Text
+			{ ...props }
+			type={ tableRowHeaderContext.inRowHeader ? "heading_compact_01" : "body_compact_01" }
+			style={ [
+				getStyleSheetInteractiveState({
+					rowInteractiveState: tableRowContext.interactiveState,
+					rowHovered: tableRowContext.hovered,
+					rowSelected: tableRowContext.selected,
+					inRowHeader: tableRowHeaderContext.inRowHeader,
+				}),
+				style,
+			] }
+		>
+			{ children }
+		</Text>
+	)
 
-	},
-)
+}
 
 const
 	styleSheetInteractiveState =

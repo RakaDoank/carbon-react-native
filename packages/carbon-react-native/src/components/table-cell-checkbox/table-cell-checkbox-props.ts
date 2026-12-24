@@ -22,5 +22,5 @@ export interface TableCellCheckboxProps extends Omit<TableCellProps, "children">
 	 * For `normal` and `disabled`, pass it from the `TableRow`, or `TableRowCollapsible`
 	 */
 	interactiveState?: TableCellCheckboxInteractiveState,
-	checkboxInputProps?: Omit<CheckboxInputProps, keyof PickedCheckboxInputProps>,
+	checkboxInputProps?: Omit<CheckboxInputProps, keyof PickedCheckboxInputProps>
 }

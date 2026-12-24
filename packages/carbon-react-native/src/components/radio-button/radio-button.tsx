@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useContext,
 	useImperativeHandle,
@@ -9,7 +8,6 @@ import {
 import {
 	Pressable,
 	StyleSheet,
-	View,
 	type PressableProps,
 	type TextStyle,
 } from "react-native"
@@ -30,6 +28,7 @@ import {
 
 import {
 	Box,
+	type BoxRef,
 } from "../box"
 
 import {
@@ -47,134 +46,132 @@ import type {
 } from "./radio-button-props"
 
 import type {
-	RadioButtonRef,
-} from "./radio-button-ref"
-
-import type {
 	RadioButtonRefBase,
 } from "./radio-button-ref-base"
 
-export const RadioButton = forwardRef<RadioButtonRef, RadioButtonProps>(
-	function RadioButton(
-		{
-			defaultChecked,
-			checked,
-			value,
-			interactiveState = "normal",
-			label,
-			role = "radio",
-			"aria-label": ariaLabel,
-			onChange,
-			onPress,
-			radioButtonInputProps,
-			formLabelProps,
-			pressableProps,
-			style,
-			dir,
-			...props
-		},
-		forwardedRef,
-	) {
+export function RadioButton({
+	defaultChecked,
+	checked,
+	value,
+	interactiveState = "normal",
+	label,
+	role = "radio",
+	"aria-label": ariaLabel,
+	onChange,
+	onPress,
+	radioButtonInputProps,
+	formLabelProps,
+	pressableProps,
+	style,
+	dir,
+	ref,
+	...props
+}: RadioButtonProps) {
 
-		useContext(ThemeContext)
+	useContext(ThemeContext)
 
-		const
-			radioButtonInputRef =
-				useRef<RadioButtonInputRef>(null),
+	const
+		radioButtonInputRef =
+			useRef<RadioButtonInputRef>(null),
 
-			globalConfigContext =
-				useContext(GlobalConfigContext),
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-			viewRef =
-				useRef<View>(null),
+		boxRef =
+			useRef<BoxRef>(null),
 
-			pressHandler: NonNullable<PressableProps["onPress"]> =
-				useCallback(event => {
-					onPress?.(event)
-					radioButtonInputRef.current?.setChecked(true)
-				}, [
-					onPress,
-				])
+		pressHandler: NonNullable<PressableProps["onPress"]> =
+			useCallback(event => {
+				onPress?.(event)
+				if(radioButtonInputRef.current) {
+					radioButtonInputRef.current.checked = true
+				}
+			}, [
+				onPress,
+			])
 
-		useImperativeHandle(forwardedRef, () => {
-			return Object.assign<View, RadioButtonRefBase>(
-				(viewRef.current ?? {
-				}) as View,
-				{
-					get checked() {
-						return !!radioButtonInputRef.current?.checked
-					},
-					setChecked(checked_) {
-						radioButtonInputRef.current?.setChecked(checked_)
-					},
+	useImperativeHandle(ref, () => {
+		return Object.defineProperty(
+			boxRef.current ?? {} as BoxRef,
+			"checked",
+			{
+				get() {
+					return !!radioButtonInputRef.current?.checked
 				},
-			)
-		}, [])
+				set(value: boolean) {
+					if(radioButtonInputRef.current) {
+						radioButtonInputRef.current.checked = value
+					}
+				},
+				configurable: true,
+				enumerable: true,
+			},
+		) as BoxRef & RadioButtonRefBase
+	}, [])
 
-		return (
-			<Box
-				{ ...props }
-				aria-label={ ariaLabel || label }
-				dir={ dir ?? globalConfigContext.rtl ? "rtl" : undefined }
+	return (
+		<Box
+			{ ...props }
+			aria-label={ ariaLabel || label }
+			dir={ dir ?? globalConfigContext.rtl ? "rtl" : undefined }
+			style={ [
+				CarbonStyleSheet.g.flex_row,
+				style,
+			] }
+			ref={ boxRef }
+		>
+			<Pressable
+				{ ...pressableProps }
+				role={ role }
+				disabled={ interactiveState === "disabled" }
+				aria-label={ pressableProps?.["aria-label"] ?? label }
+				onPress={ pressHandler }
 				style={ [
-					CarbonStyleSheet.g.flex_row,
-					style,
+					CarbonStyleSheet.g.absolute,
+					CarbonStyleSheet.g.w_full,
+					CarbonStyleSheet.g.h_full,
+					baseStyle.pressable,
+					pressableProps?.style,
 				] }
-				ref={ viewRef }
-			>
-				<Pressable
-					{ ...pressableProps }
-					role={ role }
-					disabled={ interactiveState === "disabled" }
-					aria-label={ pressableProps?.["aria-label"] ?? label }
-					onPress={ pressHandler }
-					style={ [
-						CarbonStyleSheet.g.absolute,
-						CarbonStyleSheet.g.w_full,
-						CarbonStyleSheet.g.h_full,
-						baseStyle.pressable,
-						pressableProps?.style,
-					] }
-				/>
+			/>
 
-				<RadioButtonInput
-					{ ...radioButtonInputProps }
-					role="none"
-					defaultChecked={ defaultChecked }
-					checked={ checked }
-					value={ value }
-					interactiveState={ interactiveState }
-					onChange={ onChange }
-					onPress={ onPress }
-					style={ [
-						baseStyle.radioButtonInput,
-						radioButtonInputProps?.style,
-					] }
-					ref={ radioButtonInputRef }
-				/>
+			<RadioButtonInput
+				{ ...radioButtonInputProps }
+				role="none"
+				defaultChecked={ defaultChecked }
+				checked={ checked }
+				value={ value }
+				interactiveState={ interactiveState }
+				onChange={ onChange }
+				onPress={ onPress }
+				style={ [
+					baseStyle.radioButtonInput,
+					radioButtonInputProps?.style,
+				] }
+				ref={ radioButtonInputRef }
+			/>
 
-				<FormLabel
-					{ ...formLabelProps }
-					label={ label }
-					textProps={{
-						...formLabelProps?.textProps,
-						type: formLabelProps?.textProps?.type || "body_compact_01",
-						style: [
-							textColorStyle[interactiveState],
-							formLabelProps?.textProps?.style,
-						],
-					}}
-					style={ [
-						CarbonStyleSheet.g.flex_1,
-						baseStyle.label,
-						formLabelProps?.style,
-					] }
-				/>
-			</Box>
-		)
+			<FormLabel
+				{ ...formLabelProps }
+				label={ label }
+				textProps={{
+					...formLabelProps?.textProps,
+					type: formLabelProps?.textProps?.type || "body_compact_01",
+					style: [
+						textColorStyle[interactiveState],
+						formLabelProps?.textProps?.style,
+					],
+				}}
+				style={ [
+					CarbonStyleSheet.g.flex_1,
+					baseStyle.label,
+					formLabelProps?.style,
+				] }
+			/>
+		</Box>
+	)
 
-	},
-)
+}
 
 const
 	baseStyle =

@@ -1,7 +1,3 @@
-import {
-	forwardRef,
-} from "react"
-
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
 
 import {
@@ -20,61 +16,51 @@ import type {
 	TableProps,
 } from "./table-props"
 
-import type {
-	TableRef,
-} from "./table-ref"
+export function Table({
+	rowSize = "large",
+	header,
+	footer,
+	horizontalScrollViewProps,
+	verticalScrollViewProps,
+	children,
+	...props
+}: TableProps) {
 
-export const Table = forwardRef<TableRef, TableProps>(
-	function Table(
-		{
-			rowSize = "large",
-			header,
-			footer,
-			horizontalScrollViewProps,
-			verticalScrollViewProps,
-			children,
-			...props
-		},
-		ref,
-	) {
-
-		return (
-			<TableContext.Provider
-				value={{
-					rowSize,
-				}}
+	return (
+		<TableContext.Provider
+			value={{
+				rowSize,
+			}}
+		>
+			<Box
+				{ ...props }
 			>
-				<Box
-					ref={ ref }
-					{ ...props }
+				{ header }
+
+				<ScrollView
+					{ ...horizontalScrollViewProps }
+					horizontal={ horizontalScrollViewProps?.horizontal ?? true }
+					nestedScrollEnabled={ horizontalScrollViewProps?.nestedScrollEnabled ?? true }
+					contentContainerStyle={ [
+						CarbonStyleSheet.g.grow,
+						horizontalScrollViewProps?.contentContainerStyle,
+					] }
 				>
-					{ header }
-
 					<ScrollView
-						{ ...horizontalScrollViewProps }
-						horizontal={ horizontalScrollViewProps?.horizontal ?? true }
-						nestedScrollEnabled={ horizontalScrollViewProps?.nestedScrollEnabled ?? true }
-						contentContainerStyle={ [
-							CarbonStyleSheet.g.grow,
-							horizontalScrollViewProps?.contentContainerStyle,
+						{ ...verticalScrollViewProps }
+						style={ [
+							CarbonStyleSheet.g.flex_auto,
+							verticalScrollViewProps?.style,
 						] }
+						role="table"
 					>
-						<ScrollView
-							{ ...verticalScrollViewProps }
-							style={ [
-								CarbonStyleSheet.g.flex_auto,
-								verticalScrollViewProps?.style,
-							] }
-							role="table"
-						>
-							{ children }
-						</ScrollView>
+						{ children }
 					</ScrollView>
+				</ScrollView>
 
-					{ footer }
-				</Box>
-			</TableContext.Provider>
-		)
+				{ footer }
+			</Box>
+		</TableContext.Provider>
+	)
 
-	},
-)
+}

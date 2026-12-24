@@ -6,6 +6,10 @@ import type {
 	AccordionHeaderProps,
 } from "./accordion-header-props"
 
+import type {
+	AccordionItemRef,
+} from "./accordion-item-ref"
+
 export interface AccordionItemProps extends ViewProps {
 	defaultOpen?: boolean,
 	open?: boolean,
@@ -20,5 +24,6 @@ export interface AccordionItemProps extends ViewProps {
 		| "text"
 		| "flushAlignment"
 		| "onPress"
-	>
+	>,
+	ref?: React.Ref<AccordionItemRef>,
 }

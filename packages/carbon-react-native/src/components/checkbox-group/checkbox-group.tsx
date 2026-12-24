@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -46,67 +45,57 @@ import type {
 	CheckboxGroupProps,
 } from "./checkbox-group-props"
 
-import type {
-	CheckboxGroupRef,
-} from "./checkbox-group-ref"
+function Component({
+	orientation = "vertical",
+	legend,
+	helperText,
+	helperTextMode,
+	helperTextModeIcon = true,
+	formHelperTextProps,
+	children,
+	...props
+}: CheckboxGroupProps) {
 
-const Component = forwardRef<CheckboxGroupRef, CheckboxGroupProps>(
-	function CheckboxGroup(
-		{
-			orientation = "vertical",
-			legend,
-			helperText,
-			helperTextMode,
-			helperTextModeIcon = true,
-			formHelperTextProps,
-			children,
-			...props
-		},
-		ref,
-	) {
+	return (
+		<Box
+			{ ...props }
+		>
+			<FormLabel
+				label={ legend }
+				style={ baseStyle.legend }
+			/>
 
-		return (
 			<Box
-				{ ...props }
-				ref={ ref }
+				style={ [
+					baseStyle.wrapper,
+					wrapperOrientationStyle[orientation],
+				] }
 			>
-				<FormLabel
-					label={ legend }
-					style={ baseStyle.legend }
-				/>
-
-				<Box
-					style={ [
-						baseStyle.wrapper,
-						wrapperOrientationStyle[orientation],
-					] }
-				>
-					{ children }
-				</Box>
-
-				{ !!helperText && (
-					<FormHelperText
-						{ ...formHelperTextProps }
-						error={ helperTextMode === "error" }
-						text={ helperText }
-						textLeading={
-							helperTextModeIcon && helperTextMode === "error" ? (
-								<IconErrorRenderer/>
-							) : helperTextModeIcon && helperTextMode === "warning" ? (
-								<IconWarningRenderer/>
-							) : formHelperTextProps?.textLeading
-						}
-						style={ [
-							baseStyle.formHelperText,
-							formHelperTextProps?.style,
-						] }
-					/>
-				) }
+				{ children }
 			</Box>
-		)
 
-	},
-)
+			{ !!helperText && (
+				<FormHelperText
+					{ ...formHelperTextProps }
+					error={ helperTextMode === "error" }
+					text={ helperText }
+					textLeading={
+						helperTextModeIcon && helperTextMode === "error" ? (
+							<IconErrorRenderer/>
+						) : helperTextModeIcon && helperTextMode === "warning" ? (
+							<IconWarningRenderer/>
+						) : formHelperTextProps?.textLeading
+					}
+					style={ [
+						baseStyle.formHelperText,
+						formHelperTextProps?.style,
+					] }
+				/>
+			) }
+		</Box>
+	)
+
+}
 
 export const CheckboxGroup = Object.assign(Component, {
 	Item: Checkbox,

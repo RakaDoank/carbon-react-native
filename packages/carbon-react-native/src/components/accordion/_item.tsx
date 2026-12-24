@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useContext,
 	useImperativeHandle,
@@ -10,6 +9,7 @@ import {
 import {
 	StyleSheet,
 	View,
+	type ViewInstance,
 } from "react-native"
 
 import {
@@ -47,123 +47,113 @@ import type {
 } from "./accordion-item-props"
 
 import type {
-	AccordionItemRef,
-} from "./accordion-item-ref"
-
-import type {
 	AccordionItemRefBase,
 } from "./accordion-item-ref-base"
 
-export const Item = forwardRef<AccordionItemRef, AccordionItemProps>(
-	function Item(
-		{
-			defaultOpen,
-			open: openProp,
-			title,
-			children,
-			style: styleProp,
-			onPressHeader,
-			headerProps,
-			...props
-		},
-		forwardedRef,
-	) {
+export function Item({
+	defaultOpen,
+	open: openProp,
+	title,
+	children,
+	style: styleProp,
+	onPressHeader,
+	headerProps,
+	ref: forwardedRef,
+	...props
+}: AccordionItemProps) {
 
-		const
-			globalConfigContext =
-				useContext(GlobalConfigContext),
+	const
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-			accordionContext =
-				useContext(Context),
+		accordionContext =
+			useContext(Context),
 
-			ref =
-				useRef({
-					allowOnChangeEffect: false,
-				}),
+		ref =
+			useRef({
+				allowOnChangeEffect: false,
+			}),
 
-			viewRef =
-				useRef<View>(null),
+		viewRef =
+			useRef<ViewInstance>(null),
 
-			[openSelf, setOpenSelf] =
-				useState(!!defaultOpen),
+		[openSelf, setOpenSelf] =
+			useState(!!defaultOpen),
 
-			controlled =
-				typeof openProp !== "undefined",
+		controlled =
+			typeof openProp !== "undefined",
 
-			open =
-				controlled ? !!openProp : openSelf,
+		open =
+			controlled ? !!openProp : openSelf
 
-			pressHandler: NonNullable<AccordionHeaderProps["onPress"]> =
-				useCallback(event => {
-					onPressHeader?.(event)
-					if(!controlled) {
-						ref.current.allowOnChangeEffect = true
-						setOpenSelf(state => !state)
-					}
-				}, [
-					controlled,
-					onPressHeader,
-				])
+	const
+		pressHandler: NonNullable<AccordionHeaderProps["onPress"]> =
+			useCallback(event => {
+				onPressHeader?.(event)
+				if(!controlled) {
+					ref.current.allowOnChangeEffect = true
+					setOpenSelf(state => !state)
+				}
+			}, [
+				controlled,
+				onPressHeader,
+			])
 
-		useImperativeHandle(forwardedRef, () => {
-			return Object.assign<View, AccordionItemRefBase>(
-				(viewRef.current ?? {
-				}) as View,
-				{
-					get open() {
-						return open
-					},
-					setOpen(value) {
-						if(!controlled) {
-							let openNext: boolean
-							if(typeof value === "boolean") {
-								openNext = value
-							} else {
-								openNext = value(open)
-							}
-							setOpenSelf(openNext)
-						}
-					},
+	useImperativeHandle(forwardedRef, () => {
+		return Object.defineProperty(
+			viewRef.current ?? {} as ViewInstance,
+			"open",
+			{
+				get() {
+					return open
 				},
-			)
-		}, [
-			open,
-			controlled,
-		])
+				set(value: boolean) {
+					if(!controlled) {
+						setOpenSelf(value)
+					}
+				},
+				configurable: true,
+				enumerable: true,
+			},
+		) as ViewInstance & AccordionItemRefBase
+	}, [
+		open,
+		controlled,
+	])
 
-		return (
-			<View
-				{ ...props }
-				style={ styleProp }
+	return (
+		<View
+			{ ...props }
+			ref={ viewRef }
+			style={ styleProp }
+		>
+			<Header
+				{ ...headerProps }
+				open={ open }
+				size={ accordionContext.size }
+				text={ title }
+				flushAlignment={ accordionContext.flushAlignment }
+				onPress={ pressHandler }
+			/>
+
+			<Collapsible
+				motion={ Motion }
+				open={ open }
+				dir={ globalConfigContext.rtl ? "rtl" : undefined }
+				contentContainerProps={{
+					style: [
+						globalConfigContext.rtl ? CarbonStyleSheet.g.rtl : undefined,
+						accordionContext.collapsibleContentContainerStyle,
+						style.panel,
+					],
+				}}
 			>
-				<Header
-					{ ...headerProps }
-					open={ open }
-					size={ accordionContext.size }
-					text={ title }
-					flushAlignment={ accordionContext.flushAlignment }
-					onPress={ pressHandler }
-				/>
+				{ children }
+			</Collapsible>
+		</View>
+	)
 
-				<Collapsible
-					motion={ Motion }
-					open={ open }
-					dir={ globalConfigContext.rtl ? "rtl" : undefined }
-					contentContainerProps={{
-						style: [
-							globalConfigContext.rtl ? CarbonStyleSheet.g.rtl : undefined,
-							accordionContext.collapsibleContentContainerStyle,
-							style.panel,
-						],
-					}}
-				>
-					{ children }
-				</Collapsible>
-			</View>
-		)
-
-	},
-)
+}
 
 const
 	style =

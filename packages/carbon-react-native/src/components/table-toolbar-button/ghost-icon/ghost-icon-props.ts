@@ -1,6 +1,6 @@
 import type {
-	PrimaryProps as Props,
-} from "../../button/primary/primary-props"
+	GhostIconProps as Props,
+} from "../../button/ghost-icon/ghost-icon-props"
 
 export interface GhostIconProps extends Props {
 }

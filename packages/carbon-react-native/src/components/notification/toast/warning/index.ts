@@ -1,3 +1,3 @@
 export * from "./warning"
-export * from "./warning-props"
-export * from "./warning-ref"
+export type * from "./warning-props"
+export type * from "./warning-ref"

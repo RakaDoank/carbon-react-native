@@ -13,7 +13,9 @@ import type {
 } from "./icon-props"
 
 /**
- * Icon component is intentionally written in the form of React Class Component to support `Animated.createAnimatedComponent` API from React Native Reanimated
+ * Only use this component if you want to use JavaScript source icon from @carbon/icons with @carbon/icon-helpers.
+ * 
+ * Icon component is intentionally written in the form of React Class Component to support `Animated.createAnimatedComponent` API from React Native Reanimated.
  */
 export class Icon extends Component<IconProps> {
 

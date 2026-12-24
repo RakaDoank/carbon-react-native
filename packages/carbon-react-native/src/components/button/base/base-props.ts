@@ -23,6 +23,10 @@ import type {
 	Size,
 } from "../size"
 
+import type {
+	BaseRef,
+} from "./base-ref"
+
 export interface BaseProps extends Omit<PressableProps, "children" | "style"> {
 	/**
 	 * Refer to https://carbondesignsystem.com/components/button/style/#sizes  
@@ -62,4 +66,5 @@ export interface BaseProps extends Omit<PressableProps, "children" | "style"> {
 	},
 	dir?: RNWViewProps["dir"],
 	style?: ViewProps["style"],
+	ref?: React.Ref<BaseRef>,
 }

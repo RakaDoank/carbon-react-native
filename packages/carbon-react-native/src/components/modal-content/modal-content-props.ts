@@ -1,7 +1,7 @@
 import type {
-	ViewProps,
-} from "react-native"
+	BoxProps,
+} from "../box"
 
-export interface ModalContentProps extends ViewProps {
+export interface ModalContentProps extends BoxProps {
 	fullWidth?: boolean,
 }

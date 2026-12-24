@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -22,49 +21,39 @@ import type {
 	TableBatchActionBarButtonProps,
 } from "./table-batch-action-bar-button-props"
 
-import type {
-	TableBatchActionBarButtonRef,
-} from "./table-batch-action-bar-button-ref"
+export function TableBatchActionBarButton({
+	Icon,
+	iconProps,
+	style,
+	...props
+}: TableBatchActionBarButtonProps) {
 
-export const TableBatchActionBarButton = forwardRef<TableBatchActionBarButtonRef, TableBatchActionBarButtonProps>(
-	function TableBatchActionBarButton(
-		{
-			Icon,
-			iconProps,
-			style,
-			...props
-		},
-		ref,
-	) {
+	const
+		tableBatchActionBarContext =
+			useContext(TableBatchActionBarContext)
 
-		const
-			tableBatchActionBarContext =
-				useContext(TableBatchActionBarContext)
+	return (
+		<ButtonPrimary
+			{ ...props }
+			size={ mapBatchActionBarSizeToButtonSize[tableBatchActionBarContext.size] }
+			Icon={ Icon }
+			iconProps={{
+				...iconProps,
+				style: [
+					CarbonStyleSheet.g.ms_03, // override the gap between text and icon
+					iconProps?.style,
+				],
+			}}
+			style={ [
+				Icon
+					? undefined
+					: CarbonStyleSheet.g.pe_05,
+				style,
+			] }
+		/>
+	)
 
-		return (
-			<ButtonPrimary
-				ref={ ref }
-				{ ...props }
-				size={ mapBatchActionBarSizeToButtonSize[tableBatchActionBarContext.size] }
-				Icon={ Icon }
-				iconProps={{
-					...iconProps,
-					style: [
-						CarbonStyleSheet.g.ms_03, // override the gap between text and icon
-						iconProps?.style,
-					],
-				}}
-				style={ [
-					Icon
-						? undefined
-						: CarbonStyleSheet.g.pe_05,
-					style,
-				] }
-			/>
-		)
-
-	},
-)
+}
 
 const
 	mapBatchActionBarSizeToButtonSize =

@@ -1,6 +1,6 @@
 import type {
-	ToastRef,
+	ToastProviderRef,
 } from "../toast-provider-ref"
 
-export interface OverlayRef extends ToastRef {
+export interface OverlayRef extends ToastProviderRef {
 }

@@ -11,6 +11,10 @@ import type {
 	TypeSetsToken,
 } from "@audira/carbon-react-native-elements"
 
+import type {
+	TextRef,
+} from "./text-ref"
+
 export interface TextProps extends CoreProps {
 	/**
 	 * @default "body_compact_02"
@@ -22,4 +26,5 @@ export interface TextProps extends CoreProps {
 	 */
 	weight?: TypeSets["fontWeight"] | `${TypeSets["fontWeight"]}`,
 	dir?: RNWTextProps["dir"],
+	ref?: React.Ref<TextRef>,
 }

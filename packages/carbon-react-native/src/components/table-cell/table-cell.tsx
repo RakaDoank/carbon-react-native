@@ -1,13 +1,12 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
-import {
-	View,
-} from "react-native"
-
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
+
+import {
+	Box,
+} from "../box/box"
 
 import {
 	TableCellText,
@@ -20,10 +19,6 @@ import {
 import type {
 	TableCellProps,
 } from "./table-cell-props"
-
-import type {
-	TableCellRef,
-} from "./table-cell-ref"
 
 /**
  * `TableCell` is a pure React Native View to render
@@ -38,59 +33,53 @@ import type {
  * Without this, cells in the same column may render
  * with inconsistent widths across different rows.
  */
-export const TableCell = forwardRef<TableCellRef, TableCellProps>(
-	function TableCell(
-		{
-			children,
-			text,
-			textProps,
-			width,
-			invisible,
-			role = "cell",
-			accessibilityLabel,
-			style,
-			...props
-		},
-		ref,
-	) {
+export function TableCell({
+	children,
+	text,
+	textProps,
+	width,
+	invisible,
+	role = "cell",
+	accessibilityLabel,
+	style,
+	...props
+}: TableCellProps) {
 
-		const
-			tableRowHeaderContext =
-				useContext(TableRowHeaderContext)
+	const
+		tableRowHeaderContext =
+			useContext(TableRowHeaderContext)
 
-		return (
-			<View
-				ref={ ref }
-				{ ...props }
-				role={ role }
-				accessibilityLabel={ accessibilityLabel || text }
-				style={ [
-					CarbonStyleSheet.g.flex_auto,
-					CarbonStyleSheet.g.px_05,
-					invisible ? CarbonStyleSheet.g.invisible : undefined,
+	return (
+		<Box
+			{ ...props }
+			role={ role }
+			accessibilityLabel={ accessibilityLabel || text }
+			style={ [
+				CarbonStyleSheet.g.flex_auto,
+				CarbonStyleSheet.g.px_05,
+				invisible ? CarbonStyleSheet.g.invisible : undefined,
 
-					tableRowHeaderContext.inRowHeader
-						? tableRowHeaderContext.size == "extra_large"
-							? CarbonStyleSheet.g.pt_05
-							: CarbonStyleSheet.g.self_center
-						: undefined,
+				tableRowHeaderContext.inRowHeader
+					? tableRowHeaderContext.size == "extra_large"
+						? CarbonStyleSheet.g.pt_05
+						: CarbonStyleSheet.g.self_center
+					: undefined,
 
-					typeof width === "number" ? {
-						width,
-						minWidth: width,
-					} : undefined,
-					style,
-				] }
-			>
-				{ typeof children === "undefined" && !!text ? (
-					<TableCellText
-						{ ...textProps }
-					>
-						{ text }
-					</TableCellText>
-				) : children }
-			</View>
-		)
+				typeof width === "number" ? {
+					width,
+					minWidth: width,
+				} : undefined,
+				style,
+			] }
+		>
+			{ typeof children === "undefined" && !!text ? (
+				<TableCellText
+					{ ...textProps }
+				>
+					{ text }
+				</TableCellText>
+			) : children }
+		</Box>
+	)
 
-	},
-)
+}

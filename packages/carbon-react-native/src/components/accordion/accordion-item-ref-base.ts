@@ -1,10 +1,6 @@
 export interface AccordionItemRefBase {
 	/**
-	 * The current open value.
+	 * The current and setter open value. The setter method does nothing if `open` component prop is defined
 	 */
-	readonly open: boolean,
-	/**
-	 * This method does nothing if `open` component prop is defined
-	 */
-	setOpen: (value: boolean | ((value: boolean) => boolean)) => void,
+	open: boolean,
 }

@@ -13,4 +13,5 @@ export interface TableCellIconProps extends Omit<
 		& SvgProps
 		& React.RefAttributes<Svg>
 	>,
+	ref?: React.Ref<Svg>,
 }

@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 	useMemo,
 } from "react"
@@ -59,10 +58,6 @@ import type {
 } from "./modal-props"
 
 import type {
-	ModalRef,
-} from "./modal-ref"
-
-import type {
 	ModalSize,
 } from "./modal-size"
 
@@ -72,143 +67,137 @@ import type {
  * 
  * You can also use this component with other libraries like `@gorhom/bottom-sheet`, `@lodev09/react-native-true-sheet`, and other libraries, even with the core `Modal` component of React Native
  */
-export const Modal = forwardRef<ModalRef, ModalProps>(
-	function Modal(
-		{
-			size = "medium",
-			label: labelProp,
-			title,
-			children,
-			buttonCloseProps,
-			applyInsets = "in_dialog_and_small_bp",
-			applyInsetsEdges: applyInsetsEdgesProp,
-			"aria-label": ariaLabel,
-			"aria-labelledby": ariaLabelledBy,
-			style,
-			...props
-		},
-		ref,
-	) {
+export function Modal({
+	size = "medium",
+	label: labelProp,
+	title,
+	children,
+	buttonCloseProps,
+	applyInsets = "in_dialog_and_small_bp",
+	applyInsetsEdges: applyInsetsEdgesProp,
+	"aria-label": ariaLabel,
+	"aria-labelledby": ariaLabelledBy,
+	style,
+	...props
+}: ModalProps) {
 
-		const
-			breakpoint =
-				useContext(BreakpointContext),
+	const
+		breakpoint =
+			useContext(BreakpointContext),
 
-			globalConfigContext =
-				useContext(GlobalConfigContext),
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-			inDialogContext =
-				useContext(InDialogContext),
+		inDialogContext =
+			useContext(InDialogContext),
 
-			/**
-			 * Based on carbon modal spec, the background color is based on the current layer level.  
-			 * Should i follow this spec?
-			 */
-			layerContextLevel =
-				useContext(LayerContext),
+		/**
+		 * Based on carbon modal spec, the background color is based on the current layer level.  
+		 * Should i follow this spec?
+		 */
+		layerContextLevel =
+			useContext(LayerContext),
 
-			label =
-				labelProp ?? ariaLabel ?? ariaLabelledBy,
+		label =
+			labelProp ?? ariaLabel ?? ariaLabelledBy,
 
-			styleSheetBySizeAndBreakpoint =
-				useMemo(() => {
-					return mapStyleSheetBySizeAndBreakpoint[size][breakpoint]
-				}, [
-					size,
-					breakpoint,
-				]),
+		styleSheetBySizeAndBreakpoint =
+			useMemo(() => {
+				return mapStyleSheetBySizeAndBreakpoint[size][breakpoint]
+			}, [
+				size,
+				breakpoint,
+			]),
 
-			safeAreaInsets =
-				useSafeAreaInsets(),
+		safeAreaInsets =
+			useSafeAreaInsets(),
 
-			applyInsetsEdges =
-				{
-					top: applyInsetsEdgesProp?.top ?? true,
-					bottom: applyInsetsEdgesProp?.bottom ?? true,
-					left: applyInsetsEdgesProp?.left ?? true,
-					right: applyInsetsEdgesProp?.right ?? true,
-				},
+		applyInsetsEdges =
+			{
+				top: applyInsetsEdgesProp?.top ?? true,
+				bottom: applyInsetsEdgesProp?.bottom ?? true,
+				left: applyInsetsEdgesProp?.left ?? true,
+				right: applyInsetsEdgesProp?.right ?? true,
+			},
 
-			isApplyInsets =
-				ModalHelper.isApplyInsets({
-					applyInsets,
-					breakpoint,
-					inDialog: inDialogContext,
-				})
+		isApplyInsets =
+			ModalHelper.isApplyInsets({
+				applyInsets,
+				breakpoint,
+				inDialog: inDialogContext,
+			})
 
-		return (
-			<ModalContext.Provider
-				value={{
-					size,
-					applyInsets,
-					applyInsetsEdges,
-				}}
+	return (
+		<ModalContext.Provider
+			value={{
+				size,
+				applyInsets,
+				applyInsetsEdges,
+			}}
+		>
+			<Box
+				{ ...props }
+				aria-label={ ariaLabel ?? label }
+				aria-labelledBy={ ariaLabelledBy ?? label }
+				style={ [
+					bgLayerStyleSheet[`bg_${layerContextLevel}`],
+					inDialogContext ? styleSheetBySizeAndBreakpoint.modalInDialog : undefined,
+					isApplyInsets && applyInsetsEdges.bottom
+						? { paddingBottom: safeAreaInsets.bottom }
+						: undefined,
+					style,
+				] }
 			>
-				<Box
-					ref={ ref }
-					{ ...props }
-					aria-label={ ariaLabel ?? label }
-					aria-labelledBy={ ariaLabelledBy ?? label }
-					style={ [
-						bgLayerStyleSheet[`bg_${layerContextLevel}`],
-						inDialogContext ? styleSheetBySizeAndBreakpoint.modalInDialog : undefined,
-						isApplyInsets && applyInsetsEdges.bottom
-							? { paddingBottom: safeAreaInsets.bottom }
-							: undefined,
-						style,
-					] }
+				<LayerContext.Provider
+					// children of modal are in layer 2
+					value={ 2 }
 				>
-					<LayerContext.Provider
-						// children of modal are in layer 2
-						value={ 2 }
+					<View
+						style={ [
+							styleSheet.headerTextContainer,
+							styleSheetBySizeAndBreakpoint.headerTextContainer,
+							isApplyInsets && applyInsetsEdges.top
+								? { paddingTop: safeAreaInsets.top }
+								: undefined,
+						] }
 					>
-						<View
-							style={ [
-								styleSheet.headerTextContainer,
-								styleSheetBySizeAndBreakpoint.headerTextContainer,
-								isApplyInsets && applyInsetsEdges.top
-									? { paddingTop: safeAreaInsets.top }
-									: undefined,
-							] }
-						>
-							{ !!label && (
-								<Text
-									type="label_01"
-								>
-									{ label }
-								</Text>
-							) }
+						{ !!label && (
 							<Text
-								type="heading_03"
+								type="label_01"
 							>
-								{ title }
+								{ label }
 							</Text>
-						</View>
+						) }
+						<Text
+							type="heading_03"
+						>
+							{ title }
+						</Text>
+					</View>
 
-						<ButtonGhostIcon
-							{ ...buttonCloseProps }
-							Icon={ IconClose }
-							style={ [
-								CarbonStyleSheet.g.absolute,
-								styleSheet.iconClose,
-								globalConfigContext.rtl
-									? styleSheet.iconCloseRtl
-									: styleSheet.iconCloseLtr,
-								isApplyInsets && applyInsetsEdges.top
-									? { top: safeAreaInsets.top / 2 }
-									: undefined,
-								buttonCloseProps?.style,
-							] }
-						/>
+					<ButtonGhostIcon
+						{ ...buttonCloseProps }
+						Icon={ IconClose }
+						style={ [
+							CarbonStyleSheet.g.absolute,
+							styleSheet.iconClose,
+							globalConfigContext.rtl
+								? styleSheet.iconCloseRtl
+								: styleSheet.iconCloseLtr,
+							isApplyInsets && applyInsetsEdges.top
+								? { top: safeAreaInsets.top / 2 }
+								: undefined,
+							buttonCloseProps?.style,
+						] }
+					/>
 
-						{ children }
-					</LayerContext.Provider>
-				</Box>
-			</ModalContext.Provider>
-		)
+					{ children }
+				</LayerContext.Provider>
+			</Box>
+		</ModalContext.Provider>
+	)
 
-	},
-)
+}
 
 const
 	styleSheet =

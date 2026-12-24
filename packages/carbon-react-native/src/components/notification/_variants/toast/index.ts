@@ -1,3 +1,3 @@
 export * from "./toast-variant"
-export * from "./toast-variant-props"
-export * from "./toast-variant-ref"
+export type * from "./toast-variant-props"
+export type * from "./toast-variant-ref"

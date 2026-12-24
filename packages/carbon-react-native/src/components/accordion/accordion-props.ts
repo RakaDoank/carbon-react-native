@@ -3,6 +3,10 @@ import type {
 } from "react-native"
 
 import type {
+	AccordionRef,
+} from "./accordion-ref"
+
+import type {
 	AccordionSize,
 } from "./accordion-size"
 
@@ -16,4 +20,5 @@ export interface AccordionProps extends Omit<ViewProps, "children"> {
 	 */
 	flushAlignment?: boolean,
 	children?: React.ReactNode,
+	ref?: React.Ref<AccordionRef>,
 }

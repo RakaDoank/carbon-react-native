@@ -1,6 +1,6 @@
 import type {
-	View,
+	ViewInstance,
 } from "react-native"
 
-export interface BoxRef extends View {
+export interface BoxRef extends ViewInstance {
 }

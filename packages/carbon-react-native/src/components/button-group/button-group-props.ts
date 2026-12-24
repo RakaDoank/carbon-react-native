@@ -10,6 +10,10 @@ import type {
 	Size as ButtonSize,
 } from "../button/size"
 
+import type {
+	ButtonGroupRef,
+} from "./button-group-ref"
+
 export interface ButtonGroupProps extends Omit<ViewProps, "children"> {
 	button1: React.ReactElement,
 	button2: React.ReactElement,
@@ -39,4 +43,5 @@ export interface ButtonGroupProps extends Omit<ViewProps, "children"> {
 	 */
 	vertical?: boolean,
 	dir?: RNWViewProps["dir"],
+	ref?: React.Ref<ButtonGroupRef>,
 }

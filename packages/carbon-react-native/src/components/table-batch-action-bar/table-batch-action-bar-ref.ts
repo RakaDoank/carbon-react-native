@@ -1,6 +1,6 @@
 import type {
-	ScrollView,
-} from "react-native"
+	ScrollViewRef,
+} from "../scroll-view/scroll-view-ref"
 
-export interface TableBatchActionBarRef extends ScrollView {
+export interface TableBatchActionBarRef extends ScrollViewRef {
 }

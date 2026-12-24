@@ -1,8 +1,4 @@
 import {
-	forwardRef,
-} from "react"
-
-import {
 	SecureTextEntryControlHook,
 } from "../../_internal/hooks"
 
@@ -18,42 +14,32 @@ import type {
 	PasswordInputFluidProps,
 } from "./password-input-fluid-props"
 
-import type {
-	PasswordInputFluidRef,
-} from "./password-input-fluid-ref"
+export function PasswordInputFluid({
+	autoComplete = "current-password",
+	secureTextEntry: secureTextEntryProp,
+	blockEndNode,
+	...props
+}: PasswordInputFluidProps) {
 
-export const PasswordInputFluid = forwardRef<PasswordInputFluidRef, PasswordInputFluidProps>(
-	function PasswordInputFluid(
-		{
-			autoComplete = "current-password",
-			secureTextEntry: secureTextEntryProp,
-			blockEndNode,
-			...props
-		},
-		ref,
-	) {
+	const
+		[secureTextEntry, toggleSecureTextEntrySelf] =
+			SecureTextEntryControlHook.use(secureTextEntryProp)
 
-		const
-			[secureTextEntry, toggleSecureTextEntrySelf] =
-				SecureTextEntryControlHook.use(secureTextEntryProp)
+	return (
+		<TextInputFluid
+			{ ...props }
+			autoComplete={ autoComplete }
+			secureTextEntry={ secureTextEntry }
+			blockEndNode={ (<>
+				<GhostIcon
+					inputSize="medium"
+					secureTextEntry={ secureTextEntry }
+					onPress={ toggleSecureTextEntrySelf }
+				/>
 
-		return (
-			<TextInputFluid
-				ref={ ref }
-				{ ...props }
-				autoComplete={ autoComplete }
-				secureTextEntry={ secureTextEntry }
-				blockEndNode={ (<>
-					<GhostIcon
-						inputSize="medium"
-						secureTextEntry={ secureTextEntry }
-						onPress={ toggleSecureTextEntrySelf }
-					/>
+				{ blockEndNode }
+			</>) }
+		/>
+	)
 
-					{ blockEndNode }
-				</>) }
-			/>
-		)
-
-	},
-)
+}

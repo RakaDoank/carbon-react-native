@@ -1,8 +1,4 @@
 import {
-	forwardRef,
-} from "react"
-
-import {
 	StyleSheet,
 } from "react-native"
 
@@ -20,49 +16,39 @@ import type {
 	FormLabelProps,
 } from "./form-label-props"
 
-import type {
-	FormLabelRef,
-} from "./form-label-ref"
+export function FormLabel({
+	label,
+	labelLeading,
+	labelTrailing,
+	textProps,
+	style,
+	...props
+}: FormLabelProps) {
 
-export const FormLabel = forwardRef<FormLabelRef, FormLabelProps>(
-	function FormLabel(
-		{
-			label,
-			labelLeading,
-			labelTrailing,
-			textProps,
-			style,
-			...props
-		},
-		ref,
-	) {
+	return (
+		<Box
+			{ ...props }
+			style={ [
+				CarbonStyleSheet.g.flex_row,
+				baseStyle.gap,
+				style,
+			] }
+		>
+			{ labelLeading }
 
-		return (
-			<Box
-				{ ...props }
-				ref={ ref }
-				style={ [
-					CarbonStyleSheet.g.flex_row,
-					baseStyle.gap,
-					style,
-				] }
+			<Text
+				{ ...textProps }
+				type={ textProps?.type || "label_01" }
+				aria-label={ label }
 			>
-				{ labelLeading }
+				{ label }
+			</Text>
 
-				<Text
-					{ ...textProps }
-					type={ textProps?.type || "label_01" }
-					aria-label={ label }
-				>
-					{ label }
-				</Text>
+			{ labelTrailing }
+		</Box>
+	)
 
-				{ labelTrailing }
-			</Box>
-		)
-
-	},
-)
+}
 
 const
 	baseStyle =

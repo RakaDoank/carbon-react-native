@@ -1,8 +1,11 @@
 import type {
-	TextInput,
-	View,
+	TextInputInstance,
 } from "react-native"
 
-export interface TextInputFieldRef extends View {
-	readonly textInput?: TextInput,
+import type {
+	BoxRef,
+} from "../box"
+
+export interface TextInputFieldRef extends BoxRef {
+	readonly textInput?: TextInputInstance,
 }

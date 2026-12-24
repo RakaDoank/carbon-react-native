@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -30,63 +29,53 @@ import type {
 	TableHeaderProps,
 } from "./table-header-props"
 
-import type {
-	TableHeaderRef,
-} from "./table-header-ref"
+export function TableHeader({
+	title,
+	description,
+	titleProps,
+	descriptionProps,
+	style,
+	...props
+}: TableHeaderProps) {
 
-export const TableHeader = forwardRef<TableHeaderRef, TableHeaderProps>(
-	function TableHeader(
-		{
-			title,
-			description,
-			titleProps,
-			descriptionProps,
-			style,
-			...props
-		},
-		ref,
-	) {
+	const
+		layerContext =
+			useContext(LayerContext)
 
-		const
-			layerContext =
-				useContext(LayerContext)
-
-		return (
-			<Box
-				ref={ ref }
-				{ ...props }
-				style={ [
-					CarbonStyleSheet.g.pt_05,
-					CarbonStyleSheet.g.pb_06,
-					CarbonStyleSheet.g.px_05,
-					carbonStyleSheet[`bg_${layerContext}`],
-					style,
-				] }
+	return (
+		<Box
+			{ ...props }
+			style={ [
+				CarbonStyleSheet.g.pt_05,
+				CarbonStyleSheet.g.pb_06,
+				CarbonStyleSheet.g.px_05,
+				carbonStyleSheet[`bg_${layerContext}`],
+				style,
+			] }
+		>
+			<Text
+				{ ...titleProps }
+				type="heading_03"
 			>
+				{ title }
+			</Text>
+
+			{ !!description && (
 				<Text
-					{ ...titleProps }
-					type="heading_03"
+					{ ...descriptionProps }
+					type="body_compact_01"
+					style={ [
+						carbonStyleSheet.description,
+						descriptionProps?.style,
+					] }
 				>
-					{ title }
+					{ description }
 				</Text>
+			) }
+		</Box>
+	)
 
-				{ !!description && (
-					<Text
-						{ ...descriptionProps }
-						type="body_compact_01"
-						style={ [
-							carbonStyleSheet.description,
-							descriptionProps?.style,
-						] }
-					>
-						{ description }
-					</Text>
-				) }
-			</Box>
-		)
-
-	},
-)
+}
 
 const
 	carbonStyleSheet =

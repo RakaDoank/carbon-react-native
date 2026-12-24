@@ -9,7 +9,6 @@ import {
 	Animated,
 	Easing,
 	Platform,
-	type View,
 } from "react-native"
 
 import {
@@ -153,10 +152,6 @@ export function useAnimatedContent({
 				}),
 			},
 		],
-
-	} as const satisfies {
-
-		style: Animated.ComponentProps<View>["style"],
 
 	}
 

@@ -3,6 +3,10 @@ import type {
 } from "react-native"
 
 import type {
+	PressableProps as RNWPressableProps,
+} from "react-native-web"
+
+import type {
 	TableCellProps,
 } from "../table-cell/table-cell-props"
 
@@ -31,4 +35,5 @@ export interface TableCellHeaderProps extends
 	 */
 	sort?: TableCellHeaderSort,
 	onChangeSort?: (sort: TableCellHeaderSort) => void,
+	dir?: RNWPressableProps["dir"],
 }

@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -28,47 +27,39 @@ import type {
 	GhostIconProps,
 } from "./ghost-icon-props"
 
-import type {
-	GhostIconRef,
-} from "./ghost-icon-ref"
+export function GhostIcon(
+	props: GhostIconProps,
+) {
 
-export const GhostIcon = forwardRef<GhostIconRef, GhostIconProps>(
-	function GhostIcon(
-		props,
-		ref,
-	) {
+	const
+		themeContext =
+			useContext(ThemeContext)
 
-		const
-			themeContext =
-				useContext(ThemeContext)
+	return (
+		<BaseColor
+			{ ...props }
+			android_rippleEffectColor={ mapAndroidRippleEffectColor[themeContext.colorScheme] }
+			colorStateStyle={{
+				background: {
+					default: backgroundStyleSheet.default,
+					focused: backgroundStyleSheet.focused,
+					hovered: backgroundStyleSheet.hovered,
+					pressed: backgroundStyleSheet.pressed,
+					disabled: backgroundStyleSheet.disabled,
+				},
+				text: {
+					default: style.text,
+					focused: style.text,
+					hovered: style.text,
+					pressed: style.text,
+					disabled: style.text,
+				},
+				icon: mapIconColor[themeContext.colorScheme],
+			}}
+		/>
+	)
 
-		return (
-			<BaseColor
-				{ ...props }
-				ref={ ref }
-				android_rippleEffectColor={ mapAndroidRippleEffectColor[themeContext.colorScheme] }
-				colorStateStyle={{
-					background: {
-						default: backgroundStyleSheet.default,
-						focused: backgroundStyleSheet.focused,
-						hovered: backgroundStyleSheet.hovered,
-						pressed: backgroundStyleSheet.pressed,
-						disabled: backgroundStyleSheet.disabled,
-					},
-					text: {
-						default: style.text,
-						focused: style.text,
-						hovered: style.text,
-						pressed: style.text,
-						disabled: style.text,
-					},
-					icon: mapIconColor[themeContext.colorScheme],
-				}}
-			/>
-		)
-
-	},
-)
+}
 
 const
 	backgroundStyleSheet =

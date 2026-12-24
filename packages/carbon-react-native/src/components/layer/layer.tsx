@@ -1,11 +1,9 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
-import {
-	View,
-	type ViewStyle,
+import type {
+	ViewStyle,
 } from "react-native"
 
 import {
@@ -20,6 +18,10 @@ import {
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
 
 import {
+	Box,
+} from "../box"
+
+import {
 	LayerContext,
 } from "./layer-context"
 
@@ -27,47 +29,37 @@ import type {
 	LayerProps,
 } from "./layer-props"
 
-import type {
-	LayerRef,
-} from "./layer-ref"
+export function Layer({
+	level: levelProp,
+	withBackground,
+	style,
+	...props
+}: LayerProps) {
 
-export const Layer = forwardRef<LayerRef, LayerProps>(
-	function Layer(
-		{
-			level: levelProp,
-			withBackground,
-			style,
-			...props
-		},
-		ref,
-	) {
+	const
+		layerContextLevel =
+			useContext(LayerContext),
 
-		const
-			layerContextLevel =
-				useContext(LayerContext),
+		value =
+			typeof levelProp != "number"
+				? MathHelper.clamp(layerContextLevel + 1, Color.Layer.MinLevel, Color.Layer.MaxLevel)
+				: levelProp
 
-			value =
-				typeof levelProp != "number"
-					? MathHelper.clamp(layerContextLevel + 1, Color.Layer.MinLevel, Color.Layer.MaxLevel)
-					: levelProp
+	return (
+		<LayerContext.Provider value={ value }>
+			<Box
+				{ ...props }
+				style={ [
+					withBackground
+						? bgLevelStyleSheet[value]
+						: undefined,
+					style,
+				] }
+			/>
+		</LayerContext.Provider>
+	)
 
-		return (
-			<LayerContext.Provider value={ value }>
-				<View
-					ref={ ref }
-					{ ...props }
-					style={ [
-						withBackground
-							? bgLevelStyleSheet[value]
-							: undefined,
-						style,
-					] }
-				/>
-			</LayerContext.Provider>
-		)
-
-	},
-)
+}
 
 const
 	bgLevelStyleSheet =

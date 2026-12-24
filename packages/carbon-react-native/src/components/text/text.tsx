@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -23,46 +22,36 @@ import type {
 	TextProps,
 } from "./text-props"
 
-import type {
-	TextRef,
-} from "./text-ref"
+export function Text({
+	type = "body_compact_02",
+	italic = false,
+	weight,
+	style,
+	dir,
+	...props
+}: TextProps) {
 
-export const Text = forwardRef<TextRef, TextProps>(
-	function Text_(
-		{
-			type = "body_compact_02",
-			italic = false,
-			weight,
-			style,
-			dir,
-			...props
-		},
-		ref,
-	) {
+	useContext(ThemeContext)
 
-		useContext(ThemeContext)
+	const
+		globalConfigContext =
+			useContext(GlobalConfigContext)
 
-		const
-			globalConfigContext =
-				useContext(GlobalConfigContext)
+	return (
+		<Core
+			{ ...props }
+			// @ts-expect-error HTML
+			dir={ dir ?? globalConfigContext.rtl ? "rtl" : undefined }
+			style={ [
+				carbonStyle.text,
+				getTextStyle(type, italic, weight),
+				globalConfigContext.rtl ? CarbonStyleSheet.g.rtl : undefined,
+				style,
+			] }
+		/>
+	)
 
-		return (
-			<Core
-				{ ...props }
-				// @ts-expect-error HTML
-				dir={ dir ?? globalConfigContext.rtl ? "rtl" : undefined }
-				style={ [
-					carbonStyle.text,
-					getTextStyle(type, italic, weight),
-					globalConfigContext.rtl ? CarbonStyleSheet.g.rtl : undefined,
-					style,
-				] }
-				ref={ ref }
-			/>
-		)
-
-	},
-)
+}
 
 type WeightType = NonNullable<TextProps["weight"]>
 

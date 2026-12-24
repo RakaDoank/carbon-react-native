@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -38,63 +37,53 @@ import type {
 	ModalContentProps,
 } from "./modal-content-props"
 
-import type {
-	ModalContentRef,
-} from "./modal-content-ref"
+export function ModalContent({
+	fullWidth,
+	style,
+	...props
+}: ModalContentProps) {
 
-export const ModalContent = forwardRef<ModalContentRef, ModalContentProps>(
-	function ModalContent(
-		{
-			fullWidth,
-			style,
-			...props
-		},
-		ref,
-	) {
+	const
+		breakpoint =
+			useContext(BreakpointContext),
 
-		const
-			breakpoint =
-				useContext(BreakpointContext),
+		modalContext =
+			useContext(ModalContext),
 
-			modalContext =
-				useContext(ModalContext),
+		inDialogContext =
+			useContext(InDialogContext),
 
-			inDialogContext =
-				useContext(InDialogContext),
+		safeAreaInsets =
+			useSafeAreaInsets(),
 
-			safeAreaInsets =
-				useSafeAreaInsets(),
+		isApplyInsets =
+			ModalHelper.isApplyInsets({
+				applyInsets: modalContext.applyInsets,
+				breakpoint,
+				inDialog: inDialogContext,
+			})
 
-			isApplyInsets =
-				ModalHelper.isApplyInsets({
-					applyInsets: modalContext.applyInsets,
-					breakpoint,
-					inDialog: inDialogContext,
-				})
+	return (
+		<Box
+			{ ...props }
+			style={ [
+				styleSheet.modalContent,
+				mapStyleSheetBySizeAndBreakpoint[modalContext.size][breakpoint],
+				fullWidth
+					? styleSheet.fullWidth
+					: undefined,
+				isApplyInsets
+					? {
+						marginLeft: safeAreaInsets.left,
+						marginRight: safeAreaInsets.right,
+					}
+					: undefined,
+				style,
+			] }
+		/>
+	)
 
-		return (
-			<Box
-				ref={ ref }
-				{ ...props }
-				style={ [
-					styleSheet.modalContent,
-					mapStyleSheetBySizeAndBreakpoint[modalContext.size][breakpoint],
-					fullWidth
-						? styleSheet.fullWidth
-						: undefined,
-					isApplyInsets
-						? {
-							marginLeft: safeAreaInsets.left,
-							marginRight: safeAreaInsets.right,
-						}
-						: undefined,
-					style,
-				] }
-			/>
-		)
-
-	},
-)
+}
 
 const
 	styleSheet =

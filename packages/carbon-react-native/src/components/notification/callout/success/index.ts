@@ -1,3 +1,3 @@
 export * from "./success"
-export * from "./success-props"
-export * from "./success-ref"
+export type * from "./success-props"
+export type * from "./success-ref"

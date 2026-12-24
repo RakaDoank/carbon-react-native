@@ -1,10 +1,6 @@
 export interface SwitchRefBase {
 	/**
-	 * The current value.
+	 * The current and setter value. The setter does nothing if `value` component prop is defined. 
 	 */
-	readonly value: boolean,
-	/**
-	 * This method does nothing if `value` component prop is defined
-	 */
-	setValue: (value: boolean | ((currentValue: boolean) => boolean)) => void,
+	value: boolean,
 }

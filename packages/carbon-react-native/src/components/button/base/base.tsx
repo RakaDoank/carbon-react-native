@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -34,117 +33,107 @@ import type {
 	BaseProps,
 } from "./base-props"
 
-import type {
-	BaseRef,
-} from "./base-ref"
+export function Base({
+	size: sizeProp,
+	text,
+	textProps,
+	Icon,
+	iconProps,
+	iconNode,
+	backgroundNode,
+	InlineLoading,
+	inlineLoadingProps,
+	style,
+	role = "button",
+	"aria-label": ariaLabel,
+	dir,
+	...props
+}: BaseProps) {
 
-export const Base = forwardRef<BaseRef, BaseProps>(
-	function Base(
-		{
-			size: sizeProp,
-			text,
-			textProps,
-			Icon,
-			iconProps,
-			iconNode,
-			backgroundNode,
-			InlineLoading,
-			inlineLoadingProps,
-			style,
-			role = "button",
-			"aria-label": ariaLabel,
-			dir,
-			...props
-		},
-		ref,
-	) {
+	const
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-		const
-			globalConfigContext =
-				useContext(GlobalConfigContext),
+		buttonGroupContext =
+			useContext(ButtonGroupContext),
 
-			buttonGroupContext =
-				useContext(ButtonGroupContext),
+		size =
+			sizeProp ?? buttonGroupContext.size ?? "large_productive",
 
-			size =
-				sizeProp ?? buttonGroupContext.size ?? "large_productive",
+		iconSize =
+			getIconSize(size),
 
-			iconSize =
-				getIconSize(size),
+		iconMarginStyle =
+			mapIconMarginStyle[`${!!text}`]
 
-			iconMarginStyle =
-				mapIconMarginStyle[`${!!text}`]
+	return (
+		<Pressable
+			{ ...props }
+			role={ role }
+			aria-label={ ariaLabel ?? text }
+			// @ts-expect-error HTML attribute
+			dir={ dir ?? globalConfigContext.rtl ? "rtl" : undefined }
+			style={ [
+				CarbonStyleSheet.g.flex_row,
+				CarbonStyleSheet.g.justify_between,
+				CarbonStyleSheet.g.overflow_hidden,
+				globalConfigContext.rtl ? CarbonStyleSheet.g.rtl : undefined,
+				mapContainerStyle[`${!!text}`][`${!!Icon || !!iconNode}`],
+				sizeStyle[size],
+				mapStyleInButtonGroup[`${!!buttonGroupContext.vertical}`][`${!!buttonGroupContext.fluid}`],
+				style,
+			] }
+		>
+			{ backgroundNode }{/* only for base-color button, and this is not valid HTML per se (?) */}
 
-		return (
-			<Pressable
-				{ ...props }
-				role={ role }
-				aria-label={ ariaLabel ?? text }
-				// @ts-expect-error HTML attribute
-				dir={ dir ?? globalConfigContext.rtl ? "rtl" : undefined }
-				style={ [
-					CarbonStyleSheet.g.flex_row,
-					CarbonStyleSheet.g.justify_between,
-					CarbonStyleSheet.g.overflow_hidden,
-					globalConfigContext.rtl ? CarbonStyleSheet.g.rtl : undefined,
-					mapContainerStyle[`${!!text}`][`${!!Icon || !!iconNode}`],
-					sizeStyle[size],
-					mapStyleInButtonGroup[`${!!buttonGroupContext.vertical}`][`${!!buttonGroupContext.fluid}`],
-					style,
-				] }
-				ref={ ref }
-			>
-				{ backgroundNode }{/* only for base-color button, and this is not valid HTML per se (?) */}
-
-				{ !InlineLoading || inlineLoadingProps?.state === "inactive" ? (<>
-					{ !!text && (
-						<View
-							style={ baseStyle.textContainer }
+			{ !InlineLoading || inlineLoadingProps?.state === "inactive" ? (<>
+				{ !!text && (
+					<View
+						style={ baseStyle.textContainer }
+					>
+						<Text
+							{ ...textProps }
+							type={ getTextType(size) }
 						>
-							<Text
-								{ ...textProps }
-								type={ getTextType(size) }
-							>
-								{ text }
-							</Text>
-						</View>
-					) }
+							{ text }
+						</Text>
+					</View>
+				) }
 
-					{ (!!Icon && !iconNode) ? (
-						<Icon
-							{ ...iconProps }
-							width={ iconProps?.width ?? iconSize }
-							height={ iconProps?.height ?? iconSize }
-							// @ts-expect-error HTML attribute
-							dir={ globalConfigContext.rtl ? "rtl" : undefined }
-							style={ [
-								getIconMarginTopStyle(size),
-								iconMarginStyle,
-								iconProps?.style,
-							] }
-						/>
-					) : iconNode?.(
-						iconSize,
-						[
+				{ (!!Icon && !iconNode) ? (
+					<Icon
+						{ ...iconProps }
+						width={ iconProps?.width ?? iconSize }
+						height={ iconProps?.height ?? iconSize }
+						// @ts-expect-error HTML attribute
+						dir={ globalConfigContext.rtl ? "rtl" : undefined }
+						style={ [
 							getIconMarginTopStyle(size),
 							iconMarginStyle,
-						],
-					) }
-				</>) : (
-					<InlineLoading
-						{ ...inlineLoadingProps }
-						text={ inlineLoadingProps?.text || text || "" }
-						style={ [
-							baseStyle.inlineLoading,
-							inlineLoadingProps?.style,
+							iconProps?.style,
 						] }
 					/>
+				) : iconNode?.(
+					iconSize,
+					[
+						getIconMarginTopStyle(size),
+						iconMarginStyle,
+					],
 				) }
-			</Pressable>
-		)
+			</>) : (
+				<InlineLoading
+					{ ...inlineLoadingProps }
+					text={ inlineLoadingProps?.text || text || "" }
+					style={ [
+						baseStyle.inlineLoading,
+						inlineLoadingProps?.style,
+					] }
+				/>
+			) }
+		</Pressable>
+	)
 
-	},
-)
+}
 
 const
 	baseStyle =

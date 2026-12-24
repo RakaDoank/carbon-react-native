@@ -1,6 +1,6 @@
 import type {
-	View,
+	PressableInstance,
 } from "react-native"
 
-export interface TableRowRef extends View {
+export interface TableRowRef extends PressableInstance {
 }

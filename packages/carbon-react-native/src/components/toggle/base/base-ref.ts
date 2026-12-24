@@ -1,10 +1,10 @@
 import type {
-	View,
-} from "react-native"
+	BoxRef,
+} from "../../box/box-ref"
 
 import type {
 	BaseRefBase,
 } from "./base-ref-base"
 
-export interface BaseRef extends View, BaseRefBase {
+export interface BaseRef extends BoxRef, BaseRefBase {
 }

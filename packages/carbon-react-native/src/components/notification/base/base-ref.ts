@@ -1,6 +1,6 @@
 import type {
-	View,
-} from "react-native"
+	BoxRef,
+} from "../../box/box-ref"
 
-export interface BaseRef extends View {
+export interface BaseRef extends BoxRef {
 }

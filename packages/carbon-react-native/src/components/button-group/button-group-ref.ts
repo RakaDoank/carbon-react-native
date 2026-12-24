@@ -1,6 +1,6 @@
 import type {
-	View,
+	ViewInstance,
 } from "react-native"
 
-export interface ButtonGroupRef extends View {
+export interface ButtonGroupRef extends ViewInstance {
 }

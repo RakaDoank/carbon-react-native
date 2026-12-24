@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -39,95 +38,85 @@ import type {
 } from "./table-toolbar-props"
 
 import type {
-	TableToolbarRef,
-} from "./table-toolbar-ref"
-
-import type {
 	TableToolbarSize,
 } from "./table-toolbar-size"
 
-export const TableToolbar = forwardRef<TableToolbarRef, TableToolbarProps>(
-	function TableToolbar(
-		{
-			size: sizeProp,
-			buttons,
-			children,
-			horizontal = true,
-			role = "group",
-			"aria-label": ariaLabel = "table toolbar",
-			style,
-			contentContainerStyle,
-			...props
-		},
-		ref,
-	) {
+export function TableToolbar({
+	size: sizeProp,
+	buttons,
+	children,
+	horizontal = true,
+	role = "group",
+	"aria-label": ariaLabel = "table toolbar",
+	style,
+	contentContainerStyle,
+	...props
+}: TableToolbarProps) {
 
-		const
-			layerContext =
-				useContext(LayerContext),
+	const
+		layerContext =
+			useContext(LayerContext),
 
-			tableContext =
-				useContext(TableContext),
+		tableContext =
+			useContext(TableContext),
 
-			size =
-				sizeProp ?? tableContext.rowSize
+		size =
+			sizeProp ?? tableContext.rowSize
 
-		return (
-			<TableToolbarContext.Provider
-				value={{
-					size: sizeProp ?? mapRowSizeToToolbarSize[tableContext.rowSize],
-				}}
+	return (
+		<TableToolbarContext.Provider
+			value={{
+				size: sizeProp ?? mapRowSizeToToolbarSize[tableContext.rowSize],
+			}}
+		>
+			<ScrollView
+				{ ...props }
+				role={ role }
+				aria-label={ ariaLabel }
+				horizontal={ horizontal }
+				style={ [
+					// if users provide size prop manually
+					// they will still get the correct size style
+					// the `large` and `small` from `TableToolbarSize`
+					// are also used by `TableRowSize`
+					styleSheetSize[
+						mapRowSizeToToolbarSize[size]
+					],
+
+					styleSheetBGPerLayer[`bg_${layerContext}`],
+
+					style,
+				] }
+				contentContainerStyle={ [
+					CarbonStyleSheet.g.flex_row,
+					CarbonStyleSheet.g.flex_auto,
+					CarbonStyleSheet.g.justify_between,
+					contentContainerStyle,
+				] }
 			>
-				<ScrollView
-					ref={ ref }
-					{ ...props }
-					role={ role }
-					aria-label={ ariaLabel }
-					horizontal={ horizontal }
+				<Box
 					style={ [
-						// if users provide size prop manually
-						// they will still get the correct size style
-						// the `large` and `small` from `TableToolbarSize`
-						// are also used by `TableRowSize`
-						styleSheetSize[
-							mapRowSizeToToolbarSize[size]
-						],
-
-						styleSheetBGPerLayer[`bg_${layerContext}`],
-
-						style,
-					] }
-					contentContainerStyle={ [
-						CarbonStyleSheet.g.flex_row,
 						CarbonStyleSheet.g.flex_auto,
-						CarbonStyleSheet.g.justify_between,
-						contentContainerStyle,
 					] }
 				>
+					{ children }
+				</Box>
+
+				{ !!buttons && (
 					<Box
 						style={ [
-							CarbonStyleSheet.g.flex_auto,
+							CarbonStyleSheet.g.flex_row,
+							CarbonStyleSheet.g.self_stretch,
 						] }
 					>
-						{ children }
+						{ buttons }
 					</Box>
+				) }
+			</ScrollView>
+		</TableToolbarContext.Provider>
+	)
 
-					{ !!buttons && (
-						<Box
-							style={ [
-								CarbonStyleSheet.g.flex_row,
-								CarbonStyleSheet.g.self_stretch,
-							] }
-						>
-							{ buttons }
-						</Box>
-					) }
-				</ScrollView>
-			</TableToolbarContext.Provider>
-		)
-
-	},
-)
+}
 
 const
 	styleSheetSize =

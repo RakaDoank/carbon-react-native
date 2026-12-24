@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useContext,
 	useEffect,
@@ -12,6 +11,7 @@ import {
 	Pressable,
 	StyleSheet,
 	View,
+	type PressableInstance,
 	type PressableProps,
 	type ViewStyle,
 } from "react-native"
@@ -38,10 +38,6 @@ import type {
 } from "./checkbox-input-props"
 
 import type {
-	CheckboxInputRef,
-} from "./checkbox-input-ref"
-
-import type {
 	CheckboxInputRefBase,
 } from "./checkbox-input-ref-base"
 
@@ -49,184 +45,178 @@ import type {
 	CheckboxInputState,
 } from "./checkbox-input-state"
 
-export const CheckboxInput = forwardRef<CheckboxInputRef, CheckboxInputProps>(
-	function CheckboxInput(
-		{
-			defaultChecked,
-			checked: checkedProp,
-			interactiveState = "normal",
-			style,
-			role = "checkbox",
-			onBlur,
-			onChange,
-			onFocus,
-			onPress,
-			...props
-		},
-		forwardedRef,
-	) {
+export function CheckboxInput({
+	defaultChecked,
+	checked: checkedProp,
+	interactiveState = "normal",
+	style,
+	role = "checkbox",
+	onBlur,
+	onChange,
+	onFocus,
+	onPress,
+	ref: forwardedRef,
+	...props
+}: CheckboxInputProps) {
 
-		const
-			themeContext =
-				useContext(ThemeContext),
+	const
+		themeContext =
+			useContext(ThemeContext),
 
-			viewRef =
-				useRef<View>(null),
+		pressableRef =
+			useRef<PressableInstance>(null),
 
-			ref =
-				useRef({
-					onChangeEffect: false,
-					value: typeof checkedProp == "boolean" || typeof checkedProp == "object"
-						? checkedProp
-						: typeof defaultChecked == "boolean" || typeof defaultChecked == "object"
-							? defaultChecked
-							: false,
-				}),
+		ref =
+			useRef({
+				onChangeEffect: false,
+				value: typeof checkedProp == "boolean" || typeof checkedProp == "object"
+					? checkedProp
+					: typeof defaultChecked == "boolean" || typeof defaultChecked == "object"
+						? defaultChecked
+						: false,
+			}),
 
-			[isFocused, setIsFocused] =
-				useState(false),
+		[isFocused, setIsFocused] =
+			useState(false),
 
-			[checkedSelf, setCheckedSelf] =
-				useState(() => {
-					if(typeof defaultChecked == "boolean" || typeof defaultChecked == "object") {
-						return defaultChecked
+		[checkedSelf, setCheckedSelf] =
+			useState(() => {
+				if(typeof defaultChecked == "boolean" || typeof defaultChecked == "object") {
+					return defaultChecked
+				}
+				return false
+			}),
+
+		controlled =
+			typeof checkedProp !== "undefined",
+
+		checked =
+			controlled ? checkedProp : checkedSelf,
+
+		indeterminate =
+			checked === null
+
+	const
+		blurHandler: NonNullable<PressableProps["onBlur"]> =
+			useCallback(event => {
+				onBlur?.(event)
+				setIsFocused(false)
+			}, [
+				onBlur,
+			]),
+
+		focusHandler: NonNullable<PressableProps["onFocus"]> =
+			useCallback(event => {
+				onFocus?.(event)
+				setIsFocused(true)
+			}, [
+				onFocus,
+			]),
+
+		pressHandler: NonNullable<PressableProps["onPress"]> =
+			useCallback(event => {
+				onPress?.(event)
+				if(interactiveState !== "read_only") {
+					if(!controlled) {
+						ref.current.onChangeEffect = true
+						setCheckedSelf(self => self === null ? true : !self)
+					} else {
+						onChange?.(ref.current.value === null ? true : !ref.current.value)
 					}
-					return false
-				}),
+				}
+			}, [
+				controlled,
+				interactiveState,
+				onPress,
+				onChange,
+			]),
 
-			controlled =
-				typeof checkedProp !== "undefined",
+		iconColor =
+			mapIconColor[interactiveState][themeContext.colorScheme]
 
-			checked =
-				controlled ? checkedProp : checkedSelf,
+	useEffect(() => {
+		ref.current.value = checked
+		if(ref.current.onChangeEffect) {
+			ref.current.onChangeEffect = false
+			onChange?.(checked)
+		}
+	}, [
+		checked,
+		onChange,
+	])
 
-			indeterminate =
-				checked === null,
-
-			blurHandler: NonNullable<PressableProps["onBlur"]> =
-				useCallback(event => {
-					onBlur?.(event)
-					setIsFocused(false)
-				}, [
-					onBlur,
-				]),
-
-			focusHandler: NonNullable<PressableProps["onFocus"]> =
-				useCallback(event => {
-					onFocus?.(event)
-					setIsFocused(true)
-				}, [
-					onFocus,
-				]),
-
-			pressHandler: NonNullable<PressableProps["onPress"]> =
-				useCallback(event => {
-					onPress?.(event)
-					if(interactiveState !== "read_only") {
-						if(!controlled) {
-							ref.current.onChangeEffect = true
-							setCheckedSelf(self => self === null ? true : !self)
-						} else {
-							onChange?.(ref.current.value === null ? true : !ref.current.value)
-						}
-					}
-				}, [
-					controlled,
-					interactiveState,
-					onPress,
-					onChange,
-				]),
-
-			iconColor =
-				mapIconColor[interactiveState][themeContext.colorScheme]
-
-		useEffect(() => {
-			ref.current.value = checked
-			if(ref.current.onChangeEffect) {
-				ref.current.onChangeEffect = false
-				onChange?.(checked)
-			}
-		}, [
-			checked,
-			onChange,
-		])
-
-		useImperativeHandle(forwardedRef, () => {
-			return Object.assign<View, CheckboxInputRefBase>(
-				viewRef.current ?? {} as View,
-				{
-					get checked() {
-						return checked
-					},
-					setChecked(value_) {
-						if(!controlled && interactiveState !== "read_only") {
-							ref.current.onChangeEffect = true
-							setCheckedSelf(self => {
-								if(typeof value_ === "function") {
-									ref.current.value = value_(self)
-								} else {
-									ref.current.value = value_
-								}
-								return ref.current.value
-							})
-						}
-					},
+	useImperativeHandle(forwardedRef, () => {
+		return Object.defineProperty(
+			pressableRef.current ?? {} as PressableInstance,
+			"checked",
+			{
+				get() {
+					return checked
 				},
-			)
-		}, [
-			checked,
-			controlled,
-			interactiveState,
-		])
+				set(value_: typeof ref["current"]["value"]) {
+					if(!controlled && interactiveState !== "read_only") {
+						ref.current.onChangeEffect = true
+						ref.current.value = value_
+						setCheckedSelf(value_)
+					}
+				},
+				configurable: true,
+				enumerable: true,
+			},
+		) as PressableInstance & CheckboxInputRefBase
+	}, [
+		checked,
+		controlled,
+		interactiveState,
+	])
 
-		return (
-			<Pressable
-				{ ...props }
-				disabled={ interactiveState === "disabled" }
-				role={ role }
-				onBlur={ blurHandler }
-				onFocus={ focusHandler }
-				onPress={ pressHandler }
+	return (
+		<Pressable
+			{ ...props }
+			disabled={ interactiveState === "disabled" }
+			role={ role }
+			onBlur={ blurHandler }
+			onFocus={ focusHandler }
+			onPress={ pressHandler }
+			style={ [
+				CarbonStyleSheet.g.items_center,
+				CarbonStyleSheet.g.justify_center,
+				CarbonStyleSheet.g.relative,
+				baseStyle.checkbox,
+				getInteractiveStateStyle(interactiveState, checked),
+				style,
+			] }
+			ref={ pressableRef }
+		>
+			<View
 				style={ [
-					CarbonStyleSheet.g.items_center,
-					CarbonStyleSheet.g.justify_center,
-					CarbonStyleSheet.g.relative,
-					baseStyle.checkbox,
-					getInteractiveStateStyle(interactiveState, checked),
-					style,
+					CarbonStyleSheet.g.absolute,
+					CarbonStyleSheet.g.overflow_hidden,
+					baseStyle.focusBox,
+					isFocused
+						? carbonStyle.focusBox
+						: null,
 				] }
-				ref={ viewRef }
-			>
-				<View
-					style={ [
-						CarbonStyleSheet.g.absolute,
-						CarbonStyleSheet.g.overflow_hidden,
-						baseStyle.focusBox,
-						isFocused
-							? carbonStyle.focusBox
-							: null,
-					] }
+			/>
+
+			{ indeterminate ? (
+				<IconSubtract
+					width={ iconSize }
+					height={ iconSize }
+					fill={ iconColor }
 				/>
+			) : (
+				<IconCheckmark
+					width={ iconSize }
+					height={ iconSize }
+					fill={ iconColor }
+					style={ !checked ? baseStyle.checkmarkHidden : null }
+				/>
+			) }
+		</Pressable>
+	)
 
-				{ indeterminate ? (
-					<IconSubtract
-						width={ iconSize }
-						height={ iconSize }
-						fill={ iconColor }
-					/>
-				) : (
-					<IconCheckmark
-						width={ iconSize }
-						height={ iconSize }
-						fill={ iconColor }
-						style={ !checked ? baseStyle.checkmarkHidden : null }
-					/>
-				) }
-			</Pressable>
-		)
-
-	},
-)
+}
 
 const
 	size =

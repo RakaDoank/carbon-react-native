@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 	useImperativeHandle,
 	useRef,
@@ -9,8 +8,6 @@ import {
 	Animated,
 	Easing,
 	StyleSheet,
-	TextInput,
-	type View,
 	type ViewStyle,
 } from "react-native"
 
@@ -40,6 +37,7 @@ import type {
 
 import {
 	Box,
+	type BoxRef,
 } from "../box"
 
 import {
@@ -48,6 +46,7 @@ import {
 
 import {
 	RNTextInput,
+	type RNTextInputRef,
 } from "./_rn-text-input"
 
 import type {
@@ -55,303 +54,293 @@ import type {
 } from "./text-input-field-props"
 
 import type {
-	TextInputFieldRef,
-} from "./text-input-field-ref"
-
-import type {
 	TextInputFieldSize,
 } from "./text-input-field-size"
 
-export const TextInputField = forwardRef<TextInputFieldRef, TextInputFieldProps>(
-	function TextInputField(
-		{
-			size = "medium",
-			interactiveState = "normal",
-			hideInteractiveStateIcon,
-			blockStartNode,
-			blockEndNode,
-			style,
-			textInputStyle,
+export function TextInputField({
+	size = "medium",
+	interactiveState = "normal",
+	hideInteractiveStateIcon,
+	blockStartNode,
+	blockEndNode,
+	style,
+	textInputStyle,
 
-			// hoist TextInputProps of React Native
-			allowFontScaling,
-			autoCapitalize,
-			autoComplete,
-			autoCorrect,
-			autoFocus,
-			blurOnSubmit,
-			submitBehavior,
-			caretHidden,
-			contextMenuHidden,
-			defaultValue,
-			value,
-			editable,
-			keyboardType,
-			inputMode,
-			maxLength,
-			multiline,
-			onBlur: onBlurProp,
-			onChange,
-			onChangeText,
-			onContentSizeChange,
-			onEndEditing,
-			onPress,
-			onPressIn,
-			onPressOut,
-			onFocus: onFocusProp,
-			onSelectionChange,
-			onSubmitEditing,
-			onScroll,
-			onKeyPress,
-			placeholder,
-			placeholderTextColor,
-			readOnly,
-			returnKeyType,
-			enterKeyHint,
-			secureTextEntry,
-			selectTextOnFocus,
-			selection,
-			selectionColor,
-			textAlign,
-			inputAccessoryViewID,
-			inputAccessoryViewButtonLabel,
-			maxFontSizeMultiplier,
-			// -----
+	// hoist TextInputProps of React Native
+	allowFontScaling,
+	autoCapitalize,
+	autoComplete,
+	autoCorrect,
+	autoFocus,
+	blurOnSubmit,
+	submitBehavior,
+	caretHidden,
+	contextMenuHidden,
+	defaultValue,
+	value,
+	editable,
+	keyboardType,
+	inputMode,
+	maxLength,
+	multiline,
+	onBlur: onBlurProp,
+	onChange,
+	onChangeText,
+	onContentSizeChange,
+	onEndEditing,
+	onPress,
+	onPressIn,
+	onPressOut,
+	onFocus: onFocusProp,
+	onSelectionChange,
+	onSubmitEditing,
+	onScroll,
+	onKeyPress,
+	placeholder,
+	placeholderTextColor,
+	readOnly,
+	returnKeyType,
+	enterKeyHint,
+	secureTextEntry,
+	selectTextOnFocus,
+	selection,
+	selectionColor,
+	textAlign,
+	inputAccessoryViewID,
+	inputAccessoryViewButtonLabel,
+	maxFontSizeMultiplier,
+	// -----
 
-			// hoist TextInputAndroidProps
-			cursorColor,
-			selectionHandleColor,
-			importantForAutofill,
-			disableFullscreenUI,
-			inlineImageLeft,
-			inlineImagePadding,
-			numberOfLines,
-			returnKeyLabel,
-			textBreakStrategy,
-			underlineColorAndroid,
-			textAlignVertical,
-			showSoftInputOnFocus,
-			verticalAlign,
-			// -----
+	// hoist TextInputAndroidProps
+	cursorColor,
+	selectionHandleColor,
+	importantForAutofill,
+	disableFullscreenUI,
+	inlineImageLeft,
+	inlineImagePadding,
+	numberOfLines,
+	returnKeyLabel,
+	textBreakStrategy,
+	underlineColorAndroid,
+	textAlignVertical,
+	showSoftInputOnFocus,
+	// -----
 
-			// hoist TextInputIOSProps
-			disableKeyboardShortcuts,
-			clearButtonMode,
-			clearTextOnFocus,
-			dataDetectorTypes,
-			enablesReturnKeyAutomatically,
-			keyboardAppearance,
-			passwordRules,
-			rejectResponderTermination,
-			selectionState,
-			spellCheck,
-			textContentType,
-			scrollEnabled,
-			lineBreakStrategyIOS,
-			lineBreakModeIOS,
-			smartInsertDelete,
-			// -----
+	// hoist TextInputIOSProps
+	disableKeyboardShortcuts,
+	clearButtonMode,
+	clearTextOnFocus,
+	dataDetectorTypes,
+	enablesReturnKeyAutomatically,
+	keyboardAppearance,
+	passwordRules,
+	rejectResponderTermination,
+	spellCheck,
+	textContentType,
+	scrollEnabled,
+	lineBreakStrategyIOS,
+	lineBreakModeIOS,
+	smartInsertDelete,
+	// -----
 
-			...viewProps
-		},
-		ref,
-	) {
+	ref,
+	...viewProps
+}: TextInputFieldProps) {
 
-		const
-			globalConfigContext =
-				useContext(GlobalConfigContext),
+	const
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-			themeContext =
-				useContext(ThemeContext),
+		themeContext =
+			useContext(ThemeContext),
 
-			layerContextLevel =
-				useContext(LayerContext),
+		layerContextLevel =
+			useContext(LayerContext),
 
-			viewRef =
-				useRef<View>(null),
+		viewRef =
+			useRef<BoxRef>(null),
 
-			textInputRef =
-				useRef<TextInput>(null),
-			/**
-			 * 0 = Blurred
-			 * 1 = Focused
-			 */
-			focusAnimatedValue =
-				useRef(new Animated.Value(0)),
+		rnTextInputRef =
+			useRef<RNTextInputRef>(null),
+		/**
+		 * 0 = Blurred
+		 * 1 = Focused
+		 */
+		focusAnimatedValue =
+			useRef(new Animated.Value(0)),
 
-			focusHandler: TextInputFieldProps["onFocus"] =
-				event => {
-					Animated
-						.timing(
-							focusAnimatedValue.current,
-							{
-								toValue: 1,
-								...timingConfig,
-							},
-						)
-						.start()
-					onFocusProp?.(event)
-				},
-
-			blurHandler: TextInputFieldProps["onBlur"] =
-				event => {
-					Animated
-						.timing(
-							focusAnimatedValue.current,
-							{
-								toValue: 0,
-								...timingConfig,
-							},
-						)
-						.start()
-					onBlurProp?.(event)
-				}
-
-		useImperativeHandle(ref, () => {
-			return Object.assign(
-				viewRef.current ?? {
-				} as View,
-				{
-					get textInput() {
-						return textInputRef.current ?? undefined
-					},
-				},
-			)
-		}, [])
-
-		return (
-			<AnimatedBox
-				ref={ ref }
-				{ ...viewProps }
-				style={ [
-					styleSheet.textInputField,
-					carbonStyleSheet.textInputField,
-					textInputFieldSizeStyleSheet[size],
-					textInputFieldByLayerStyleSheet[layerContextLevel],
-					interactiveState === "invalid"
-						? carbonStyleSheet.invalidOutlineColor
-						: {
-							outlineColor: focusAnimatedValue.current.interpolate({
-								inputRange: [0, 1],
-								outputRange: ["transparent", mapOutlineColorFocus[themeContext.colorScheme]],
-							}),
+		focusHandler: TextInputFieldProps["onFocus"] =
+			event => {
+				Animated
+					.timing(
+						focusAnimatedValue.current,
+						{
+							toValue: 1,
+							...timingConfig,
 						},
-					style,
-				] }
-			>
-				{ blockStartNode }
+					)
+					.start()
+				onFocusProp?.(event)
+			},
 
-				<RNTextInput
-					ref={ textInputRef }
-					interactiveState={ interactiveState }
-					style={ textInputStyle }
+		blurHandler: TextInputFieldProps["onBlur"] =
+			event => {
+				Animated
+					.timing(
+						focusAnimatedValue.current,
+						{
+							toValue: 0,
+							...timingConfig,
+						},
+					)
+					.start()
+				onBlurProp?.(event)
+			}
 
-					allowFontScaling={ allowFontScaling }
-					autoCapitalize={ autoCapitalize }
-					autoComplete={ autoComplete }
-					autoCorrect={ autoCorrect }
-					autoFocus={ autoFocus }
-					blurOnSubmit={ blurOnSubmit }
-					submitBehavior={ submitBehavior }
-					caretHidden={ caretHidden }
-					contextMenuHidden={ contextMenuHidden }
-					defaultValue={ defaultValue }
-					value={ value }
-					editable={ interactiveState === "disabled" || interactiveState === "read_only" ? false : editable }
-					keyboardType={ keyboardType }
-					inputMode={ inputMode }
-					maxLength={ maxLength }
-					multiline={ multiline }
-					onBlur={ blurHandler }
-					onChange={ onChange }
-					onChangeText={ onChangeText }
-					onContentSizeChange={ onContentSizeChange }
-					onEndEditing={ onEndEditing }
-					onPress={ onPress }
-					onPressIn={ onPressIn }
-					onPressOut={ onPressOut }
-					onFocus={ focusHandler }
-					onSelectionChange={ onSelectionChange }
-					onSubmitEditing={ onSubmitEditing }
-					onScroll={ onScroll }
-					onKeyPress={ onKeyPress }
-					placeholder={ placeholder }
-					placeholderTextColor={ placeholderTextColor }
-					readOnly={ readOnly }
-					returnKeyType={ returnKeyType }
-					enterKeyHint={ enterKeyHint }
-					secureTextEntry={ secureTextEntry }
-					selectTextOnFocus={ selectTextOnFocus }
-					selection={ selection }
-					selectionColor={ selectionColor }
-					textAlign={ textAlign }
-					inputAccessoryViewID={ inputAccessoryViewID }
-					inputAccessoryViewButtonLabel={ inputAccessoryViewButtonLabel }
-					maxFontSizeMultiplier={ maxFontSizeMultiplier }
-
-					cursorColor={ cursorColor }
-					selectionHandleColor={ selectionHandleColor }
-					importantForAutofill={ importantForAutofill }
-					disableFullscreenUI={ disableFullscreenUI }
-					inlineImageLeft={ inlineImageLeft }
-					inlineImagePadding={ inlineImagePadding }
-					numberOfLines={ numberOfLines }
-					returnKeyLabel={ returnKeyLabel }
-					textBreakStrategy={ textBreakStrategy }
-					underlineColorAndroid={ underlineColorAndroid }
-					textAlignVertical={ textAlignVertical }
-					showSoftInputOnFocus={ showSoftInputOnFocus }
-					verticalAlign={ verticalAlign }
-
-					disableKeyboardShortcuts={ disableKeyboardShortcuts }
-					clearButtonMode={ clearButtonMode }
-					clearTextOnFocus={ clearTextOnFocus }
-					dataDetectorTypes={ dataDetectorTypes }
-					enablesReturnKeyAutomatically={ enablesReturnKeyAutomatically }
-					keyboardAppearance={ keyboardAppearance }
-					passwordRules={ passwordRules }
-					rejectResponderTermination={ rejectResponderTermination }
-					selectionState={ selectionState }
-					spellCheck={ spellCheck }
-					textContentType={ textContentType }
-					scrollEnabled={ scrollEnabled }
-					lineBreakStrategyIOS={ lineBreakStrategyIOS }
-					lineBreakModeIOS={ lineBreakModeIOS }
-					smartInsertDelete={ smartInsertDelete }
-				/>
-
-				{ !hideInteractiveStateIcon && interactiveState === "invalid" ? (
-					<IconWarningFilled
-						width={ 16 }
-						height={ 16 }
-						fill={ mapIconInvalidColor[themeContext.colorScheme] }
-						style={ [
-							CarbonStyleSheet.g.absolute,
-							styleSheet.icon,
-							mapStyleSheetIconInteractiveStatePosition[`${globalConfigContext.rtl}`],
-							iconBySizeStyleSheet[size],
-						] }
-					/>
-				) : !hideInteractiveStateIcon && interactiveState === "warning" ? (
-					<IconWarningAltFilled
-						width={ 16 }
-						height={ 16 }
-						fill={ mapIconWarningColor[themeContext.colorScheme] }
-						style={ [
-							CarbonStyleSheet.g.absolute,
-							styleSheet.icon,
-							mapStyleSheetIconInteractiveStatePosition[`${globalConfigContext.rtl}`],
-							iconBySizeStyleSheet[size],
-						] }
-					/>
-				) : undefined }
-
-				{ blockEndNode }
-			</AnimatedBox>
+	useImperativeHandle(ref, () => {
+		return Object.assign<BoxRef, {
+			readonly textInput?: RNTextInputRef
+		}>(
+			viewRef.current ?? {} as BoxRef,
+			{
+				get textInput() {
+					return rnTextInputRef.current ?? undefined
+				},
+			},
 		)
+	}, [])
 
-	},
-)
+	return (
+		<AnimatedBox
+			ref={ ref }
+			{ ...viewProps }
+			style={ [
+				styleSheet.textInputField,
+				carbonStyleSheet.textInputField,
+				textInputFieldSizeStyleSheet[size],
+				textInputFieldByLayerStyleSheet[layerContextLevel],
+				interactiveState === "invalid"
+					? carbonStyleSheet.invalidOutlineColor
+					: {
+						// eslint-disable-next-line react-hooks/refs
+						outlineColor: focusAnimatedValue.current.interpolate({
+							inputRange: [0, 1],
+							outputRange: ["transparent", mapOutlineColorFocus[themeContext.colorScheme]],
+						}),
+					},
+				style,
+			] }
+		>
+			{ blockStartNode }
+
+			<RNTextInput
+				ref={ rnTextInputRef }
+				interactiveState={ interactiveState }
+				style={ textInputStyle }
+
+				allowFontScaling={ allowFontScaling }
+				autoCapitalize={ autoCapitalize }
+				autoComplete={ autoComplete }
+				autoCorrect={ autoCorrect }
+				autoFocus={ autoFocus }
+				blurOnSubmit={ blurOnSubmit }
+				submitBehavior={ submitBehavior }
+				caretHidden={ caretHidden }
+				contextMenuHidden={ contextMenuHidden }
+				defaultValue={ defaultValue }
+				value={ value }
+				editable={ interactiveState === "disabled" || interactiveState === "read_only" ? false : editable }
+				keyboardType={ keyboardType }
+				inputMode={ inputMode }
+				maxLength={ maxLength }
+				multiline={ multiline }
+				onBlur={ blurHandler }
+				onChange={ onChange }
+				onChangeText={ onChangeText }
+				onContentSizeChange={ onContentSizeChange }
+				onEndEditing={ onEndEditing }
+				onPress={ onPress }
+				onPressIn={ onPressIn }
+				onPressOut={ onPressOut }
+				onFocus={ focusHandler }
+				onSelectionChange={ onSelectionChange }
+				onSubmitEditing={ onSubmitEditing }
+				onScroll={ onScroll }
+				onKeyPress={ onKeyPress }
+				placeholder={ placeholder }
+				placeholderTextColor={ placeholderTextColor }
+				readOnly={ readOnly }
+				returnKeyType={ returnKeyType }
+				enterKeyHint={ enterKeyHint }
+				secureTextEntry={ secureTextEntry }
+				selectTextOnFocus={ selectTextOnFocus }
+				selection={ selection }
+				selectionColor={ selectionColor }
+				textAlign={ textAlign }
+				inputAccessoryViewID={ inputAccessoryViewID }
+				inputAccessoryViewButtonLabel={ inputAccessoryViewButtonLabel }
+				maxFontSizeMultiplier={ maxFontSizeMultiplier }
+
+				cursorColor={ cursorColor }
+				selectionHandleColor={ selectionHandleColor }
+				importantForAutofill={ importantForAutofill }
+				disableFullscreenUI={ disableFullscreenUI }
+				inlineImageLeft={ inlineImageLeft }
+				inlineImagePadding={ inlineImagePadding }
+				numberOfLines={ numberOfLines }
+				returnKeyLabel={ returnKeyLabel }
+				textBreakStrategy={ textBreakStrategy }
+				underlineColorAndroid={ underlineColorAndroid }
+				textAlignVertical={ textAlignVertical }
+				showSoftInputOnFocus={ showSoftInputOnFocus }
+
+				disableKeyboardShortcuts={ disableKeyboardShortcuts }
+				clearButtonMode={ clearButtonMode }
+				clearTextOnFocus={ clearTextOnFocus }
+				dataDetectorTypes={ dataDetectorTypes }
+				enablesReturnKeyAutomatically={ enablesReturnKeyAutomatically }
+				keyboardAppearance={ keyboardAppearance }
+				passwordRules={ passwordRules }
+				rejectResponderTermination={ rejectResponderTermination }
+				spellCheck={ spellCheck }
+				textContentType={ textContentType }
+				scrollEnabled={ scrollEnabled }
+				lineBreakStrategyIOS={ lineBreakStrategyIOS }
+				lineBreakModeIOS={ lineBreakModeIOS }
+				smartInsertDelete={ smartInsertDelete }
+			/>
+
+			{ !hideInteractiveStateIcon && interactiveState === "invalid" ? (
+				<IconWarningFilled
+					width={ 16 }
+					height={ 16 }
+					fill={ mapIconInvalidColor[themeContext.colorScheme] }
+					style={ [
+						CarbonStyleSheet.g.absolute,
+						styleSheet.icon,
+						mapStyleSheetIconInteractiveStatePosition[`${globalConfigContext.rtl}`],
+						iconBySizeStyleSheet[size],
+					] }
+				/>
+			) : !hideInteractiveStateIcon && interactiveState === "warning" ? (
+				<IconWarningAltFilled
+					width={ 16 }
+					height={ 16 }
+					fill={ mapIconWarningColor[themeContext.colorScheme] }
+					style={ [
+						CarbonStyleSheet.g.absolute,
+						styleSheet.icon,
+						mapStyleSheetIconInteractiveStatePosition[`${globalConfigContext.rtl}`],
+						iconBySizeStyleSheet[size],
+					] }
+				/>
+			) : undefined }
+
+			{ blockEndNode }
+		</AnimatedBox>
+	)
+
+}
 
 const
 	AnimatedBox =

@@ -4,8 +4,16 @@ import type {
 } from "react-native"
 
 import type {
+	PressableProps as RNWPressableProps,
+} from "react-native-web"
+
+import type {
 	TableRowInteractiveState,
 } from "./table-row-interactive-state"
+
+import type {
+	TableRowRef,
+} from "./table-row-ref"
 
 import type {
 	TableRowSize,
@@ -51,4 +59,6 @@ export interface TableRowProps extends Omit<PressableProps, "style" | "children"
 	interactiveState?: TableRowInteractiveState,
 	children?: ViewProps["children"],
 	style?: ViewProps["style"],
+	ref?: React.Ref<TableRowRef>,
+	dir?: RNWPressableProps["dir"],
 }

@@ -1,6 +1,6 @@
 import type {
-	Text,
+	TextInstance,
 } from "react-native"
 
-export interface TextRef extends Text {
+export interface TextRef extends TextInstance {
 }

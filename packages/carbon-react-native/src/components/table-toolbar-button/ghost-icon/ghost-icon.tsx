@@ -1,8 +1,4 @@
 import {
-	forwardRef,
-} from "react"
-
-import {
 	GhostIcon as Button,
 } from "../../button/ghost-icon/ghost-icon"
 
@@ -14,30 +10,20 @@ import type {
 	GhostIconProps,
 } from "./ghost-icon-props"
 
-import type {
-	GhostIconRef,
-} from "./ghost-icon-ref"
+export function GhostIcon({
+	size: sizeProp,
+	...props
+}: GhostIconProps) {
 
-export const GhostIcon = forwardRef<GhostIconRef, GhostIconProps>(
-	function GhostIcon(
-		{
-			size: sizeProp,
-			...props
-		},
-		ref,
-	) {
+	const
+		size =
+			useSize()
 
-		const
-			size =
-				useSize()
+	return (
+		<Button
+			{ ...props }
+			size={ sizeProp ?? size }
+		/>
+	)
 
-		return (
-			<Button
-				ref={ ref }
-				{ ...props }
-				size={ sizeProp ?? size }
-			/>
-		)
-
-	},
-)
+}

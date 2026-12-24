@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -41,80 +40,70 @@ import type {
 	TextAreaFluidProps,
 } from "./text-area-fluid-props"
 
-import type {
-	TextAreaFluidRef,
-} from "./text-area-fluid-ref"
+export function TextAreaFluid({
+	label,
+	helperText,
+	interactiveState,
+	style,
+	textInputStyle,
+	...textInputFieldProps
+}: TextAreaFluidProps) {
 
-export const TextAreaFluid = forwardRef<TextAreaFluidRef, TextAreaFluidProps>(
-	function TextAreaFluid(
-		{
-			label,
-			helperText,
-			interactiveState,
-			style,
-			textInputStyle,
-			...textInputFieldProps
-		},
-		ref,
-	) {
+	const
+		themeContext =
+			useContext(ThemeContext)
 
-		const
-			themeContext =
-				useContext(ThemeContext)
-
-		return (
-			<TextAreaField
-				ref={ ref }
-				{ ...textInputFieldProps }
-				interactiveState={ interactiveState }
-				hideInteractiveStateIcon
-				blockStartNode={
-					<FormLabel
-						label={ label }
-						style={ styleSheet.label }
+	return (
+		<TextAreaField
+			{ ...textInputFieldProps }
+			interactiveState={ interactiveState }
+			hideInteractiveStateIcon
+			blockStartNode={
+				<FormLabel
+					label={ label }
+					style={ styleSheet.label }
+				/>
+			}
+			blockEndNode={
+				!!helperText?.length && (
+					<FormHelperText
+						text={ helperText }
+						style={ [
+							CarbonStyleSheet.g.flex_initial,
+							styleSheet.helperText,
+						] }
+						textTrailing={
+							interactiveState === "invalid" ? (
+								<IconWarningFilled16
+									width={ 16 }
+									height={ 16 }
+									fill={ mapIconInvalidColor[themeContext.colorScheme] }
+								/>
+							) : interactiveState === "warning" ? (
+								<IconWarningAltFilled16
+									width={ 16 }
+									height={ 16 }
+									fill={ mapIconWarningColor[themeContext.colorScheme] }
+								/>
+							) : undefined
+						}
 					/>
-				}
-				blockEndNode={
-					!!helperText?.length && (
-						<FormHelperText
-							text={ helperText }
-							style={ [
-								CarbonStyleSheet.g.flex_initial,
-								styleSheet.helperText,
-							] }
-							textTrailing={
-								interactiveState === "invalid" ? (
-									<IconWarningFilled16
-										width={ 16 }
-										height={ 16 }
-										fill={ mapIconInvalidColor[themeContext.colorScheme] }
-									/>
-								) : interactiveState === "warning" ? (
-									<IconWarningAltFilled16
-										width={ 16 }
-										height={ 16 }
-										fill={ mapIconWarningColor[themeContext.colorScheme] }
-									/>
-								) : undefined
-							}
-						/>
-					)
-				}
-				style={ [
-					styleSheet.textAreaFluid,
-					style,
-				] }
-				textInputStyle={ [
-					helperText?.length
-						? styleSheet.rnTextInputNoBorderBottom
-						: undefined,
-					textInputStyle,
-				] }
-			/>
-		)
+				)
+			}
+			style={ [
+				styleSheet.textAreaFluid,
+				style,
+			] }
+			textInputStyle={ [
+				helperText?.length
+					? styleSheet.rnTextInputNoBorderBottom
+					: undefined,
+				textInputStyle,
+			] }
+		/>
+	)
 
-	},
-)
+}
 
 const
 	styleSheet =

@@ -1,6 +1,6 @@
 import type {
-	View,
-} from "react-native"
+	BoxRef,
+} from "../box/box-ref"
 
-export interface ModalRef extends View {
+export interface ModalRef extends BoxRef {
 }

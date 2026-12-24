@@ -1,10 +1,10 @@
 import type {
-	View,
-} from "react-native"
+	BoxRef,
+} from "../box"
 
 import type {
 	RefBase,
 } from "./_ref-base"
 
-export interface RadioButtonGroupRef extends View, RefBase {
+export interface RadioButtonGroupRef extends BoxRef, RefBase {
 }

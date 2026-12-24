@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useContext,
 	useMemo,
@@ -10,16 +9,24 @@ import {
 	Platform,
 	Pressable,
 	StyleSheet,
+	type PressableInstance,
 	type PressableProps,
-	type View,
 	type ViewProps,
 	type ViewStyle,
 } from "react-native"
+
+import type {
+	PressableProps as RNWPressableProps,
+} from "react-native-web"
 
 import {
 	Motion,
 	type ColorLayerLevel,
 } from "@audira/carbon-react-native-elements"
+
+import {
+	GlobalConfigContext,
+} from "../../_internal/contexts"
 
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
 
@@ -51,135 +58,131 @@ import type {
 	TableRowProps,
 } from "./table-row-props"
 
-import type {
-	TableRowRef,
-} from "./table-row-ref"
+export function TableRow({
+	interactiveState = "normal",
+	size,
+	zebra,
+	defaultSelected,
+	onHoverIn: onHoverInProp,
+	onHoverOut: onHoverOutProp,
+	role = "row",
+	...props
+}: TableRowProps) {
 
-export const TableRow = forwardRef<TableRowRef, TableRowProps>(
-	function TableRow(
-		{
-			interactiveState = "normal",
-			size,
-			zebra,
-			defaultSelected,
-			onHoverIn: onHoverInProp,
-			onHoverOut: onHoverOutProp,
-			role = "row",
-			...props
-		},
-		ref,
-	) {
+	const
+		[hovered, setHovered] =
+			useState(false)
 
-		const
-			[hovered, setHovered] =
-				useState(false)
+	const
+		onHoverIn: NonNullable<PressableProps["onHoverIn"]> =
+			useCallback(event => {
+				setHovered(true)
+				onHoverInProp?.(event)
+			}, [
+				onHoverInProp,
+			]),
 
-		const
-			onHoverIn: NonNullable<PressableProps["onHoverIn"]> =
-				useCallback(event => {
-					setHovered(true)
-					onHoverInProp?.(event)
-				}, [
-					onHoverInProp,
-				]),
+		onHoverOut: NonNullable<PressableProps["onHoverOut"]> =
+			useCallback(event => {
+				setHovered(false)
+				onHoverOutProp?.(event)
+			}, [
+				onHoverOutProp,
+			])
 
-			onHoverOut: NonNullable<PressableProps["onHoverOut"]> =
-				useCallback(event => {
-					setHovered(false)
-					onHoverOutProp?.(event)
-				}, [
-					onHoverOutProp,
-				])
-
-		return (
-			<TableRowContextProvider
+	return (
+		<TableRowContextProvider
+			interactiveState={ interactiveState }
+			hovered={ hovered }
+			defaultSelected={ defaultSelected }
+		>
+			<Content
+				{ ...props }
 				interactiveState={ interactiveState }
-				hovered={ hovered }
-				defaultSelected={ defaultSelected }
-			>
-				<Content
-					ref={ ref }
-					{ ...props }
-					interactiveState={ interactiveState }
-					size={ size }
-					zebra={ zebra }
-					role={ role }
-					onHoverIn={ onHoverIn }
-					onHoverOut={ onHoverOut }
-				/>
-			</TableRowContextProvider>
-		)
+				size={ size }
+				zebra={ zebra }
+				role={ role }
+				onHoverIn={ onHoverIn }
+				onHoverOut={ onHoverOut }
+			/>
+		</TableRowContextProvider>
+	)
 
-	},
-)
+}
 
 interface ContentProps extends Omit<PressableProps, "style"> {
 	interactiveState: NonNullable<TableRowProps["interactiveState"]>,
 	size?: TableRowProps["size"],
 	zebra?: TableRowProps["zebra"],
 	style?: ViewProps["style"],
+	ref?: React.Ref<PressableInstance>,
+	dir?: RNWPressableProps["dir"],
 }
 
-const Content = forwardRef<View, ContentProps>(
-	function Content(
-		{
-			interactiveState,
-			size: sizeProp,
-			zebra,
-			style,
-			...props
-		},
-		ref,
-	) {
+function Content({
+	interactiveState,
+	size: sizeProp,
+	zebra,
+	style,
+	dir: dirProp,
+	...props
+}: ContentProps) {
 
-		CarbonStyleSheet.use()
+	CarbonStyleSheet.use()
 
-		const
-			layerContext =
-				useContext(LayerContext),
+	const
+		layerContext =
+			useContext(LayerContext),
 
-			tableContext =
-				useContext(TableContext),
+		tableContext =
+			useContext(TableContext),
 
-			size =
-				useMemo(() => {
-					return sizeProp ?? tableContext.rowSize
-				}, [
-					sizeProp,
-					tableContext.rowSize,
-				]),
+		globalConfigContext =
+			useContext(GlobalConfigContext),
 
-			tableRowContext =
-				useContext(TableRowContext)
+		dir =
+			dirProp ??
+			globalConfigContext.rtl ? "rtl" : "ltr",
 
-		return (
-			<Pressable
-				ref={ ref }
-				{ ...props }
-				style={ [
-					styleSheet.tableRow,
-					CarbonStyleSheet.g.flex_auto,
-					CarbonStyleSheet.g.flex_row,
-					StyleSheetHeight[size],
-					getInteractiveStateStyle(
-						interactiveState,
-						{
-							layer: layerContext,
-							hovered: tableRowContext.hovered,
-							selected: tableRowContext.selected,
-							zebra,
-						},
-					),
-					size === "extra_large"
-						? CarbonStyleSheet.g.pt_05
-						: CarbonStyleSheet.g.items_center,
-					style,
-				] }
-			/>
-		)
+		size =
+			useMemo(() => {
+				return sizeProp ?? tableContext.rowSize
+			}, [
+				sizeProp,
+				tableContext.rowSize,
+			]),
 
-	},
-)
+		tableRowContext =
+			useContext(TableRowContext)
+
+	return (
+		<Pressable
+			{ ...props }
+			// @ts-expect-error HTML
+			dir={ dir }
+			style={ [
+				styleSheet.tableRow,
+				CarbonStyleSheet.g.flex_auto,
+				CarbonStyleSheet.g.flex_row,
+				StyleSheetHeight[size],
+				getInteractiveStateStyle(
+					interactiveState,
+					{
+						layer: layerContext,
+						hovered: tableRowContext.hovered,
+						selected: tableRowContext.selected,
+						zebra,
+					},
+				),
+				size === "extra_large"
+					? CarbonStyleSheet.g.pt_05
+					: CarbonStyleSheet.g.items_center,
+				style,
+			] }
+		/>
+	)
+
+}
 
 const
 	styleSheet =

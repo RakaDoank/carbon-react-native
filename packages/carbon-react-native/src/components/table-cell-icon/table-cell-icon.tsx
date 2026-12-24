@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useContext,
 } from "react"
 
@@ -15,36 +14,28 @@ import type {
 	TableCellIconProps,
 } from "./table-cell-icon-props"
 
-import type {
-	TableCellIconRef,
-} from "./table-cell-icon-ref"
+export function TableCellIcon({
+	Icon,
+	fill,
+	ref,
+	...props
+}: TableCellIconProps) {
 
-export const TableCellIcon = forwardRef<TableCellIconRef, TableCellIconProps>(
-	function TableCellIcon(
-		{
-			Icon,
-			fill,
-			...props
-		},
-		ref,
-	) {
+	const
+		themeContext =
+			useContext(ThemeContext)
 
-		const
-			themeContext =
-				useContext(ThemeContext)
+	return (
+		<Icon
+			ref={ ref }
+			{ ...props }
+			width={ 16 }
+			height={ 16 }
+			fill={ fill || mapFillColor[themeContext.colorScheme] }
+		/>
+	)
 
-		return (
-			<Icon
-				ref={ ref }
-				{ ...props }
-				width={ 16 }
-				height={ 16 }
-				fill={ fill || mapFillColor[themeContext.colorScheme] }
-			/>
-		)
-
-	},
-)
+}
 
 const
 	mapFillColor =

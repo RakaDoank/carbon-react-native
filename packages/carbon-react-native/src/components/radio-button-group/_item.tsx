@@ -1,5 +1,4 @@
 import {
-	forwardRef,
 	useCallback,
 	useContext,
 	useImperativeHandle,
@@ -20,82 +19,70 @@ import type {
 	RadioButtonGroupItemProps,
 } from "./radio-button-group-item-props"
 
-import type {
-	RadioButtonGroupItemRef,
-} from "./radio-button-group-item-ref"
+export function Item({
+	value: valueProp,
+	onPress,
+	ref: forwardedRef,
+	...props
+}: RadioButtonGroupItemProps) {
 
-export const Item = forwardRef<RadioButtonGroupItemRef, RadioButtonGroupItemProps>(
-	function Item(
-		{
-			value: valueProp,
-			onPress,
-			...props
-		},
-		forwardedRef,
-	) {
+	const
+		{ controlled, value, setValue, setOnChangeGroupEffect, onChangeGroup } =
+			useContext(ItemContext),
 
-		const
-			{ controlled, value, setValue, setOnChangeGroupEffect, onChangeGroup } =
-				useContext(ItemContext),
+		radioButtonRef =
+			useRef<RadioButtonRef>(null),
 
-			radioButtonRef =
-				useRef<RadioButtonRef>(null),
+		pressHandler: NonNullable<RadioButtonProps["onPress"]> =
+			useCallback(event => {
+				onPress?.(event)
+				if(!controlled) {
+					setOnChangeGroupEffect?.(true)
+					setValue?.(valueProp)
+				} else {
+					onChangeGroup?.(valueProp)
+				}
+			}, [
+				controlled,
+				valueProp,
+				setValue,
+				setOnChangeGroupEffect,
+				onChangeGroup,
+				onPress,
+			])
 
-			pressHandler: NonNullable<RadioButtonProps["onPress"]> =
-				useCallback(event => {
-					onPress?.(event)
-					if(!controlled) {
-						setOnChangeGroupEffect?.(true)
-						setValue?.(valueProp)
-					} else {
-						onChangeGroup?.(valueProp)
-					}
-				}, [
-					controlled,
-					valueProp,
-					setValue,
-					setOnChangeGroupEffect,
-					onChangeGroup,
-					onPress,
-				])
-
-		useImperativeHandle(forwardedRef, () => {
-			return Object.assign<RadioButtonRef, {
-				setChecked: RadioButtonRef["setChecked"]
-			}>(
-				(radioButtonRef.current ?? {
-				}) as RadioButtonRef,
-				{
-					setChecked(checkedParam) {
-						if(!controlled) {
-							let checked: boolean
-
-							if(typeof checkedParam === "boolean") {
-								checked = checkedParam
-							} else {
-								checked = checkedParam(!!radioButtonRef.current?.checked)
-							}
-
-							setValue?.(checked ? valueProp : undefined)
-						}
-					},
+	useImperativeHandle(forwardedRef, () => {
+		return Object.defineProperty(
+			radioButtonRef.current ?? {} as RadioButtonRef,
+			"checked",
+			{
+				get() {
+					return !!radioButtonRef.current?.checked
 				},
-			)
-		}, [
-			controlled,
-			valueProp,
-			setValue,
-		])
+				// override the checked setter for RadioButtonGroup selected value
+				set(value: RadioButtonRef["checked"]) {
+					if(!controlled) {
+						setValue?.(value ? valueProp : undefined)
+					}
+				},
+				configurable: true,
+				enumerable: true,
+			},
+		) as RadioButtonRef & Pick<RadioButtonRef, "checked">
+	}, [
+		controlled,
+		valueProp,
+		setValue,
+	])
 
-		return (
-			<RadioButton
-				{ ...props }
-				value={ value }
-				checked={ value === valueProp }
-				onPress={ pressHandler }
-				ref={ radioButtonRef }
-			/>
-		)
+	return (
+		<RadioButton
+			{ ...props }
+			value={ value }
+			checked={ value === valueProp }
+			onPress={ pressHandler }
+			ref={ radioButtonRef }
+		/>
+	)
 
-	},
-)
+}

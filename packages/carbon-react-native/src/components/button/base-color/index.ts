@@ -1,4 +1,4 @@
 export * from "./base-color"
-export * from "./base-color-props"
-export * from "./base-color-ref"
-export * from "./base-color-state"
+export type * from "./base-color-props"
+export type * from "./base-color-ref"
+export type * from "./base-color-state"

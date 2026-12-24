@@ -1,10 +1,10 @@
 import type {
-	ViewProps,
-} from "react-native"
-
-import type {
 	SvgProps,
 } from "react-native-svg"
+
+import type {
+	BoxProps,
+} from "../../box/box-props"
 
 import type {
 	BaseColorProps,
@@ -14,7 +14,7 @@ import type {
 	TextProps,
 } from "../../text/text-props"
 
-export interface BaseProps extends Omit<ViewProps, "children"> {
+export interface BaseProps extends Omit<BoxProps, "children"> {
 	title?: string,
 	/**
 	 * You can fill it with string or number to render quickly useful message.  
@@ -25,7 +25,7 @@ export interface BaseProps extends Omit<ViewProps, "children"> {
 
 	Icon?: BaseColorProps["Icon"],
 	iconProps?: Omit<SvgProps, "width" | "height">,
-	iconContainerStyle?: ViewProps["style"],
+	iconContainerStyle?: BoxProps["style"],
 
 	iconClose?: boolean,
 	onPressIconClose?: BaseColorProps["onPress"],
@@ -53,7 +53,7 @@ export interface BaseProps extends Omit<ViewProps, "children"> {
 	>>,
 
 	titleStyle?: TextProps["style"],
-	leftBarStyle?: ViewProps["style"],
-	leftContainerStyle?: ViewProps["style"],
-	contentContainerStyle?: ViewProps["style"],
+	leftBarStyle?: BoxProps["style"],
+	leftContainerStyle?: BoxProps["style"],
+	contentContainerStyle?: BoxProps["style"],
 }
