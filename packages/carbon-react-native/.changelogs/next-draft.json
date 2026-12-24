@@ -1,6 +1,15 @@
 {
 	"1_1_0": [
 		{
+			"hash": "1df771f41c5875f25d1645c6cf81bb85c3fb50a0",
+			"date": "2026-12-24T23:55:11+07:00",
+			"message": "feat: use ref as prop in React 19",
+			"refs": "HEAD -> main",
+			"body": "",
+			"author_name": "RakaDoank",
+			"author_email": "rakaaudira@gmail.com"
+		},
+		{
 			"hash": "ec32915fbe8084cddcb87fb6dea380318a70394b",
 			"date": "2026-12-24T23:44:03+07:00",
 			"message": "fix: get color scheme from unspecified result from useColorScheme React Native",
