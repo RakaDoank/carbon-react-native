@@ -28,7 +28,7 @@ export function ThemeProvider({
 			useColorScheme(),
 
 		colorScheme =
-			colorSchemeProp ?? ColorHelper.getColorScheme(colorSchemeUse)
+			colorSchemeProp ?? ColorHelper.getColorScheme(colorSchemeUse || "unspecified")
 
 	ColorSchemeGlobal.set(colorScheme)
 

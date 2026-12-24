@@ -6,13 +6,13 @@ import {
 import type * as ThemeType from "../../types/theme"
 
 export function getColorScheme(
-	appearanceColorScheme?: ColorSchemeName,
+	appearanceColorScheme?: ColorSchemeName | "unspecified",
 ): ThemeType.ColorScheme {
 	return mapScheme[ appearanceColorScheme || Appearance.getColorScheme() || "light" ]
 }
 
 const
-	mapScheme: Record<Extract<ColorSchemeName, string>, ThemeType.ColorScheme> =
+	mapScheme: Record<Extract<ColorSchemeName | "unspecified", string>, ThemeType.ColorScheme> =
 		{
 			light: "gray_10",
 			dark: "gray_100",
