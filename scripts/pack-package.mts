@@ -19,6 +19,12 @@ const
 	isCI =
 		process.env.CI === "true"
 
+/**
+ * Before running this function or this script to packing the target package,
+ * run the `bunx @packages-builder/<target-package>` first
+ * to build the library (react-native-bob-builder), and copy
+ * some necessary files.
+ */
 export function packPackage(
 	pkg:
 		| "carbon-react-native"
