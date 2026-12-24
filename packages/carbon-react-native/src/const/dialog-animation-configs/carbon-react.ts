@@ -1,6 +1,7 @@
 import {
 	Easing,
 	Platform,
+	type Animated,
 } from "react-native"
 
 import {
@@ -17,7 +18,7 @@ import type {
  */
 export const CarbonReact = {
 	duration: Motion.Duration.moderate_02,
-	modalStyleFactory(animatedValue, inputRange) {
+	modalStyleFactory(animatedValue: Animated.Value, inputRange) {
 		return {
 			opacity: animatedValue.interpolate({
 				inputRange,
