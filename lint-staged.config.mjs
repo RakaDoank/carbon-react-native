@@ -5,9 +5,8 @@ export default {
 	"*.(ts|tsx|mts|js|mjs|cjs)": files => {
 		// Filter the commited file that supposed to be ignored by ESLint
 
-		// /packages/create-bundo-app/templates
 		const match = files.filter(file => {
-			return !file.includes("create-bundo-app/templates")
+			return !file.includes("storybook.requires.ts")
 		})
 
 		return `eslint --max-warnings=0 ${match.join(" ")}`
