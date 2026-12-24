@@ -20,7 +20,7 @@
 		"react": "19.1.4",
 		"react-native": "0.81.6",
 		"react-native-macos": "0.81.9",
-		"react-native-safe-area-context": "5.7.0",
+		"react-native-safe-area-context": "catalog:",
 		"react-native-svg": "catalog:"
 	},
 	"devDependencies": {
@@ -34,9 +34,6 @@
 		"@rnx-kit/metro-config": "2.2.4",
 		"@rnx-kit/metro-resolver-symlinks": "0.3.1",
 		"@storybook/addon-docs": "catalog:",
-		"@storybook/addon-ondevice-actions": "catalog:",
-		"@storybook/addon-ondevice-backgrounds": "catalog:",
-		"@storybook/addon-ondevice-controls": "catalog:",
 		"@storybook/addon-ondevice-notes": "catalog:",
 		"@storybook/react": "catalog:",
 		"@storybook/react-native": "catalog:",

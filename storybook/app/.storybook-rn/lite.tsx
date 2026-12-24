@@ -9,7 +9,7 @@ import {
 } from "./storybook.requires"
 
 const StorybookUIRoot = view.getStorybookUI({
-	CustomUIComponent: LiteUI,
+	CustomUIComponent: LiteUI as never,
 	storage: {
 		getItem: AsyncStorage.getItem,
 		setItem: AsyncStorage.setItem,

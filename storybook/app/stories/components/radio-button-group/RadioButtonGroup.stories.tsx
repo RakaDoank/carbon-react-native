@@ -11,7 +11,7 @@ import {
 
 export default {
 	title: "Components/Radio Button Group",
-	component: CarbonRadioButtonGroup,
+	component: CarbonRadioButtonGroup as never,
 	args: {
 		orientation: "vertical",
 		legend: "Legend Text",

@@ -1,6 +1,9 @@
 {
 	"extends": "./tsconfig.base.json",
 	"compilerOptions": {
+		"customConditions": [
+			"react-native"
+		],
 		"jsx": "react-native",
 		"lib": ["ESNext", "DOM", "DOM.Iterable"],
 		"module": "preserve",
@@ -9,6 +12,7 @@
 		"moduleSuffixes": ["", ".ios", ".android", ".windows", ".macos", ".web", ".native"],
 		"target": "esnext",
 		"types": [
+			"react-native",
 			"react-native-web"
 		]
 	}

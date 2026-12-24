@@ -14,9 +14,9 @@ const AccordionItem = CarbonAccordion.Item
 
 export default {
 	title: "Components/Accordion",
-	component: CarbonAccordion,
+	component: CarbonAccordion as never,
 	subcomponents: {
-		AccordionItem,
+		AccordionItem: AccordionItem as never,
 	},
 	args: {
 		size: "medium",
