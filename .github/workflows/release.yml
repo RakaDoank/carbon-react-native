@@ -44,6 +44,6 @@ jobs:
         run: |
           bun run packages-builder:${{ inputs.package }}
 
-      - name: Release ${{ input.package }}
+      - name: Release ${{ inputs.package }}
         run: |
           bun ./scripts/release --package ${{ inputs.package }} --semver ${{ inputs.semver }}
