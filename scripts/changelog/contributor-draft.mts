@@ -32,12 +32,9 @@ async function main(
 		"main",
 		"--max-count=1",
 		"--",
-		"packages/carbon-react-native/src",
-		"packages/carbon-react-native/package.json",
-		"packages/carbon-react-native/README.md",
-		"packages/carbon-react-native-elements/src",
-		"packages/carbon-react-native-elements/package.json",
-		"packages/carbon-react-native-elements/README.md",
+		`packages/${pkg}/src`,
+		`packages/${pkg}/package.json`,
+		`packages/${pkg}/README.md`,
 		"scripts/pack-package.mts",
 	])
 
@@ -72,8 +69,8 @@ async function main(
 		"utf8",
 	)
 
-	// await git.add(`packages/${pkg}/.changelogs/next-draft.json`)
-	// await git.commit("chore: add log to the draft")
+	await git.add(`packages/${pkg}/.changelogs/next-draft.json`)
+	await git.commit("chore: add log to the draft")
 
 	console.log("The file changes have been committed")
 }
