@@ -163,7 +163,6 @@ export const DialogStack: StoryFn = () => {
 								button1={
 									<Button.Secondary
 										text="Dismiss"
-										// eslint-disable-next-line @typescript-eslint/no-misused-promises
 										onPress={ dialogContext.dismiss }
 									/>
 								}
