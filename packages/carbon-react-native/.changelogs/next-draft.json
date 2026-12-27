@@ -1,6 +1,15 @@
 {
 	"1_1_0": [
 		{
+			"hash": "0b412f33eb69293a107d587382668f14bb52be52",
+			"date": "2026-12-27T15:16:21+07:00",
+			"message": "fix: guard to defineProperty only for valid object",
+			"refs": "HEAD -> main",
+			"body": "",
+			"author_name": "RakaDoank",
+			"author_email": "rakaaudira@gmail.com"
+		},
+		{
 			"hash": "38ed9927329a571bc62b2f812d4f35b69732c845",
 			"date": "2026-12-27T13:49:55+07:00",
 			"message": "feat: make ThemeProvider public and remove the color scheme global variable",
