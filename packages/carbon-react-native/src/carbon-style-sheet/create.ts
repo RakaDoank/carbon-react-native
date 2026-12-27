@@ -11,7 +11,6 @@ import type {
 
 import {
 	BreakpointGlobal,
-	ColorSchemeGlobal,
 } from "../_internal/globals"
 
 import type {
@@ -160,7 +159,7 @@ export function create<Styles extends Record<string, Style | StyleBreakpoint> = 
 		) => {
 			if(index == 0) {
 				Object.defineProperty(acc, "___colorScheme", {
-					value: ColorSchemeGlobal.get(),
+					value: "gray_10",
 					configurable: true,
 				})
 			}
@@ -169,8 +168,7 @@ export function create<Styles extends Record<string, Style | StyleBreakpoint> = 
 				get() {
 					const
 						colorScheme =
-							(acc.___colorScheme as ReturnType<typeof ColorSchemeGlobal["get"]>) ||
-							ColorSchemeGlobal.get(),
+							(acc.___colorScheme as ThemeType.ColorScheme) || "gray_10",
 
 						breakpoint =
 							BreakpointGlobal.get()

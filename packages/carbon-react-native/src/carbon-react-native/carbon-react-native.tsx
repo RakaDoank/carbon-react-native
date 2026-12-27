@@ -1,8 +1,11 @@
 import {
 	BreakpointProvider,
 	GlobalConfigProvider,
-	ThemeProvider,
 } from "../_internal/providers"
+
+import {
+	ThemeProvider,
+} from "../providers/theme"
 
 import type {
 	CarbonReactNativeProps,

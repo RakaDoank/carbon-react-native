@@ -13,7 +13,7 @@ import {
 import {
 	ThemeProvider,
 	type ThemeProviderProps,
-} from "../../../_internal/providers/theme"
+} from "../../../providers/theme"
 
 import {
 	Ghost,
@@ -40,9 +40,6 @@ export function ButtonGhost({
 	const variantContext = useContext(VariantContext)
 
 	return (
-		/**
-		 * I don't know, is this a bad idea to nest the provider?
-		 */
 		<ThemeProvider colorScheme={ mapColorScheme[variantContext.color] }>
 			<Ghost
 				{ ...props }

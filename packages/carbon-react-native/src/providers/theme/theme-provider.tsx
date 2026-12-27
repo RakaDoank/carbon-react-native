@@ -4,15 +4,11 @@ import {
 
 import {
 	ThemeContext,
-} from "../../../contexts"
+} from "../../contexts"
 
 import {
 	ColorHelper,
-} from "../../../helpers"
-
-import {
-	ColorSchemeGlobal,
-} from "../../globals"
+} from "../../helpers"
 
 import type {
 	ThemeProviderProps,
@@ -29,8 +25,6 @@ export function ThemeProvider({
 
 		colorScheme =
 			colorSchemeProp ?? ColorHelper.getColorScheme(colorSchemeUse || "unspecified")
-
-	ColorSchemeGlobal.set(colorScheme)
 
 	return (
 		<ThemeContext.Provider

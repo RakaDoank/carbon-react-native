@@ -1,14 +1,10 @@
-// Probably better to move to the `GlobalContext`
-// Historically, it also holds all the Carbon color tokens based on what the `colorScheme` is.
-// Holding an object with 150+ properties in the app runtime seems ridiculous
-
 import {
 	createContext,
 } from "react"
 
 import {
-	ColorSchemeGlobal,
-} from "../../_internal/globals"
+	getColorScheme,
+} from "../../helpers/color/get-color-scheme"
 
 import type {
 	ThemeType,
@@ -20,5 +16,5 @@ export interface ThemeContext {
 
 export const ThemeContext =
 	createContext<ThemeContext>({
-		colorScheme: ColorSchemeGlobal.get(),
+		colorScheme: getColorScheme(),
 	})
