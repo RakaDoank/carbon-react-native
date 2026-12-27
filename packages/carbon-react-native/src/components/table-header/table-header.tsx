@@ -38,6 +38,8 @@ export function TableHeader({
 	...props
 }: TableHeaderProps) {
 
+	CarbonStyleSheet.use(carbonStyleSheet)
+
 	const
 		layerContext =
 			useContext(LayerContext)

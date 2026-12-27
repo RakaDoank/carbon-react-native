@@ -1,8 +1,8 @@
 import {
-	ColorHelper,
-} from "../../../helpers"
+	getColorScheme,
+} from "../../../helpers/color/get-color-scheme"
 
-let colorScheme = ColorHelper.getColorScheme()
+let colorScheme = getColorScheme()
 
 export function get() {
 	return colorScheme

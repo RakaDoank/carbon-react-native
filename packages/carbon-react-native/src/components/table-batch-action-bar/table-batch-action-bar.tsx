@@ -48,6 +48,8 @@ export function TableBatchActionBar({
 	...props
 }: TableBatchActionBarProps) {
 
+	CarbonStyleSheet.use(carbonStyleSheet)
+
 	const
 		tableContext =
 			useContext(TableContext),

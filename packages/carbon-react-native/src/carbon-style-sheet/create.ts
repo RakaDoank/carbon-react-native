@@ -33,18 +33,20 @@ import {
  * } from 'react-native'
  * 
  * import {
- * 	StyleSheet,
+ * 	CarbonStyleSheet,
  * } from '@audira/carbon-react-native'
  * 
  * export function Component({ children }) {
+ * 	CarbonStyleSheet.use(styleSheet)
+ * 
  * 	return (
- * 		<View style={ style.foo }>
+ * 		<View style={ styleSheet.foo }>
  * 			{ children }
  * 		<View>
  * 	)
  * }
  * 
- * const style = StyleSheet.create({
+ * const styleSheet = CarbonStyleSheet.create({
  * 	foo: {
  * 		backgroundColor: StyleSheet.color.background_inverse,
  * 		// it will be resolved to the `background_inverse` of current color scheme
@@ -154,11 +156,20 @@ export function create<Styles extends Record<string, Style | StyleBreakpoint> = 
 		.reduce<Styles>((
 			acc,
 			styleName,
+			index,
 		) => {
+			if(index == 0) {
+				Object.defineProperty(acc, "___colorScheme", {
+					value: ColorSchemeGlobal.get(),
+					configurable: true,
+				})
+			}
+
 			Object.defineProperty(acc, styleName, {
 				get() {
 					const
 						colorScheme =
+							(acc.___colorScheme as ReturnType<typeof ColorSchemeGlobal["get"]>) ||
 							ColorSchemeGlobal.get(),
 
 						breakpoint =
@@ -179,8 +190,7 @@ export function create<Styles extends Record<string, Style | StyleBreakpoint> = 
 				},
 			})
 			return acc
-		}, {
-		} as Styles)
+		}, {} as Styles)
 }
 
 

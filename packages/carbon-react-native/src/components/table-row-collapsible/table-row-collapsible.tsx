@@ -89,6 +89,12 @@ export function TableRowCollapsible({
 	...props
 }: TableRowCollapsibleProps) {
 
+	CarbonStyleSheet.use([
+		contentContainerBorderStyleSheet["1"],
+		contentContainerBorderStyleSheet["2"],
+		contentContainerBorderStyleSheet["3"],
+	])
+
 	const
 		tableContext =
 			useContext(TableContext),

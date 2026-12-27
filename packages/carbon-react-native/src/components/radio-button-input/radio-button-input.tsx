@@ -1,6 +1,5 @@
 import {
 	useCallback,
-	useContext,
 	useEffect,
 	useImperativeHandle,
 	useRef,
@@ -17,10 +16,6 @@ import {
 } from "react-native"
 
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
-
-import {
-	ThemeContext,
-} from "../../contexts"
 
 import type {
 	RadioButtonInputInteractiveState,
@@ -49,7 +44,7 @@ export function RadioButtonInput({
 	...props
 }: RadioButtonInputProps) {
 
-	useContext(ThemeContext)
+	CarbonStyleSheet.use([carbonStyle, mapInteractiveStateStyle_])
 
 	const
 		pressableRef =

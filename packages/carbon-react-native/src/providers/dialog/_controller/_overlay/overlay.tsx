@@ -27,6 +27,8 @@ export function Overlay({
 	...props
 }: OverlayProps) {
 
+	CarbonStyleSheet.use(styleSheet)
+
 	const
 		viewRef =
 			useRef<ViewInstance>(null),

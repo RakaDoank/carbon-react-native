@@ -36,6 +36,8 @@ export function Layer({
 	...props
 }: LayerProps) {
 
+	CarbonStyleSheet.use(bgLevelStyleSheet)
+
 	const
 		layerContextLevel =
 			useContext(LayerContext),

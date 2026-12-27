@@ -1,6 +1,11 @@
 import {
 	useContext,
+	useMemo,
 } from "react"
+
+import {
+	StyleSheet,
+} from "react-native"
 
 import {
 	BreakpointContext,
@@ -10,7 +15,24 @@ import {
 /**
  * To keep your React Component style prop reactive on color scheme and breakpoint change
  */
-export function use() {
-	useContext(ThemeContext)
+export function use<Styles extends Parameters<typeof StyleSheet["create"]>[0]>(
+	styles?: Styles | Styles[],
+) {
+	const themeContext = useContext(ThemeContext)
+
 	useContext(BreakpointContext)
+
+	useMemo(() => {
+		if(Array.isArray(styles)) {
+			styles.forEach(style => {
+				Object.defineProperty(style, "___colorScheme", {
+					value: themeContext.colorScheme,
+				})
+			})
+		}
+
+		Object.defineProperty(styles, "___colorScheme", {
+			value: themeContext.colorScheme,
+		})
+	}, [themeContext.colorScheme, styles])
 }

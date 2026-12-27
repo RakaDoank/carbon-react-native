@@ -147,6 +147,11 @@ export function TextInputField({
 	...viewProps
 }: TextInputFieldProps) {
 
+	CarbonStyleSheet.use([
+		carbonStyleSheet,
+		textInputFieldByLayerStyleSheet,
+	])
+
 	const
 		globalConfigContext =
 			useContext(GlobalConfigContext),

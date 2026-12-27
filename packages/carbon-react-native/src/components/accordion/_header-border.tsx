@@ -1,8 +1,4 @@
 import {
-	useContext,
-} from "react"
-
-import {
 	StyleSheet,
 	View,
 	type ViewProps,
@@ -13,10 +9,6 @@ import {
 } from "@audira/carbon-react-native-elements"
 
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
-
-import {
-	ThemeContext,
-} from "../../contexts"
 
 export interface HeaderBorderProps {
 	/**
@@ -31,7 +23,7 @@ export function HeaderBorder({
 	style: styleProp,
 }: HeaderBorderProps) {
 
-	useContext(ThemeContext)
+	CarbonStyleSheet.use(carbonStyle)
 
 	return (
 		<View

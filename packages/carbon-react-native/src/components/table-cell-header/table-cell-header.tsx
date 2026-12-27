@@ -194,7 +194,7 @@ export function TableCellHeader({
 		onChangeSort,
 	])
 
-	CarbonStyleSheet.use()
+	CarbonStyleSheet.use(styleSheetBG)
 
 	return (
 		<Pressable

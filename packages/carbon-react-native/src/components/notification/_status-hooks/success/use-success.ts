@@ -36,6 +36,8 @@ export function useSuccess({
 	transparentBorderColor,
 }: UseSuccessProps): UseSuccessData {
 
+	CarbonStyleSheet.use([statusStyle, titleStyle, leftBarStyle])
+
 	const
 		themeContext =
 			useContext(ThemeContext),

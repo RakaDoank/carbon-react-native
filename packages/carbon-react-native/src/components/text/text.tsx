@@ -14,10 +14,6 @@ import {
 
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
 
-import {
-	ThemeContext,
-} from "../../contexts"
-
 import type {
 	TextProps,
 } from "./text-props"
@@ -31,7 +27,7 @@ export function Text({
 	...props
 }: TextProps) {
 
-	useContext(ThemeContext)
+	CarbonStyleSheet.use(carbonStyle)
 
 	const
 		globalConfigContext =

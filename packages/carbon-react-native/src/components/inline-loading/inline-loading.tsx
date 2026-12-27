@@ -44,6 +44,8 @@ export function InlineLoading({
 	...props
 }: InlineLoadingProps) {
 
+	CarbonStyleSheet.use(carbonStyleSheet)
+
 	const
 		themeContext =
 			useContext(ThemeContext)

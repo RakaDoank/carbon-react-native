@@ -61,6 +61,10 @@ export function Header({
 		themeContext =
 			useContext(ThemeContext)
 
+	CarbonStyleSheet.use([backgroundStyleSheet, textStyleSheet])
+
+	console.log("BackgroundStyleSheet", backgroundStyleSheet)
+
 	return (
 		<View
 			style={ styleProp }

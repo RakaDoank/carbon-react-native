@@ -36,6 +36,8 @@ export function Ghost({
 		themeContext =
 			useContext(ThemeContext)
 
+	CarbonStyleSheet.use([backgroundStyleSheet, textStyleSheet])
+
 	return (
 		<BaseColor
 			{ ...props }

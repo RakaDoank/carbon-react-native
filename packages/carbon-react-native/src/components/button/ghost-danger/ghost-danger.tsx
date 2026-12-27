@@ -39,6 +39,8 @@ export function GhostDanger({
 		themeContext =
 			useContext(ThemeContext)
 
+	CarbonStyleSheet.use([backgroundStyleSheet, textStyleSheet])
+
 	return (
 		<BaseColor
 			{ ...props }

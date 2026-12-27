@@ -59,6 +59,8 @@ export function CheckboxInput({
 	...props
 }: CheckboxInputProps) {
 
+	CarbonStyleSheet.use([interactiveStyle, carbonStyle])
+
 	const
 		themeContext =
 			useContext(ThemeContext),

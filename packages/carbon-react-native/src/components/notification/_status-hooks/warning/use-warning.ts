@@ -36,6 +36,8 @@ export function useWarning({
 	transparentBorderColor,
 }: UseWarningProps): UseWarningData {
 
+	CarbonStyleSheet.use([statusStyle, titleStyle, leftBarStyle])
+
 	const
 		themeContext =
 			useContext(ThemeContext),

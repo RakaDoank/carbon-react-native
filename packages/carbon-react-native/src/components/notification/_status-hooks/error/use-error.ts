@@ -36,6 +36,8 @@ export function useError({
 	transparentBorderColor,
 }: UseErrorProps): UseErrorData {
 
+	CarbonStyleSheet.use([statusStyle, titleStyle, leftBarStyle])
+
 	const
 		themeContext =
 			useContext(ThemeContext),

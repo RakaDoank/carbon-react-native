@@ -36,6 +36,8 @@ export function useInformational({
 	transparentBorderColor,
 }: UseInformationalProps): UseInformationalData {
 
+	CarbonStyleSheet.use([statusStyle, titleStyle, leftBarStyle])
+
 	const
 		themeContext =
 			useContext(ThemeContext),

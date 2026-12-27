@@ -1,6 +1,5 @@
 import {
 	useCallback,
-	useContext,
 	useImperativeHandle,
 	useRef,
 } from "react"
@@ -17,10 +16,6 @@ import {
 } from "@audira/carbon-react-native-elements"
 
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
-
-import {
-	ThemeContext,
-} from "../../contexts"
 
 import {
 	Box,
@@ -62,7 +57,7 @@ export function Checkbox({
 	...props
 }: CheckboxProps) {
 
-	useContext(ThemeContext)
+	CarbonStyleSheet.use(textColorStyle)
 
 	const
 		checkboxInputRef =

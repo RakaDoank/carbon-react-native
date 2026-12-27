@@ -110,6 +110,12 @@ export const { content_end } = StyleSheet.create({
 	} as const,
 })
 
+export const { content_stretch } = StyleSheet.create({
+	content_stretch: {
+		alignContent: "stretch",
+	},
+})
+
 export const { justify_start } = StyleSheet.create({
 	justify_start: {
 		justifyContent: "flex-start",

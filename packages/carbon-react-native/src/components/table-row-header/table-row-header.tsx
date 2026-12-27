@@ -45,7 +45,7 @@ export function TableRowHeader({
 	...props
 }: TableRowHeaderProps) {
 
-	CarbonStyleSheet.use()
+	CarbonStyleSheet.use(styleSheetBG)
 
 	const
 		layerContext =

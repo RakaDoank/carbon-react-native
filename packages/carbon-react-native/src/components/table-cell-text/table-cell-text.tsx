@@ -33,7 +33,7 @@ export function TableCellText({
 	...props
 }: TableCellTextProps) {
 
-	CarbonStyleSheet.use()
+	CarbonStyleSheet.use(styleSheetInteractiveState)
 
 	const
 		tableRowContext =

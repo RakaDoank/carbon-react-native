@@ -128,7 +128,11 @@ function Content({
 	...props
 }: ContentProps) {
 
-	CarbonStyleSheet.use()
+	CarbonStyleSheet.use([
+		styleSheetInteractiveStatePerLayer["1"],
+		styleSheetInteractiveStatePerLayer["2"],
+		styleSheetInteractiveStatePerLayer["3"],
+	])
 
 	const
 		layerContext =

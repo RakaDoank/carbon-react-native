@@ -81,6 +81,8 @@ export function Modal({
 	...props
 }: ModalProps) {
 
+	CarbonStyleSheet.use(bgLayerStyleSheet)
+
 	const
 		breakpoint =
 			useContext(BreakpointContext),

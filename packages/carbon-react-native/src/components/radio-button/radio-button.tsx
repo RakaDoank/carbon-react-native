@@ -23,10 +23,6 @@ import {
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
 
 import {
-	ThemeContext,
-} from "../../contexts"
-
-import {
 	Box,
 	type BoxRef,
 } from "../box"
@@ -68,7 +64,7 @@ export function RadioButton({
 	...props
 }: RadioButtonProps) {
 
-	useContext(ThemeContext)
+	CarbonStyleSheet.use(textColorStyle)
 
 	const
 		radioButtonInputRef =

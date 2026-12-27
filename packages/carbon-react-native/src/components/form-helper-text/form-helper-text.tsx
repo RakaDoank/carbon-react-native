@@ -1,16 +1,8 @@
 import {
-	useContext,
-} from "react"
-
-import {
 	StyleSheet,
 } from "react-native"
 
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
-
-import {
-	ThemeContext,
-} from "../../contexts"
 
 import {
 	Box,
@@ -34,7 +26,7 @@ export function FormHelperText({
 	...props
 }: FormHelperTextProps) {
 
-	useContext(ThemeContext)
+	CarbonStyleSheet.use(carbonStyle)
 
 	return (
 		<Box

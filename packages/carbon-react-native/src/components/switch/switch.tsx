@@ -73,6 +73,8 @@ export function Switch({
 	...props
 }: SwitchProps) {
 
+	CarbonStyleSheet.use(baseStyleCarbon)
+
 	const
 		pressableRef =
 			useRef<PressableInstance>(null),

@@ -35,6 +35,8 @@ export function GhostIcon(
 		themeContext =
 			useContext(ThemeContext)
 
+	CarbonStyleSheet.use(backgroundStyleSheet)
+
 	return (
 		<BaseColor
 			{ ...props }

@@ -53,6 +53,8 @@ export function TableToolbar({
 	...props
 }: TableToolbarProps) {
 
+	CarbonStyleSheet.use(styleSheetBGPerLayer)
+
 	const
 		layerContext =
 			useContext(LayerContext),
