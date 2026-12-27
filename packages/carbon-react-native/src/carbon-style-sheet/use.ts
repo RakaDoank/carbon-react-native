@@ -31,8 +31,10 @@ export function use<Styles extends Parameters<typeof StyleSheet["create"]>[0]>(
 			})
 		}
 
-		Object.defineProperty(styles, "___colorScheme", {
-			value: themeContext.colorScheme,
-		})
+		if(styles && typeof styles === "object") {
+			Object.defineProperty(styles, "___colorScheme", {
+				value: themeContext.colorScheme,
+			})
+		}
 	}, [themeContext.colorScheme, styles])
 }
