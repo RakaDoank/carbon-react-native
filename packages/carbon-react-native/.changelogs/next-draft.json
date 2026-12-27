@@ -1,6 +1,15 @@
 {
 	"1_1_0": [
 		{
+			"hash": "38ed9927329a571bc62b2f812d4f35b69732c845",
+			"date": "2026-12-27T13:49:55+07:00",
+			"message": "feat: make ThemeProvider public and remove the color scheme global variable",
+			"refs": "HEAD -> main",
+			"body": "",
+			"author_name": "RakaDoank",
+			"author_email": "rakaaudira@gmail.com"
+		},
+		{
 			"hash": "bac26e8100ad2e0829e2efc3f3409a2491f5a019",
 			"date": "2026-12-27T13:19:04+07:00",
 			"message": "feat: allow CarbonStyleSheet coloring to use current color scheme by the nearest theme context",
