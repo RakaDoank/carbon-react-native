@@ -2,20 +2,17 @@ import {
 	useContext,
 } from "react"
 
-import type {
-	ViewStyle,
-} from "react-native"
-
 import {
 	Color,
-	type ColorLayerLevel,
 } from "@audira/carbon-react-native-elements"
 
 import {
 	MathHelper,
 } from "../../_internal/helpers"
 
-import * as CarbonStyleSheet from "../../carbon-style-sheet"
+import {
+	useLayerStyle,
+} from "../../hooks"
 
 import {
 	Box,
@@ -36,8 +33,6 @@ export function Layer({
 	...props
 }: LayerProps) {
 
-	CarbonStyleSheet.use(bgLevelStyleSheet)
-
 	const
 		layerContextLevel =
 			useContext(LayerContext),
@@ -45,7 +40,10 @@ export function Layer({
 		value =
 			typeof levelProp != "number"
 				? MathHelper.clamp(layerContextLevel + 1, Color.Layer.MinLevel, Color.Layer.MaxLevel)
-				: levelProp
+				: levelProp,
+
+		layerStyle =
+			useLayerStyle(value)
 
 	return (
 		<LayerContext.Provider value={ value }>
@@ -53,7 +51,7 @@ export function Layer({
 				{ ...props }
 				style={ [
 					withBackground
-						? bgLevelStyleSheet[value]
+						? layerStyle
 						: undefined,
 					style,
 				] }
@@ -62,17 +60,3 @@ export function Layer({
 	)
 
 }
-
-const
-	bgLevelStyleSheet =
-		CarbonStyleSheet.create<Record<ColorLayerLevel, ViewStyle>>({
-			1: {
-				backgroundColor: CarbonStyleSheet.color.layer_01,
-			},
-			2: {
-				backgroundColor: CarbonStyleSheet.color.layer_02,
-			},
-			3: {
-				backgroundColor: CarbonStyleSheet.color.layer_03,
-			},
-		})

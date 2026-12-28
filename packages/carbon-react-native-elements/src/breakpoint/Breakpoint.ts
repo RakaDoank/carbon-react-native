@@ -3,7 +3,7 @@ import type {
 	BreakpointToken,
 } from "../types"
 
-export const Breakpoint: Record<BreakpointToken, BreakpointData> = {
+export const Breakpoint = {
 	small: {
 		value: {
 			px: 320,
@@ -69,4 +69,4 @@ export const Breakpoint: Record<BreakpointToken, BreakpointData> = {
 		padding: 16,
 		margin: 24,
 	},
-}
+} as const satisfies Record<BreakpointToken, BreakpointData>

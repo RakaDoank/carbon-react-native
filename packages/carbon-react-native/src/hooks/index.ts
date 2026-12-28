@@ -7,3 +7,7 @@ export {
 export {
 	use as useBreakpoint,
 } from "./breakpoint/use"
+
+export {
+	useStyle as useLayerStyle,
+} from "./layer/use-layer-style"

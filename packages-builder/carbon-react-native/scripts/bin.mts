@@ -6,7 +6,7 @@ import * as node_path from "node:path"
 
 import {
 	prepack,
-} from "./_prepack.mjs"
+} from "./_prepack.mts"
 
 import {
 	generateStyleSheet,
