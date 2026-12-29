@@ -57,7 +57,7 @@ export function UIShellPanel({
 				styleSheet.uiShellPanel,
 				CarbonStyleSheet.g.max_w_full,
 				layerStyle,
-				uiShellContext
+				uiShellContext.uiShell
 					? PositionStyle
 					: undefined,
 				style,

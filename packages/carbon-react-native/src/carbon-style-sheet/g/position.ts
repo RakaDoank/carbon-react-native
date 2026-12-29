@@ -34,3 +34,14 @@ export const { fixed } = StyleSheet.create({
 		},
 	}),
 })
+
+export const { sticky } = StyleSheet.create({
+	sticky: Platform.select({
+		web: {
+			position: "sticky" as never,
+		},
+		default: {
+			position: "relative",
+		},
+	}),
+})

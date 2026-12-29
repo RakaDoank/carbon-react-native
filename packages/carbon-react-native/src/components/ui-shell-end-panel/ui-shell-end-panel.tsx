@@ -6,13 +6,11 @@ import {
 
 import {
 	Animated,
-	Dimensions,
 	Easing,
 	StyleSheet,
 } from "react-native"
 
 import {
-	Breakpoint,
 	Motion,
 } from "@audira/carbon-react-native-elements"
 
@@ -43,17 +41,11 @@ export function UIShellEndPanel({
 		 */
 		animatedValue =
 			useRef({
-				value: new Animated.Value(
-					Dimensions.get("window").width < Breakpoint.large.value.px
-						? 0
-						: 1,
-				),
-				valueRef: Dimensions.get("window").width < Breakpoint.large.value.px
-					? 0
-					: 1,
+				value: new Animated.Value(0),
+				valueRef: 0,
 			}),
 
-		rightPanelRef =
+		endPanelRef =
 			useRef<typeof uiShellContext["endPanelRef"]>(
 				Object.defineProperty(
 					{} as typeof uiShellContext["endPanelRef"],
@@ -91,7 +83,7 @@ export function UIShellEndPanel({
 	useEffect(() => {
 		if(uiShellContext.uiShell) {
 			// eslint-disable-next-line react-hooks/immutability
-			uiShellContext.endPanelRef = rightPanelRef.current
+			uiShellContext.endPanelRef = endPanelRef.current
 		}
 		return () => {
 			uiShellContext.endPanelRef = null
@@ -108,6 +100,15 @@ export function UIShellEndPanel({
 					? styleSheet.uiShellEndPanel
 					: undefined,
 				styleSheet.uiShellEndPanel,
+				{
+					transform: [{
+						// eslint-disable-next-line react-hooks/refs
+						translateX: animatedValue.current.value.interpolate({
+							inputRange: [0, 1],
+							outputRange: [256, 0],
+						}),
+					}],
+				},
 				style,
 			] }
 		/>

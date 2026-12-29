@@ -9,7 +9,6 @@
 		"module": "preserve",
 		"moduleDetection": "force",
 		"moduleResolution": "bundler",
-		"moduleSuffixes": ["", ".ios", ".android", ".windows", ".macos", ".web", ".native"],
 		"target": "esnext",
 		"types": [
 			"react-native",
