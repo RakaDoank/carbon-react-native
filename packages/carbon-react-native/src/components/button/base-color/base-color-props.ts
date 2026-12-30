@@ -12,7 +12,7 @@ import type {
 	BaseColorState,
 } from "./base-color-state"
 
-export interface BaseColorProps extends Omit<BaseProps, "backgroundNode" | "iconNode"> {
+export interface BaseColorProps extends Omit<BaseProps, "iconNode"> {
 	android_rippleEffectColor: string,
 	colorStateStyle: {
 		background: Record<BaseColorState, StyleProp<ViewStyle>>,
