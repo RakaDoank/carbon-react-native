@@ -1,6 +1,15 @@
 {
 	"1_1_0": [
 		{
+			"hash": "43688801e0c157f795fe6a4fc6d35f4d856f8cb2",
+			"date": "2026-12-30T17:09:25+07:00",
+			"message": "fix: use real outline style for the focus button event, and allow prepended and appended nodes for additional views",
+			"refs": "HEAD -> main",
+			"body": "",
+			"author_name": "RakaDoank",
+			"author_email": "rakaaudira@gmail.com"
+		},
+		{
 			"hash": "0b412f33eb69293a107d587382668f14bb52be52",
 			"date": "2026-12-27T15:16:21+07:00",
 			"message": "fix: guard to defineProperty only for valid object",
