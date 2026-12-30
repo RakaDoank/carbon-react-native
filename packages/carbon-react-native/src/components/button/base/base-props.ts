@@ -51,7 +51,7 @@ export interface BaseProps extends Omit<PressableProps, "children" | "style"> {
 		 */
 		iconStyle: SvgProps["style"],
 	) => React.ReactNode,
-	nodes?: Record<"prepend" | "append", React.ReactNode>,
+	nodes?: Partial<Record<"prepend" | "append", React.ReactNode>>,
 	/**
 	 * Pass this `InlineLoading` component to render the loading inside of button.  
 	 * The Text of Button will be used if `inlineLoadingProps.text` is empty.  

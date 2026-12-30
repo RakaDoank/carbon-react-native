@@ -1,6 +1,15 @@
 {
 	"1_1_0": [
 		{
+			"hash": "54241df17c602164a175fb0aeb469205c062d3f6",
+			"date": "2026-12-30T17:23:45+07:00",
+			"message": "fix: allow partial button's additional nodes",
+			"refs": "HEAD -> main",
+			"body": "",
+			"author_name": "RakaDoank",
+			"author_email": "rakaaudira@gmail.com"
+		},
+		{
 			"hash": "43688801e0c157f795fe6a4fc6d35f4d856f8cb2",
 			"date": "2026-12-30T17:09:25+07:00",
 			"message": "fix: use real outline style for the focus button event, and allow prepended and appended nodes for additional views",
