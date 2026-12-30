@@ -7,7 +7,7 @@ import {
 import {
 	Platform,
 	StyleSheet,
-	View,
+	// View,
 	type StyleProp,
 	type TextStyle,
 	type ViewStyle,
@@ -166,16 +166,6 @@ export function BaseColor({
 				// color: colorStateStyle.background.pressed.backgroundColor,
 				color: android_rippleEffectColor,
 			} : undefined }
-			backgroundNode={
-				<View
-					style={ [
-						styleSheet.innerFocusBox,
-						state.focused
-							? mapInnerFocusBoxActiveStyle[themeContext.colorScheme]
-							: null,
-					] }
-				/>
-			}
 			disabled={ disabled }
 			onBlur={ blurHandler }
 			onFocus={ focusHandler }
@@ -200,6 +190,10 @@ export function BaseColor({
 			InlineLoading={ InlineLoading }
 			inlineLoadingProps={ inlineLoadingProps }
 			style={ [
+				styleSheet.innerFocusBox,
+				state.focused
+					? mapInnerFocusBoxActiveStyle[themeContext.colorScheme]
+					: null,
 				!InlineLoading || inlineLoadingProps?.state === "inactive"
 					? stateStyle.background
 					: styleSheet.withInlineLoading,
@@ -217,19 +211,16 @@ const
 				borderColor: "transparent",
 			},
 			innerFocusBox: {
-				position: "absolute",
-				top: 2,
-				right: 2,
-				bottom: 2,
-				left: 2,
-				borderWidth: 1,
-				borderColor: "transparent",
+				outlineOffset: -3,
+				outlineWidth: 1,
+				outlineStyle: "solid",
+				outlineColor: "transparent",
 			},
 			innerFocusBoxActive_GRAY_10: {
-				borderColor: Color.Token.gray_10.focus_inset,
+				outlineColor: Color.Token.gray_10.focus_inset,
 			},
 			innerFocusBoxActive_GRAY_100: {
-				borderColor: Color.Token.gray_100.focus_inset,
+				outlineColor: Color.Token.gray_100.focus_inset,
 			},
 		}),
 

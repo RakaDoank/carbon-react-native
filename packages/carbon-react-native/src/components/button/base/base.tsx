@@ -40,7 +40,7 @@ export function Base({
 	Icon,
 	iconProps,
 	iconNode,
-	backgroundNode,
+	nodes,
 	InlineLoading,
 	inlineLoadingProps,
 	style,
@@ -84,7 +84,7 @@ export function Base({
 				style,
 			] }
 		>
-			{ backgroundNode }{/* only for base-color button, and this is not valid HTML per se (?) */}
+			{ nodes?.prepend }
 
 			{ !InlineLoading || inlineLoadingProps?.state === "inactive" ? (<>
 				{ !!text && (
@@ -130,6 +130,8 @@ export function Base({
 					] }
 				/>
 			) }
+
+			{ nodes?.append }
 		</Pressable>
 	)
 
