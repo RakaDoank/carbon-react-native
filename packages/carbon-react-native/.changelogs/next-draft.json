@@ -1,6 +1,15 @@
 {
 	"1_1_0": [
 		{
+			"hash": "e1162290dcb112bb20f6cac72bb4b3a5ea5f418e",
+			"date": "2027-01-02T05:25:31+07:00",
+			"message": "fix: proper Button spec for focused element",
+			"refs": "HEAD -> main",
+			"body": "",
+			"author_name": "RakaDoank",
+			"author_email": "rakaaudira@gmail.com"
+		},
+		{
 			"hash": "54241df17c602164a175fb0aeb469205c062d3f6",
 			"date": "2026-12-30T17:23:45+07:00",
 			"message": "fix: allow partial button's additional nodes",
