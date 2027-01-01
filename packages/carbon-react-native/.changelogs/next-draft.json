@@ -1,6 +1,15 @@
 {
 	"1_1_0": [
 		{
+			"hash": "de2e7274ce1e9474cc06f21eac5993f2383eed0f",
+			"date": "2027-01-02T05:27:13+07:00",
+			"message": "feat: alternative Icon near the start of text in Button (experimental)",
+			"refs": "HEAD -> main",
+			"body": "",
+			"author_name": "RakaDoank",
+			"author_email": "rakaaudira@gmail.com"
+		},
+		{
 			"hash": "e1162290dcb112bb20f6cac72bb4b3a5ea5f418e",
 			"date": "2027-01-02T05:25:31+07:00",
 			"message": "fix: proper Button spec for focused element",
