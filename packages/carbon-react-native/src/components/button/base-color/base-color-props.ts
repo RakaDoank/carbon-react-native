@@ -20,6 +20,11 @@ export interface BaseColorProps extends Omit<BaseProps, "iconNode"> {
 		icon: Record<BaseColorState, string>,
 	},
 	/**
+	 * Renders a inner bordered box when on focus
+	 * @default true
+	 */
+	innerFocusBox?: boolean,
+	/**
 	 * It extends `iconNode` prop from `BaseProps` to add one argument at start for icon coloring
 	 */
 	iconNode?: (

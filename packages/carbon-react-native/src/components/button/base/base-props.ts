@@ -12,6 +12,10 @@ import type {
 } from "react-native-svg"
 
 import type {
+	BoxProps,
+} from "../../box/box-props"
+
+import type {
 	InlineLoadingProps,
 } from "../../inline-loading/inline-loading-props"
 
@@ -35,6 +39,7 @@ export interface BaseProps extends Omit<PressableProps, "children" | "style"> {
 	size?: Size,
 	text?: string,
 	textProps?: Omit<TextProps, "type" | "children">,
+	textContainerProps?: Omit<BoxProps, "children">,
 	Icon?: React.FunctionComponent<SvgProps>,
 	iconProps?: Omit<SvgProps, "children">,
 	/**

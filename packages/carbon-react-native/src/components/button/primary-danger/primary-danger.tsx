@@ -73,12 +73,16 @@ const
 			},
 			focused: {
 				backgroundColor: CarbonStyleSheet.color.button_danger_primary,
+				borderColor: CarbonStyleSheet.color.focus,
+				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			hovered: {
 				backgroundColor: CarbonStyleSheet.color.button_danger_hover,
 			},
 			pressed: {
 				backgroundColor: CarbonStyleSheet.color.button_danger_active,
+				borderColor: CarbonStyleSheet.color.focus,
+				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			disabled: {
 				backgroundColor: CarbonStyleSheet.color.button_disabled,

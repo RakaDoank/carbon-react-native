@@ -2,10 +2,9 @@ import {
 	useContext,
 } from "react"
 
-import {
-	StyleSheet,
-	type TextStyle,
-	type ViewStyle,
+import type {
+	TextStyle,
+	ViewStyle,
 } from "react-native"
 
 import {
@@ -28,10 +27,7 @@ import type {
 	TertiaryProps,
 } from "./tertiary-props"
 
-export function Tertiary({
-	style,
-	...props
-}: TertiaryProps) {
+export function Tertiary(props: TertiaryProps) {
 
 	const
 		themeContext =
@@ -60,20 +56,12 @@ export function Tertiary({
 				},
 				icon: mapIconColor[themeContext.colorScheme],
 			}}
-			style={ [baseStyle.tertiary, style] }
 		/>
 	)
 
 }
 
 const
-	baseStyle =
-		StyleSheet.create({
-			tertiary: {
-				borderWidth: 1,
-			},
-		}),
-
 	backgroundStyleSheet =
 		CarbonStyleSheet.create<
 			Record<keyof BaseColorProps["colorStateStyle"]["background"], ViewStyle>
@@ -83,8 +71,9 @@ const
 				borderColor: CarbonStyleSheet.color.button_tertiary,
 			},
 			focused: {
-				backgroundColor: CarbonStyleSheet.color.button_tertiary_hover,
+				backgroundColor: CarbonStyleSheet.color.button_tertiary,
 				borderColor: CarbonStyleSheet.color.focus,
+				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			hovered: {
 				backgroundColor: CarbonStyleSheet.color.button_tertiary_hover,
@@ -92,7 +81,8 @@ const
 			},
 			pressed: {
 				backgroundColor: CarbonStyleSheet.color.button_tertiary_active,
-				borderColor: CarbonStyleSheet.color.button_tertiary_active,
+				borderColor: CarbonStyleSheet.color.focus,
+				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			disabled: {
 				backgroundColor: "transparent",
@@ -108,7 +98,7 @@ const
 				color: CarbonStyleSheet.color.button_tertiary,
 			},
 			focused: {
-				color: CarbonStyleSheet.color.button_tertiary,
+				color: CarbonStyleSheet.color.text_inverse,
 			},
 			hovered: {
 				color: CarbonStyleSheet.color.text_inverse,

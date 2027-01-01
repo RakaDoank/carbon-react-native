@@ -7,7 +7,7 @@ import {
 import {
 	Platform,
 	StyleSheet,
-	// View,
+	View,
 	type StyleProp,
 	type TextStyle,
 	type ViewStyle,
@@ -20,6 +20,8 @@ import {
 import {
 	GlobalConfigContext,
 } from "../../../_internal/contexts"
+
+import * as CarbonStyleSheet from "../../../carbon-style-sheet"
 
 import {
 	ThemeContext,
@@ -53,6 +55,7 @@ export function BaseColor({
 	iconNode,
 	InlineLoading,
 	inlineLoadingProps,
+	nodes,
 	onBlur,
 	onFocus,
 	onHoverIn,
@@ -60,6 +63,7 @@ export function BaseColor({
 	onPressIn,
 	onPressOut,
 	android_ripple,
+	innerFocusBox = true,
 	...props
 }: BaseColorProps) {
 
@@ -189,11 +193,27 @@ export function BaseColor({
 			}
 			InlineLoading={ InlineLoading }
 			inlineLoadingProps={ inlineLoadingProps }
+			nodes={{
+				...nodes,
+				prepend: innerFocusBox
+					? (<>
+						<View
+							role="none"
+							style={ [
+								CarbonStyleSheet.g.absolute,
+								styleSheet.innerFocusBox,
+								state.focused
+									? mapInnerFocusBoxActiveStyle[themeContext.colorScheme]
+									: null,
+							] }
+						/>
+
+						{ nodes?.prepend }
+					</>)
+					: nodes?.prepend,
+			}}
 			style={ [
-				styleSheet.innerFocusBox,
-				state.focused
-					? mapInnerFocusBoxActiveStyle[themeContext.colorScheme]
-					: null,
+				styleSheet.outlineFocus,
 				!InlineLoading || inlineLoadingProps?.state === "inactive"
 					? stateStyle.background
 					: styleSheet.withInlineLoading,
@@ -211,16 +231,25 @@ const
 				borderColor: "transparent",
 			},
 			innerFocusBox: {
-				outlineOffset: -3,
-				outlineWidth: 1,
-				outlineStyle: "solid",
-				outlineColor: "transparent",
+				top: 1,
+				right: 1,
+				bottom: 1,
+				left: 1,
+				borderWidth: 1,
+				borderStyle: "solid",
+				borderColor: "transparent",
 			},
 			innerFocusBoxActive_GRAY_10: {
-				outlineColor: Color.Token.gray_10.focus_inset,
+				borderColor: Color.Token.gray_10.focus_inset,
 			},
 			innerFocusBoxActive_GRAY_100: {
-				outlineColor: Color.Token.gray_100.focus_inset,
+				borderColor: Color.Token.gray_100.focus_inset,
+			},
+			outlineFocus: {
+				outlineWidth: 1,
+				outlineOffset: -2,
+				outlineColor: "transparent",
+				outlineStyle: "solid",
 			},
 		}),
 
@@ -235,10 +264,12 @@ function getStateStyle(
 	states: Record<Exclude<BaseColorState, "default">, boolean>,
 	androidRipple?: boolean,
 ): {
-	background: StyleProp<ViewStyle>, text: StyleProp<TextStyle>, icon: string
+	background: StyleProp<ViewStyle>,
+	text: StyleProp<TextStyle>,
+	icon: string
 } {
 
-	if(!states.hovered && !states.pressed && !states.disabled) {
+	if(!states.hovered && !states.pressed && !states.disabled && !states.focused) {
 		return {
 			background: colorStateStyle.background.default,
 			text: colorStateStyle.text.default,
@@ -264,10 +295,37 @@ function getStateStyle(
 		}
 	}
 
+	// if(states.focused) {
+	// 	return {
+	// 		background: colorStateStyle.background.focused,
+	// 		text: colorStateStyle.text.focused,
+	// 		icon: colorStateStyle.icon.focused,
+	// 	}
+	// }
+
+	// return {
+	// 	background: colorStateStyle.background.hovered,
+	// 	text: colorStateStyle.text.hovered,
+	// 	icon: colorStateStyle.icon.hovered,
+	// }
+
+	// focused and hovered styles are merged for mimicking Web behaviour,
+	// but for icon, hovered takes precedence over the focused
+
 	return {
-		background: colorStateStyle.background.hovered,
-		text: colorStateStyle.text.hovered,
-		icon: colorStateStyle.icon.hovered,
+		background: [
+			states.focused ? colorStateStyle.background.focused : undefined,
+			states.hovered ? colorStateStyle.background.hovered : undefined,
+		],
+		text: [
+			states.focused ? colorStateStyle.text.focused : undefined,
+			states.hovered ? colorStateStyle.text.hovered : undefined,
+		],
+		icon: states.hovered
+			? colorStateStyle.icon.hovered
+			: states.focused
+				? colorStateStyle.icon.focused
+				: colorStateStyle.icon.default,
 	}
 
 }

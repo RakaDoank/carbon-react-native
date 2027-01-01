@@ -2,10 +2,9 @@ import {
 	useContext,
 } from "react"
 
-import {
-	StyleSheet,
-	type TextStyle,
-	type ViewStyle,
+import type {
+	TextStyle,
+	ViewStyle,
 } from "react-native"
 
 import {
@@ -28,10 +27,7 @@ import type {
 	TertiaryDangerProps,
 } from "./tertiary-danger-props"
 
-export function TertiaryDanger({
-	style,
-	...props
-}: TertiaryDangerProps) {
+export function TertiaryDanger(props: TertiaryDangerProps) {
 
 	const
 		themeContext =
@@ -60,20 +56,12 @@ export function TertiaryDanger({
 				},
 				icon: mapIconColor[themeContext.colorScheme],
 			}}
-			style={ [baseStyle.tertiaryDanger, style] }
 		/>
 	)
 
 }
 
 const
-	baseStyle =
-		StyleSheet.create({
-			tertiaryDanger: {
-				borderWidth: 1,
-			},
-		}),
-
 	backgroundStyleSheet =
 		CarbonStyleSheet.create<
 			Record<keyof BaseColorProps["colorStateStyle"]["background"], ViewStyle>
@@ -83,8 +71,9 @@ const
 				borderColor: CarbonStyleSheet.color.button_danger_secondary,
 			},
 			focused: {
-				backgroundColor: "transparent",
+				backgroundColor: CarbonStyleSheet.color.button_danger_primary,
 				borderColor: CarbonStyleSheet.color.focus,
+				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			hovered: {
 				backgroundColor: CarbonStyleSheet.color.button_danger_hover,
@@ -92,7 +81,8 @@ const
 			},
 			pressed: {
 				backgroundColor: CarbonStyleSheet.color.button_danger_active,
-				borderColor: CarbonStyleSheet.color.button_danger_active,
+				borderColor: CarbonStyleSheet.color.focus,
+				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			disabled: {
 				backgroundColor: "transparent",
@@ -108,7 +98,7 @@ const
 				color: CarbonStyleSheet.color.button_danger_secondary,
 			},
 			focused: {
-				color: CarbonStyleSheet.color.button_danger_secondary,
+				color: CarbonStyleSheet.color.text_on_color,
 			},
 			hovered: {
 				color: CarbonStyleSheet.color.text_on_color,

@@ -77,6 +77,7 @@ export function Base({
 				CarbonStyleSheet.g.flex_row,
 				CarbonStyleSheet.g.justify_between,
 				CarbonStyleSheet.g.overflow_hidden,
+				baseStyle.base,
 				globalConfigContext.rtl ? CarbonStyleSheet.g.rtl : undefined,
 				mapContainerStyle[`${!!text}`][`${!!Icon || !!iconNode}`],
 				sizeStyle[size],
@@ -140,6 +141,11 @@ export function Base({
 const
 	baseStyle =
 		StyleSheet.create({
+			base: {
+				borderWidth: 1,
+				borderStyle: "solid",
+				borderColor: "transparent",
+			},
 			/**
 			 * Start Padding
 			 */
