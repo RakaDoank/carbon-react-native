@@ -52,6 +52,7 @@ export function BaseColor({
 	colorStateStyle,
 	Icon,
 	iconProps,
+	iconAltProps,
 	iconNode,
 	InlineLoading,
 	inlineLoadingProps,
@@ -185,6 +186,10 @@ export function BaseColor({
 			iconProps={{
 				...iconProps,
 				fill: iconProps?.fill ?? stateStyle.icon,
+			}}
+			iconAltProps={{
+				...iconProps,
+				fill: iconAltProps?.fill ?? stateStyle.icon,
 			}}
 			iconNode={
 				iconNode

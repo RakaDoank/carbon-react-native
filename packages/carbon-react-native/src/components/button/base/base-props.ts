@@ -43,6 +43,11 @@ export interface BaseProps extends Omit<PressableProps, "children" | "style"> {
 	Icon?: React.FunctionComponent<SvgProps>,
 	iconProps?: Omit<SvgProps, "children">,
 	/**
+	 * This is an experimental to render an icon near at the start of text.
+	 */
+	IconAlt?: React.FunctionComponent<SvgProps>,
+	iconAltProps?: Omit<SvgProps, "children">,
+	/**
 	 * This prop is useful to custom render at the icon position.  
 	 * `iconNode` takes precedence even if {@linkcode icon} prop is present.
 	 */
