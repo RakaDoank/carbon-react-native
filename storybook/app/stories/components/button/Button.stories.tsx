@@ -19,6 +19,8 @@ export default {
 		size: "large_productive",
 		// @ts-expect-error Re mapping
 		Icon: "none",
+		// @ts-expect-error Re mapping
+		IconAlt: "none",
 	},
 	argTypes: {
 		text: {
@@ -39,6 +41,9 @@ export default {
 				"ai-generate.svg": AiGenerate,
 				"carbon-for-ibm-product.svg": CarbonForIbmProduct,
 			},
+		},
+		get IconAlt() {
+			return this.Icon
 		},
 		size: {
 			control: "select",
