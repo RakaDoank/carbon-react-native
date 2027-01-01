@@ -37,9 +37,12 @@ export function Base({
 	size: sizeProp,
 	text,
 	textProps,
+	textContainerProps,
 	Icon,
 	iconProps,
 	iconNode,
+	IconAlt,
+	iconAltProps,
 	nodes,
 	InlineLoading,
 	inlineLoadingProps,
@@ -77,6 +80,7 @@ export function Base({
 				CarbonStyleSheet.g.flex_row,
 				CarbonStyleSheet.g.justify_between,
 				CarbonStyleSheet.g.overflow_hidden,
+				baseStyle.base,
 				globalConfigContext.rtl ? CarbonStyleSheet.g.rtl : undefined,
 				mapContainerStyle[`${!!text}`][`${!!Icon || !!iconNode}`],
 				sizeStyle[size],
@@ -89,8 +93,28 @@ export function Base({
 			{ !InlineLoading || inlineLoadingProps?.state === "inactive" ? (<>
 				{ !!text && (
 					<View
-						style={ baseStyle.textContainer }
+						{ ...textContainerProps }
+						role={ textContainerProps?.role || "none" }
+						style={ [
+							CarbonStyleSheet.g.flex_auto,
+							CarbonStyleSheet.g.flex_row,
+							CarbonStyleSheet.g.items_center,
+							CarbonStyleSheet.g.h_full,
+							CarbonStyleSheet.g.max_w_large,
+							CarbonStyleSheet.g.gap_x_03,
+							baseStyle.textContainer,
+							textContainerProps?.style,
+						] }
 					>
+						{ !!IconAlt && (
+							<IconAlt
+								{ ...iconAltProps }
+								width={ iconProps?.width ?? iconSize }
+								height={ iconProps?.height ?? iconSize }
+								// @ts-expect-error HTML attribute
+								dir={ globalConfigContext.rtl ? "rtl" : undefined }
+							/>
+						) }
 						<Text
 							{ ...textProps }
 							type={ getTextType(size) }
@@ -140,6 +164,11 @@ export function Base({
 const
 	baseStyle =
 		StyleSheet.create({
+			base: {
+				borderWidth: 1,
+				borderStyle: "solid",
+				borderColor: "transparent",
+			},
 			/**
 			 * Start Padding
 			 */
@@ -160,8 +189,6 @@ const
 			},
 
 			textContainer: {
-				justifyContent: "center",
-				height: "100%",
 				maxHeight: 48,
 			},
 
