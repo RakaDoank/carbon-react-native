@@ -1,4 +1,11 @@
 import {
+	Platform,
+	StyleSheet,
+} from "react-native"
+
+import * as CarbonStyleSheet from "../../carbon-style-sheet"
+
+import {
 	Text,
 } from "../text"
 
@@ -21,7 +28,14 @@ export function UIShellHeaderName({
 			{ ...props }
 			type={ type }
 			weight={ weight }
-			style={ style }
+			style={ [
+				styleSheet.uiShellHeaderName,
+				CarbonStyleSheet.g.flex_row,
+				CarbonStyleSheet.g.items_center,
+				CarbonStyleSheet.g.ps_05,
+				CarbonStyleSheet.g.pe_07,
+				style,
+			] }
 		>
 			{ !!prefix && (
 				<Text
@@ -38,3 +52,13 @@ export function UIShellHeaderName({
 	)
 
 }
+
+const
+	styleSheet =
+		StyleSheet.create({
+			uiShellHeaderName: Platform.select({
+				web: {
+					display: "inline-flex" as never,
+				},
+			}),
+		})

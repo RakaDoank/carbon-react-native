@@ -38,13 +38,14 @@ import type {
 /**
  * The UI shell app-frame and navigation pattern, made up of four modular parts –
  * a header, a left panel, content panel, and a right panel – that can be used alone or together.
- * Use this component at the highest possible level of the hierarchy (tree level).
+ * Use this component at the highest possible level of the hierarchy (tree level) and at first layer.
  * 
  * For the panel, you should also use this component with `UIShellLeftPanel` and/or `UIShellRightPanel`,
  * and these panels are hidden in the breakpoint "large" and smaller (<= 1056). To show the hidden panel,
  * you need to use this component's method from ref.
  * 
- * For web, it is better to use `<html>` or `<body>` scroll. Therefore, `contentContainerProps.scrollEnabled` is false by default on web, but remains the default value (true) for non-web platform.
+ * For web, it is better to use `<html>` or `<body>` scroll. Therefore, `contentContainerProps.scrollEnabled`
+ * is false by default on web, but remains the default value (true) for other platform.
  * 
  * For further contexts, UIShell tree is structured like this below
  * ```
@@ -59,6 +60,7 @@ import type {
  */
 export function UIShell({
 	children,
+	defaultStartPanelCollapsableMode = "default",
 	header,
 	startPanel,
 	endPanel,
@@ -78,8 +80,22 @@ export function UIShell({
 		uiShellContextRef =
 			useRef<UIShellContext>({
 				uiShell: true,
+				startPanelCollapsbleMode: defaultStartPanelCollapsableMode,
 				startPanelRef: null,
 				endPanelRef: null,
+				startPanelVisible(value) {
+					if(typeof value === "boolean" && this.startPanelRef) {
+						this.startPanelRef.visible = value
+						internalRef.current.startPanelVisibleByRequest = value
+						setAnimatedContentValue(animatedContent.current.value, value ? 1 : 0)
+						overlayRef.current?.setVisible(value)
+					}
+				},
+				endPanelVisible(value) {
+					if(typeof value === "boolean" && this.endPanelRef) {
+						this.endPanelRef.visible = value
+					}
+				},
 			}),
 
 		internalRef =
@@ -96,16 +112,21 @@ export function UIShell({
 		 * 1 = visible
 		 */
 		animatedContent =
-			useRef({
-				value: new Animated.Value(
-					!isGTELargeBreakpoint() || !startPanel
+			useRef(
+				defaultStartPanelCollapsableMode === "always_collapsable" || defaultStartPanelCollapsableMode === "manual" ? {
+					value: new Animated.Value(0),
+					valueRef: 0,
+				} : {
+					value: new Animated.Value(
+						!isGTELargeBreakpoint() || !startPanel
+							? 0
+							: 1,
+					),
+					valueRef: !isGTELargeBreakpoint() || !startPanel
 						? 0
 						: 1,
-				),
-				valueRef: !isGTELargeBreakpoint() || !startPanel
-					? 0
-					: 1,
-			})
+				},
+			)
 
 	useEffect(() => {
 		const
@@ -128,43 +149,58 @@ export function UIShell({
 			return
 		}
 
-		if(!startPanel && animatedContent.current.valueRef == 1) {
-			setAnimatedContentValue(animatedContent.current.value, 0)
-			if(uiShellContextRef.current.startPanelRef) {
-				uiShellContextRef.current.startPanelRef.visible = false
-			}
-		} else if(startPanel && animatedContent.current.valueRef == 0) {
-			setAnimatedContentValue(animatedContent.current.value, 1)
-			if(uiShellContextRef.current.startPanelRef) {
-				uiShellContextRef.current.startPanelRef.visible = true
+		if(uiShellContextRef.current.startPanelCollapsbleMode === "default") {
+			if(!startPanel && animatedContent.current.valueRef == 1) {
+				setAnimatedContentValue(animatedContent.current.value, 0)
+				if(uiShellContextRef.current.startPanelRef) {
+					uiShellContextRef.current.startPanelRef.visible = false
+				}
+			} else if(startPanel && animatedContent.current.valueRef == 0) {
+				setAnimatedContentValue(animatedContent.current.value, 1)
+				if(uiShellContextRef.current.startPanelRef) {
+					uiShellContextRef.current.startPanelRef.visible = true
+				}
 			}
 		}
 	}, [startPanel])
 
 	useEffect(() => {
-		const listener = Dimensions.addEventListener("change", () => {
-			const windowWidth = Dimensions.get("window").width
+		const listener = uiShellContextRef.current.startPanelCollapsbleMode === "default"
+			? Dimensions.addEventListener("change", () => {
+				const isGTELargeBreakpoint_ = isGTELargeBreakpoint()
 
-			if(
-				animatedContent.current.valueRef == 1 &&
-				!isGTELargeBreakpoint(windowWidth)
-			) {
-				setAnimatedContentValue(animatedContent.current.value, 0)
-				if(uiShellContextRef.current.startPanelRef && !internalRef.current.startPanelVisibleByRequest) {
-					uiShellContextRef.current.startPanelRef.visible = false
-					overlayRef.current?.setVisible(false)
+				if(
+					animatedContent.current.valueRef == 1 &&
+					!isGTELargeBreakpoint_
+				) {
+					setAnimatedContentValue(animatedContent.current.value, 0)
+					if(
+						uiShellContextRef.current.startPanelRef &&
+						!internalRef.current.startPanelVisibleByRequest
+					) {
+						uiShellContextRef.current.startPanelRef.visible = false
+						overlayRef.current?.setVisible(false)
+					}
+				} else if(
+					animatedContent.current.valueRef == 0 &&
+					isGTELargeBreakpoint_
+				) {
+					setAnimatedContentValue(animatedContent.current.value, 1)
+					if(uiShellContextRef.current.startPanelRef) {
+						uiShellContextRef.current.startPanelRef.visible = true
+						overlayRef.current?.setVisible(true)
+					}
 				}
-			} else if(
-				animatedContent.current.valueRef == 0 &&
-				isGTELargeBreakpoint(windowWidth)
-			) {
-				setAnimatedContentValue(animatedContent.current.value, 1)
-				if(uiShellContextRef.current.startPanelRef) {
-					uiShellContextRef.current.startPanelRef.visible = true
-					overlayRef.current?.setVisible(true)
+			})
+			: Dimensions.addEventListener("change", () => {
+				const isGTELargeBreakpoint_ = isGTELargeBreakpoint()
+
+				if(uiShellContextRef.current.startPanelRef?.visible && isGTELargeBreakpoint_) {
+					setAnimatedContentValue(animatedContent.current.value, 1)
+				} else if(!isGTELargeBreakpoint_) {
+					setAnimatedContentValue(animatedContent.current.value, 0)
 				}
-			}
-		})
+			})
 
 		return () => {
 			listener.remove()
@@ -262,6 +298,10 @@ export function UIShell({
 							] }
 							contentContainerStyle={ [
 								styleSheet.contentAreaInner,
+								CarbonStyleSheet.g.pt_05,
+								CarbonStyleSheet.g.pe_05,
+								CarbonStyleSheet.g.pb_05,
+								CarbonStyleSheet.g.ps_05,
 								contentContainerProps?.contentContainerStyle,
 							] }
 						>
@@ -293,13 +333,21 @@ const
 			 * padding as the column gap even it is a single column
 			 */
 			contentAreaInner: {
-				marginHorizontal: 0,
-				paddingHorizontal: 16,
+				marginTop: 0,
+				marginRight: 0,
+				marginBottom: 0,
+				marginLeft: 0,
 				[CarbonStyleSheet.breakpoint.medium]: {
-					marginHorizontal: Breakpoint.medium.margin,
+					marginTop: Breakpoint.medium.margin,
+					marginRight: Breakpoint.medium.margin,
+					marginBottom: Breakpoint.medium.margin,
+					marginLeft: Breakpoint.medium.margin,
 				},
 				[CarbonStyleSheet.breakpoint.max]: {
-					marginHorizontal: Breakpoint.max.margin,
+					marginTop: Breakpoint.max.margin,
+					marginRight: Breakpoint.max.margin,
+					marginBottom: Breakpoint.max.margin,
+					marginLeft: Breakpoint.max.margin,
 				},
 			},
 		})

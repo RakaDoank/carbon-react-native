@@ -1,16 +1,12 @@
 import {
-	useContext,
-} from "react"
-
-import {
 	View,
 } from "react-native"
 
-import {
-	GlobalConfigContext,
-} from "../../_internal/contexts"
-
 import * as CarbonStyleSheet from "../../carbon-style-sheet"
+
+import {
+	useDirection,
+} from "../../hooks/use-direction"
 
 import type {
 	BoxProps,
@@ -29,13 +25,7 @@ export function Box({
 	...props
 }: BoxProps) {
 
-	const
-		globalConfigContext =
-			useContext(GlobalConfigContext),
-
-		dir =
-			dirProp ??
-			globalConfigContext.rtl ? "rtl" : "ltr"
+	const dir = useDirection(dirProp)
 
 	return (
 		<View
@@ -44,7 +34,7 @@ export function Box({
 			// @ts-expect-error HTML attribute
 			dir={ dir }
 			style={ [
-				dir == "rtl" ? CarbonStyleSheet.g.rtl : undefined,
+				dir === "rtl" ? CarbonStyleSheet.g.rtl : undefined,
 				style,
 			] }
 		/>

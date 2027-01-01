@@ -300,22 +300,8 @@ function getStateStyle(
 		}
 	}
 
-	// if(states.focused) {
-	// 	return {
-	// 		background: colorStateStyle.background.focused,
-	// 		text: colorStateStyle.text.focused,
-	// 		icon: colorStateStyle.icon.focused,
-	// 	}
-	// }
-
-	// return {
-	// 	background: colorStateStyle.background.hovered,
-	// 	text: colorStateStyle.text.hovered,
-	// 	icon: colorStateStyle.icon.hovered,
-	// }
-
-	// focused and hovered styles are merged for mimicking Web behaviour,
-	// but for icon, hovered takes precedence over the focused
+	// focused and hovered styles are used together for mimicking Web behaviour,
+	// but for icon, it only uses hovered style
 
 	return {
 		background: [

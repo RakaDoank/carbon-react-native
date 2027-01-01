@@ -42,7 +42,10 @@ export function UIShellStartPanel({
 		 * 1 = Visible
 		 */
 		animatedValue =
-			useRef({
+			useRef(uiShellContext.startPanelCollapsbleMode == "always_collapsable" || uiShellContext.startPanelCollapsbleMode == "manual" ? {
+				value: new Animated.Value(0),
+				valueRef: 0,
+			} : {
 				value: new Animated.Value(
 					Dimensions.get("window").width < Breakpoint.large.value.px
 						? 0
@@ -126,5 +129,6 @@ export function UIShellStartPanel({
 const styleSheet = StyleSheet.create({
 	uiShellStartPanel: {
 		left: 0,
+		zIndex: 1,
 	},
 })

@@ -1,3 +1,7 @@
+import {
+	useContext,
+} from "react"
+
 import type {
 	ViewStyle,
 } from "react-native"
@@ -20,7 +24,11 @@ import {
 	use as useCarbonStyleSheet,
 } from "../../carbon-style-sheet/use"
 
-const bgLevelStyleSheet = create<Record<`layer_${ColorLayerLevel}`, ViewStyle>>({
+import {
+	LayerContext,
+} from "../../components/layer/layer-context"
+
+const styleSheet = create<Record<`layer_${ColorLayerLevel}`, ViewStyle>>({
 	layer_1: {
 		backgroundColor: layer_01,
 	},
@@ -32,7 +40,10 @@ const bgLevelStyleSheet = create<Record<`layer_${ColorLayerLevel}`, ViewStyle>>(
 	},
 })
 
-export function useStyle(level: ColorLayerLevel) {
-	useCarbonStyleSheet(bgLevelStyleSheet)
-	return bgLevelStyleSheet[`layer_${level}`]
+export function useStyle(level?: ColorLayerLevel) {
+	const layer = useContext(LayerContext)
+
+	useCarbonStyleSheet(styleSheet)
+
+	return styleSheet[`layer_${level ?? layer}`]
 }

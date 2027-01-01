@@ -1,5 +1,7 @@
 import {
+	useCallback,
 	useRef,
+	useState,
 } from "react"
 
 import type {
@@ -9,52 +11,104 @@ import type {
 
 import {
 	Button,
-	Checkbox,
+	CarbonStyleSheet,
 	SideNav,
+	SideNavList,
+	SideNavListDivider,
+	SideNavListItem,
 	Text,
 	UIShell as CarbonUIShell,
-	UIShellEndPanel,
+	UIShellHeader,
+	UIShellHeaderName,
+	UIShellHeaderNav,
 	UIShellStartPanel,
 	type UIShellProps,
 	type UIShellRef,
 } from "@audira/carbon-react-native"
 
+import IconCarbonForIbmProduct from "@carbon/icons/svg/32/carbon-for-ibm-product.svg"
+
 export default {
 	title: "Components/UI Shell",
 	component: CarbonUIShell,
+	argTypes: {
+		defaultStartPanelCollapsableMode: {
+			table: {
+				readonly: true,
+			},
+		},
+	},
 } satisfies Meta<UIShellProps>
 
 export const UIShell: StoryFn<UIShellProps> = args => {
 
-	const uiShellRef = useRef<UIShellRef>(null)
+	const
+		uiShellRef =
+			useRef<UIShellRef>(null),
 
-	const testUIShellLeftPanel = () => {
-		if(uiShellRef.current) {
-			uiShellRef.current.startPanelVisible = !uiShellRef.current.startPanelVisible
-		}
-	}
+		[linkState, setLinkState] =
+			useState(0)
 
 	return (
 		<CarbonUIShell
 			{ ...args }
 			ref={ uiShellRef }
 			header={
-				<Text>
-					Hola
-				</Text>
+				<UIShellHeader>
+					<UIShellHeaderName prefix="IBM">
+						[Platform]
+					</UIShellHeaderName>
+					<UIShellHeaderNav>
+						<UIShellHeaderNav.Item
+							text="Link 1"
+							selected={ linkState == 0 }
+							onPress={ setLinkState.bind(this, 0) }
+						/>
+						<UIShellHeaderNav.Item
+							text="Link 2"
+							selected={ linkState == 1 }
+							onPress={ setLinkState.bind(this, 1) }
+						/>
+					</UIShellHeaderNav>
+				</UIShellHeader>
 			}
 			startPanel={
 				<UIShellStartPanel>
-					<SideNav/>
+					<SideNav>
+						<SideNavList>
+							<SideNavListItem
+								text="Menu 1"
+								Icon={ IconCarbonForIbmProduct }
+							/>
+							<SideNavListItem
+								text="Menu 2"
+								Icon={ IconCarbonForIbmProduct }
+								selected
+							>
+								<SideNavList>
+									<SideNavListItem
+										text="Menu A"
+									/>
+									<SideNavListItem
+										text="Menu B"
+										selected
+									/>
+								</SideNavList>
+							</SideNavListItem>
+						</SideNavList>
+						<SideNavListDivider/>
+						<SideNavList>
+							<SideNavListItem
+								text="Link 1"
+								href="https://github.com/RakaDoank"
+							/>
+							<SideNavListItem
+								text="Link 2"
+								href="https://github.com/RakaDoank"
+							/>
+						</SideNavList>
+					</SideNav>
 				</UIShellStartPanel>
-			}
-			endPanel={
-				<UIShellEndPanel>
-					<Checkbox label="Check me"/>
-					<Button.Secondary text="Hola"
-						onPress={ testUIShellLeftPanel }
-					/>
-				</UIShellEndPanel>
 			}
 		>
 			<Text type="heading_05">
@@ -62,8 +116,170 @@ export const UIShell: StoryFn<UIShellProps> = args => {
 			</Text>
 			<Text>
 				The UI shell app-frame and navigation pattern, made up of four modular parts –
-				a header, a left panel, content panel, and a right panel – that can be used alone or together.
+				a header, a start panel, content panel, and a end panel – that can be used alone or together.
 			</Text>
 		</CarbonUIShell>
 	)
+}
+UIShell.storyName = "UI Shell"
+UIShell.args = {
+	defaultStartPanelCollapsableMode: "default",
+}
+
+export const UIShellStartPanelAlwaysCollapsable: StoryFn<UIShellProps> = args => {
+
+	const
+		uiShellRef =
+			useRef<UIShellRef>(null),
+
+		[linkState, setLinkState] =
+			useState(0)
+
+	return (
+		<CarbonUIShell
+			{ ...args }
+			ref={ uiShellRef }
+			defaultStartPanelCollapsableMode="always_collapsable"
+			header={
+				<UIShellHeader>
+					<UIShellHeaderName prefix="IBM">
+						[Platform]
+					</UIShellHeaderName>
+					<UIShellHeaderNav>
+						<UIShellHeaderNav.Item
+							text="Link 1"
+							selected={ linkState == 0 }
+							onPress={ setLinkState.bind(this, 0) }
+						/>
+						<UIShellHeaderNav.Item
+							text="Link 2"
+							selected={ linkState == 1 }
+							onPress={ setLinkState.bind(this, 1) }
+						/>
+					</UIShellHeaderNav>
+				</UIShellHeader>
+			}
+			startPanel={
+				<UIShellStartPanel>
+					<SideNav>
+						<SideNavList>
+							<SideNavListItem
+								text="Menu 1"
+								Icon={ IconCarbonForIbmProduct }
+								selected
+							/>
+							<SideNavListItem
+								text="Menu 2"
+								Icon={ IconCarbonForIbmProduct }
+							/>
+							<SideNavListDivider/>
+							<SideNavListItem
+								text="Menu 3"
+							/>
+							<SideNavListItem
+								text="Menu 4"
+							/>
+						</SideNavList>
+					</SideNav>
+				</UIShellStartPanel>
+			}
+		>
+			<Text type="heading_05">
+				UIShell
+			</Text>
+			<Text>
+				The UI shell app-frame and navigation pattern, made up of four modular parts –
+				a header, a start panel, content panel, and a end panel – that can be used alone or together.
+			</Text>
+		</CarbonUIShell>
+	)
+}
+UIShellStartPanelAlwaysCollapsable.storyName = "Always Collapsable startPanel"
+UIShellStartPanelAlwaysCollapsable.args = {
+	defaultStartPanelCollapsableMode: "always_collapsable",
+}
+
+export const UIShellStartPanelManual: StoryFn<UIShellProps> = args => {
+
+	const
+		uiShellRef =
+			useRef<UIShellRef>(null),
+
+		[linkState, setLinkState] =
+			useState(0),
+
+		toggleStartPanelVisibility =
+			useCallback(() => {
+				if(uiShellRef.current) {
+					uiShellRef.current.startPanelVisible = !uiShellRef.current.startPanelVisible
+				}
+			}, [])
+
+	return (
+		<CarbonUIShell
+			{ ...args }
+			ref={ uiShellRef }
+			defaultStartPanelCollapsableMode="manual"
+			header={
+				<UIShellHeader>
+					<UIShellHeaderName prefix="IBM">
+						[Platform]
+					</UIShellHeaderName>
+					<UIShellHeaderNav>
+						<UIShellHeaderNav.Item
+							text="Link 1"
+							selected={ linkState == 0 }
+							onPress={ setLinkState.bind(this, 0) }
+						/>
+						<UIShellHeaderNav.Item
+							text="Link 2"
+							selected={ linkState == 1 }
+							onPress={ setLinkState.bind(this, 1) }
+						/>
+					</UIShellHeaderNav>
+				</UIShellHeader>
+			}
+			startPanel={
+				<UIShellStartPanel>
+					<SideNav>
+						<SideNavList>
+							<SideNavListItem
+								text="Menu 1"
+								Icon={ IconCarbonForIbmProduct }
+								selected
+							/>
+							<SideNavListItem
+								text="Menu 2"
+								Icon={ IconCarbonForIbmProduct }
+							/>
+							<SideNavListDivider/>
+							<SideNavListItem
+								text="Menu 3"
+							/>
+							<SideNavListItem
+								text="Menu 4"
+							/>
+						</SideNavList>
+					</SideNav>
+				</UIShellStartPanel>
+			}
+		>
+			<Text type="heading_05">
+				UIShell
+			</Text>
+			<Text>
+				The UI shell app-frame and navigation pattern, made up of four modular parts –
+				a header, a start panel, content panel, and a end panel – that can be used alone or together.
+			</Text>
+			<Button.Primary
+				text="Toggle startPanel"
+				onPress={ toggleStartPanelVisibility }
+				style={ CarbonStyleSheet.g.mt_06 }
+			/>
+		</CarbonUIShell>
+	)
+}
+UIShellStartPanelManual.storyName = "Manual Collapsable startPanel"
+UIShellStartPanelManual.args = {
+	defaultStartPanelCollapsableMode: "manual",
 }
