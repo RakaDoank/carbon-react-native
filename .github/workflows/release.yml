@@ -44,7 +44,7 @@ jobs:
             bun run packages-builder:carbon-react-native-elements
             bun run packages-builder:carbon-react-native
           else
-            bun run packages-builder:carbon-react-native
+            bun run packages-builder:carbon-react-native-elements
           fi
 
       - name: Release ${{ inputs.package }}
