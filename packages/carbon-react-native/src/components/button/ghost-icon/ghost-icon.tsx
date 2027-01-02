@@ -72,7 +72,6 @@ const
 				backgroundColor: "transparent",
 			},
 			focused: {
-				borderColor: CarbonStyleSheet.color.focus,
 				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			hovered: {
@@ -80,7 +79,6 @@ const
 			},
 			pressed: {
 				backgroundColor: CarbonStyleSheet.color.background_active,
-				borderColor: CarbonStyleSheet.color.focus,
 				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			disabled: {

@@ -73,7 +73,6 @@ const
 			},
 			focused: {
 				backgroundColor: CarbonStyleSheet.color.button_secondary,
-				borderColor: CarbonStyleSheet.color.focus,
 				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			hovered: {
@@ -81,7 +80,6 @@ const
 			},
 			pressed: {
 				backgroundColor: CarbonStyleSheet.color.button_secondary_active,
-				borderColor: CarbonStyleSheet.color.focus,
 				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			disabled: {

@@ -68,25 +68,26 @@ const
 		>({
 			default: {
 				backgroundColor: "transparent",
-				borderColor: CarbonStyleSheet.color.button_tertiary,
+				outlineColor: CarbonStyleSheet.color.button_tertiary,
+				outlineWidth: 1,
+				outlineOffset: -1,
 			},
 			focused: {
 				backgroundColor: CarbonStyleSheet.color.button_tertiary,
-				borderColor: CarbonStyleSheet.color.focus,
 				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			hovered: {
 				backgroundColor: CarbonStyleSheet.color.button_tertiary_hover,
-				borderColor: CarbonStyleSheet.color.button_tertiary_hover,
 			},
 			pressed: {
 				backgroundColor: CarbonStyleSheet.color.button_tertiary_active,
-				borderColor: CarbonStyleSheet.color.focus,
 				outlineColor: CarbonStyleSheet.color.focus,
 			},
 			disabled: {
 				backgroundColor: "transparent",
-				borderColor: CarbonStyleSheet.color.button_disabled,
+				outlineColor: CarbonStyleSheet.color.button_disabled,
+				outlineWidth: 1,
+				outlineOffset: -1,
 			},
 		}),
 

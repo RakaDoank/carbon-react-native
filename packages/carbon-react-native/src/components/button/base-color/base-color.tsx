@@ -236,10 +236,10 @@ const
 				borderColor: "transparent",
 			},
 			innerFocusBox: {
-				top: 1,
-				right: 1,
-				bottom: 1,
-				left: 1,
+				top: 2,
+				right: 2,
+				bottom: 2,
+				left: 2,
 				borderWidth: 1,
 				borderStyle: "solid",
 				borderColor: "transparent",
@@ -251,7 +251,7 @@ const
 				borderColor: Color.Token.gray_100.focus_inset,
 			},
 			outlineFocus: {
-				outlineWidth: 1,
+				outlineWidth: 2,
 				outlineOffset: -2,
 				outlineColor: "transparent",
 				outlineStyle: "solid",
