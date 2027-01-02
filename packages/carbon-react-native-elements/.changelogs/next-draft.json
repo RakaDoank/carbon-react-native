@@ -1,13 +1,1 @@
-{
-	"1_0_2": [
-		{
-			"hash": "5dab68d0b0e5f4023e801567968225606d3b9374",
-			"date": "2027-01-02T17:22:39+07:00",
-			"message": "const-ed Breakpoint for better type and intellisense (from carbon-react-native commit: Add UIShell and related components)",
-			"refs": "HEAD -> main, origin/main, origin/HEAD",
-			"body": "",
-			"author_name": "RakaDoank",
-			"author_email": "rakaaudira@gmail.com"
-		}
-	]
-}
+{}
