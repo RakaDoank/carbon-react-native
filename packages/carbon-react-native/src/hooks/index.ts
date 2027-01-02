@@ -1,9 +1,15 @@
-import * as Breakpoint from "./breakpoint"
+import * as BreakpointHook from "./breakpoint"
 
 export {
-	Breakpoint,
+	BreakpointHook,
 }
 
 export {
 	use as useBreakpoint,
 } from "./breakpoint/use"
+
+export {
+	useStyle as useLayerStyle,
+} from "./layer/use-layer-style"
+
+export * from "./use-direction"

@@ -1,5 +1,6 @@
-import type {
-	ViewStyle,
+import {
+	Platform,
+	type ViewStyle,
 } from "react-native"
 
 export const absolute = {
@@ -16,3 +17,11 @@ export const relative = {
 export const static_ = {
 	position: "static",
 } as const satisfies ViewStyle
+
+export const fixed = {
+	position: Platform.select({ web: "fixed", default: "absolute" }),
+}
+
+export const sticky = {
+	position: Platform.select({ web: "sticky", default: "relative" }),
+}

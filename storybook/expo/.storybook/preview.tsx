@@ -1,13 +1,10 @@
-import {
-	StyleSheet,
-} from "react-native"
-
 import type {
 	Preview,
 } from "@storybook/react-native-web-vite"
 
 import {
 	CarbonReactNative,
+	CarbonStyleSheet,
 } from "@audira/carbon-react-native"
 
 import {
@@ -31,7 +28,7 @@ const preview: Preview = {
 						{ `.docs-story { background-color: ${context.globals.backgrounds.value === "dark" ? Color.Token.gray_100.background : Color.Token.gray_10.background} }` }
 					</style>
 					<SafeAreaProvider
-						style={ styleSheet.safeAreaProvider }
+						style={ context.componentId !== "components-ui-shell" ? CarbonStyleSheet.g.p_05 : undefined }
 					>
 						<CarbonReactNative
 							// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
@@ -82,11 +79,3 @@ const preview: Preview = {
 }
 
 export default preview
-
-const
-	styleSheet =
-		StyleSheet.create({
-			safeAreaProvider: {
-				padding: 16,
-			},
-		})

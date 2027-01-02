@@ -53,6 +53,8 @@ function Body({
 	children,
 }: BodyProps) {
 
+	CarbonStyleSheet.use(carbonStyleSheet)
+
 	const
 		themeContext =
 			useContext(ThemeContext)
