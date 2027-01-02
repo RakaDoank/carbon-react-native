@@ -36,12 +36,16 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Validate Color Token
-        run: bun run validate-color-token
-
       - name: Build ${{ inputs.package }}
+        env:
+          PKG: ${{ inputs.package }}
         run: |
-          bun run packages-builder:${{ inputs.package }}
+          if [[ "$PKG" == "carbon-react-native" ]]; then
+            bun run packages-builder:carbon-react-native-elements
+            bun run packages-builder:carbon-react-native
+          else
+            bun run packages-builder:carbon-react-native
+          fi
 
       - name: Release ${{ inputs.package }}
         run: |

@@ -20,9 +20,15 @@ jobs:
         # use package.json - engines.bun for the Bun version
       - name: Install Dependencies
         run: bun install --frozen-lockfile
+      - name: Build carbon-react-native & carbon-react-native-elements
+        run: |
+          bun run packages-builder:carbon-react-native-elements
+          bun run packages-builder:carbon-react-native
       - name: TypeScript Check
         run: |
           bun run type-check
       - name: Lint Staged (ESLint)
         run: |
           bunx lint-staged --diff="origin/${{ github.base_ref }}...HEAD"
+      - name: Validate Color Token
+        run: bun run validate-color-token
