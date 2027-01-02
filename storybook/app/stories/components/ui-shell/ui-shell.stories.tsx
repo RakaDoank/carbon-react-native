@@ -1,5 +1,6 @@
 import {
 	useCallback,
+	useContext,
 	useRef,
 	useState,
 } from "react"
@@ -17,16 +18,23 @@ import {
 	SideNavListDivider,
 	SideNavListItem,
 	Text,
+	ThemeContext,
+	ThemeProvider,
 	UIShell as CarbonUIShell,
+	UIShellEndPanel,
 	UIShellHeader,
 	UIShellHeaderName,
 	UIShellHeaderNav,
+	UIShellHeaderSwitcher,
+	UIShellHeaderUtilities,
+	UIShellHeaderUtilitiesItem,
 	UIShellStartPanel,
 	type UIShellProps,
 	type UIShellRef,
 } from "@audira/carbon-react-native"
 
 import IconCarbonForIbmProduct from "@carbon/icons/svg/32/carbon-for-ibm-product.svg"
+import IconSearch from "@carbon/icons/svg/32/search.svg"
 
 export default {
 	title: "Components/UI Shell",
@@ -47,7 +55,10 @@ export const UIShell: StoryFn<UIShellProps> = args => {
 			useRef<UIShellRef>(null),
 
 		[linkState, setLinkState] =
-			useState(0)
+			useState(0),
+
+		themeContext =
+			useContext(ThemeContext)
 
 	return (
 		<CarbonUIShell
@@ -58,6 +69,7 @@ export const UIShell: StoryFn<UIShellProps> = args => {
 					<UIShellHeaderName prefix="IBM">
 						[Platform]
 					</UIShellHeaderName>
+
 					<UIShellHeaderNav>
 						<UIShellHeaderNav.Item
 							text="Link 1"
@@ -70,6 +82,12 @@ export const UIShell: StoryFn<UIShellProps> = args => {
 							onPress={ setLinkState.bind(this, 1) }
 						/>
 					</UIShellHeaderNav>
+
+					<UIShellHeaderUtilities>
+						<UIShellHeaderUtilitiesItem Icon={ IconSearch }/>
+						<UIShellHeaderUtilitiesItem Icon={ IconCarbonForIbmProduct }/>
+						<UIShellHeaderSwitcher/>
+					</UIShellHeaderUtilities>
 				</UIShellHeader>
 			}
 			startPanel={
@@ -109,6 +127,25 @@ export const UIShell: StoryFn<UIShellProps> = args => {
 						</SideNavList>
 					</SideNav>
 				</UIShellStartPanel>
+			}
+			endPanel={
+				<ThemeProvider
+					// we can inverse the color scheme
+					colorScheme={ themeContext.colorScheme == "gray_10" ? "gray_100" : "gray_10" }
+				>
+					<UIShellEndPanel>
+						<SideNav>
+							<SideNavList>
+								<SideNavListItem text="Menu 1"/>
+								<SideNavListItem text="Menu 2"/>
+								<SideNavListItem text="Menu 3"/>
+								<SideNavListDivider/>
+								<SideNavListItem text="Link 1" href="#"/>
+								<SideNavListItem text="Link 2" href="#"/>
+							</SideNavList>
+						</SideNav>
+					</UIShellEndPanel>
+				</ThemeProvider>
 			}
 		>
 			<Text type="heading_05">
