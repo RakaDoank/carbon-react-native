@@ -1,6 +1,15 @@
 {
 	"1_1_0": [
 		{
+			"hash": "dcbc3365c6d5b4d74e9e10ea770c7a0f2469650a",
+			"date": "2027-01-02T16:54:56+07:00",
+			"message": "fix: remove button border for persisting width space",
+			"refs": "HEAD -> main",
+			"body": "",
+			"author_name": "RakaDoank",
+			"author_email": "rakaaudira@gmail.com"
+		},
+		{
 			"hash": "de2e7274ce1e9474cc06f21eac5993f2383eed0f",
 			"date": "2027-01-02T05:27:13+07:00",
 			"message": "feat: alternative Icon near the start of text in Button (experimental)",
